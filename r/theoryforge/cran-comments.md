@@ -1,31 +1,34 @@
 ## Submission
 
-This is an update from theoryforge 0.7.0, which CRAN published on 2026-11-22,
-to 0.8.0.
+This is an update of theoryforge from 0.7.0, which CRAN published on
+2026-11-22, to 0.8.0. It is submitted first as the correction that CRAN asked
+for: it fixes the error that the noLD additional check reported on 2026-11-23.
 
-It fixes the test failure in the noLD additional check that CRAN reported on
-2026-11-23. The test compared the mean of three severities with the literal
+The failing test compared the mean of three severities with the literal
 0.49999999999999994, which R built without long double reads as 0.5, so the
 test failed although the mean had the expected value. The test now writes the
 constant as 0.5 - 2^-54, which every build computes exactly. The package's
-tests now pass on a local build of R-devel configured with
---disable-long-double (below).
+tests pass on a local build of R-devel configured with --disable-long-double
+(below).
 
-The submission also brings the changes of 0.8.0 that NEWS.md lists. Among
-them are new functions that read a theory's claims against its causal graph,
-set the theory against a rival, list its equivalent models, hash its content
-and read DAGitty model code. Some results change, and NEWS.md lists those
-changes under 'Changed results'. In particular, tf_check() uses version 3.1 of
-the package's checklist, so the same theory file can get a different score.
-NEWS.md also keeps the section of 0.7.1, a patch with the fix alone that was
-prepared but not submitted, and whose changes are part of 0.8.0.
+The update also brings the enhancements of 0.8.0 that NEWS.md lists. New
+functions read a theory's claims against its causal graph, set the theory
+against a rival, list its equivalent models, hash its content and read DAGitty
+model code. tf_check() uses version 3.1 of the package's checklist, whose
+outputs state what its score reads, and it takes a cycles argument. The
+amendment appraisal counts lost signs and entailments, and tf_simulate()
+computes the exact solution of its linear system by default. Some results
+therefore change, and NEWS.md lists them under 'Changed results', so the same
+theory file can get a different score. NEWS.md also keeps the section of
+0.7.1, a patch with the fix alone that was prepared but not submitted, and
+whose changes are part of 0.8.0.
 
 ## R CMD check results
 
 0 errors | 0 warnings | 1 note
 
 * checking CRAN incoming feasibility ... NOTE
-  Days since last update: 3
+  Days since last update: 11
 
   0.7.0 was published on 2026-11-22, and this release carries the fix that
   CRAN asked for.
