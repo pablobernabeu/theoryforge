@@ -1,0 +1,1215 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Systematic theory development. Helps researchers state scientific theories as structured, versioned files of constructs, propositions, predictions, rival accounts and test records. Functions check how completely a theory is specified against a versioned checklist, derive what its causal graph implies, compare it with a rival or an earlier version of itself and write the theory and hypotheses sections of a preregistration and a dossier for reviewers. An R package of the same name gives the same results for the same file and settings.">
+      
+      
+        <meta name="author" content="Pablo Bernabeu">
+      
+      
+        <link rel="canonical" href="https://pablobernabeu.github.io/theoryforge/python/related-tools/">
+      
+      
+        <link rel="prev" href="../methodology/">
+      
+      
+        <link rel="next" href="../changelog/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Related tools - theoryforge (Python)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_markdown_exec_pyodide.css">
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../stylesheets/brand.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#related-tools" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="theoryforge (Python)" class="md-header__button md-logo" aria-label="theoryforge (Python)" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            theoryforge (Python)
+          </span>
+          <small class="mrd-version" title="Released version">0.8.0</small>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Related tools
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- App link (added: not part of upstream header.html) -->
+    <a data-md-component="app-link" href="https://pablobernabeu.github.io/theoryforge/apps/py/" title="Open the interactive app" class="md-header__button">App</a>
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/pablobernabeu/theoryforge" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="amber"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Get started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../workflow-modes/" class="md-tabs__link">
+          
+  
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../about/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  About
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="theoryforge (Python)" class="md-nav__button md-logo" aria-label="theoryforge (Python)" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    theoryforge (Python)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/pablobernabeu/theoryforge" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflow-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow modes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../literature/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Literature layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser apps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methodological foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Related tools
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Related tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#theory-specification-fair-theory-and-theorytools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theory specification: FAIR theory and theorytools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#causal-graphs-dagitty-ggdag-pgmpy-dowhy-and-y0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Causal graphs: DAGitty, ggdag, pgmpy, DoWhy and y0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structural-equation-models-lavaan-and-semopy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structural equation models: lavaan and semopy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bibliometrics-bibliometrix-and-openalexr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bibliometrics: bibliometrix and openalexR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hypotheses-and-preregistration-scienceverse-preregr-and-toster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hypotheses and preregistration: scienceverse, preregr and TOSTER
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arguments-and-formal-models-vast-and-psychomodels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arguments and formal models: VAST and PsychoModels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computed-appraisal-ontologies-and-signed-graphs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Computed appraisal, ontologies and signed graphs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#theory-specification-fair-theory-and-theorytools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theory specification: FAIR theory and theorytools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#causal-graphs-dagitty-ggdag-pgmpy-dowhy-and-y0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Causal graphs: DAGitty, ggdag, pgmpy, DoWhy and y0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#structural-equation-models-lavaan-and-semopy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structural equation models: lavaan and semopy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bibliometrics-bibliometrix-and-openalexr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bibliometrics: bibliometrix and openalexR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hypotheses-and-preregistration-scienceverse-preregr-and-toster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hypotheses and preregistration: scienceverse, preregr and TOSTER
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arguments-and-formal-models-vast-and-psychomodels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arguments and formal models: VAST and PsychoModels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computed-appraisal-ontologies-and-signed-graphs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Computed appraisal, ontologies and signed graphs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="related-tools">Related tools<a class="headerlink" href="#related-tools" title="Permanent link">&para;</a></h1>
+<p>theoryforge sits among tools for causal graphs, structural equation modelling, bibliometrics, preregistration and the specification of theories. This page says what each neighbour does, what theoryforge adds or lacks beside it and how a theory moves between them. The routes that run through another package were tried with the versions named. Where a route loses information, the page says what is lost and, where there is one, gives a route that keeps it.</p>
+<p>theoryforge appraises one versioned theory object, through the checklist, the causal reading of its propositions, riskiness and post-data severity, the amendment appraisal and the placing of the theory and its rivals in a literature. It does not estimate models from data, learn causal graphs, test implied independencies against data, archive theories with a DOI or fill in registered preregistration templates, and the tools below do one or more of these.</p>
+<h2 id="theory-specification-fair-theory-and-theorytools">Theory specification: FAIR theory and theorytools<a class="headerlink" href="#theory-specification-fair-theory-and-theorytools" title="Permanent link">&para;</a></h2>
+<p>Van Lissa et al. (2026) propose that theories be made findable, accessible, interoperable and reusable. A FAIR theory lives in a Git repository with a file that states the theory, a README and a licence, and is released to Zenodo with a DOI. The R package <a href="https://cran.r-project.org/package=theorytools">theorytools</a> (version 0.1.3) automates this with <code>create_fair_theory()</code>, which writes the repository and its Zenodo metadata, and <code>download_theory()</code>, which retrieves one. It also selects control variables and filters implied independencies through dagitty, derives regression formulas and simulates data from DAGs whose edges carry functional forms, and compares definitions by string distance or embeddings.</p>
+<p>The two packages overlap in versioned specification, implied independencies and the comparison of construct definitions. theorytools prepares a theory for release on Zenodo, which gives it a DOI, and simulates data from it. theoryforge's nearest route is <code>osf_push()</code>, which uploads the theory's dossier, and not the theory file, to an OSF project's storage. That upload is not a registration, and it gives the file no DOI of its own. theoryforge holds predictions, auxiliary assumptions, rivals and test outcomes in a validated schema, and adds the checklist, the causal reading of claims, the amendment appraisal and the literature layer, which theorytools does not.</p>
+<p>A FAIR theory whose formal file is DAGitty code reads into theoryforge with <code>read_dagitty()</code>, as the self-determination theory example that theorytools ships does. Its definitions sit in a separate table and have to be added to the constructs before the theory validates. A prose operationalisation belongs in a construct's <code>measurement</code> only when it can serve as an indicator name, since <code>compile_sem()</code> turns each entry into a variable name. In the other direction, the <code>causal_dag</code> view of <code>diagram()</code> writes the theory's graph as DAGitty code that a FAIR repository can hold. theorytools is licensed under the GPL and theoryforge under MIT, so the two meet through files and share no code.</p>
+<h2 id="causal-graphs-dagitty-ggdag-pgmpy-dowhy-and-y0">Causal graphs: DAGitty, ggdag, pgmpy, DoWhy and y0<a class="headerlink" href="#causal-graphs-dagitty-ggdag-pgmpy-dowhy-and-y0" title="Permanent link">&para;</a></h2>
+<p><a href="https://www.dagitty.net/">DAGitty</a> is a browser editor for causal diagrams (Textor et al., 2011), and the R package dagitty (Textor et al., 2016; version 0.3-4) analyses the same model code. It lists implied conditional independencies, tests them against data with <code>localTests()</code> (Ankan et al., 2021), finds adjustment sets and instrumental variables, and gives the equivalence class of a graph. theoryforge writes its graph as DAGitty code through the <code>causal_dag</code> view and reads DAGitty code with <code>read_dagitty()</code>, so a diagram drawn in DAGitty can start a theory and a theory's graph can be opened in DAGitty. The export carries no positions, so DAGitty lays the graph out afresh.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">theoryforge</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tf</span>
+
+<span class="n">M</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">example_path</span><span class="p">(</span><span class="s2">"modality-switching.theory.yaml"</span><span class="p">))</span>
+<span class="n">code</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">diagram</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="s2">"causal_dag"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">code</span><span class="p">)</span>
+<span class="n">back</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">read_dagitty</span><span class="p">(</span><span class="n">code</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">back</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"propositions"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s2">"from"</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="s2">"relation"</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="s2">"to"</span><span class="p">])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>dag {
+  c_sensorimotor_experience -&gt; c_modality_activation
+  c_modality_activation -&gt; c_switch_cost
+  c_modality_activation -&gt; c_conceptual_access
+  c_lexical_familiarity -&gt; c_conceptual_access
+}
+
+c_sensorimotor_experience causes c_modality_activation
+c_modality_activation causes c_switch_cost
+c_modality_activation causes c_conceptual_access
+c_lexical_familiarity causes c_conceptual_access
+</code></pre></div>
+</div>
+<p>The round trip keeps the graph and loses what DAGitty code cannot hold: the definitions, the measures, the mechanisms and the sign of each relation. Every edge comes back as <code>causes</code> unless the <code>relation</code> argument gives all of them one sign.</p>
+<p>The two tools also read a graph differently. By default, theoryforge conditions each implied independence on the parents of both constructs, which gives Shipley's (2000) basis set, where DAGitty's default chooses smaller sets, and <code>given="minimal"</code> prunes theoryforge's sets to minimal ones. DAGitty reads a graph with a feedback loop by d-separation without a warning, while theoryforge refuses such a graph by default and reads it by sigma-separation on request (Bongers et al., 2021).</p>
+<p>One route out of theoryforge reverses the theory's meaning. dagitty's <code>lavaanToGraph()</code> reads the zero-covariance lines that <code>compile_sem()</code> writes, such as <code>c_switch_cost ~~ 0*c_conceptual_access</code>, as bidirected edges, which assert the covariance the line rules out. Pass dagitty the <code>causal_dag</code> view and not the lavaan syntax.</p>
+<p><a href="https://cran.r-project.org/package=ggdag">ggdag</a> draws, with ggplot2, graphs that dagitty has read, so the <code>causal_dag</code> view reaches it through <code>dagitty::dagitty()</code>. theoryforge's own diagram views draw the same structure as Graphviz DOT, without ggplot2.</p>
+<p><a href="https://pypi.org/project/pgmpy/">pgmpy</a> (Ankan &amp; Panda, 2015; version 1.1.2) is a Python library for graphical models. <code>DAG.from_dagitty()</code> reads the <code>causal_dag</code> view of an acyclic theory, turns each association into a latent common cause named <code>u_&lt;a&gt;_&lt;b&gt;</code> and refuses a graph with a feedback loop. Its <code>metrics</code> module tests the implied independencies of a graph against data, among other ways by Shipley's C (<code>fisher_c()</code>), a step that theoryforge leaves to such tools. For a theory with associations, the tests fail, since the data hold no column for the latent common causes, and removing those nodes from the graph would turn each association into a claimed independence. dagitty's <code>localTests()</code> reads the bidirected edges of the <code>causal_dag</code> view directly and tests such a theory's implications. The lavaan route into pgmpy does not work. <code>DAG.from_lavaan()</code> skips, without a warning, every line whose names contain an underscore, so the output of <code>compile_sem()</code>, whose names all contain one, reads as an empty graph. Use <code>from_dagitty()</code> instead.</p>
+<p><a href="https://pypi.org/project/dowhy/">DoWhy</a> (version 0.14) estimates causal effects from data in four steps: modelling, identification, estimation and refutation. Its <code>gcm</code> module tests a graph's local Markov conditions against data. It accepts a graph as a networkx object, as DOT or as DAGitty code, but DAGitty code loses its associations there. Whether the <code>causal_dag</code> view is passed to <code>CausalModel</code> directly or through DoWhy's converter, each bidirected line becomes a variable named <code>&lt;-&gt;</code> and no edge, without an error. In an example theory of planned behaviour, the adjustment set DoWhy then finds for the effect of attitude on behaviour is empty, where the theory's associations call for adjusting for subjective norm and perceived control. Pass DoWhy a networkx graph in which each association is a latent common cause, such as the graph pgmpy's <code>from_dagitty()</code> returns, and DoWhy then finds that adjustment set.</p>
+<p><a href="https://pypi.org/project/y0/">y0</a> (version 0.2.11) identifies causal effects on mixed graphs, including counterfactual and transport queries that theoryforge does not address, and it offers a sigma-separation test. That test gives a wrong answer on a small graph. For A → B, B → C, C → B and D → C, <code>are_sigma_separated()</code> reports that A and D are not sigma-separated, although every path between them passes through a collider that nothing holds fixed. <code>implications(cycles="sigma")</code> gives <code>A _||_ D</code> for the same graph. A theory moves to y0 by building its <code>NxMixedGraph</code> from the directed edges and the associations of the <code>causal_dag</code> view.</p>
+<h2 id="structural-equation-models-lavaan-and-semopy">Structural equation models: lavaan and semopy<a class="headerlink" href="#structural-equation-models-lavaan-and-semopy" title="Permanent link">&para;</a></h2>
+<p><code>compile_sem()</code> writes a theory as model syntax for <a href="https://cran.r-project.org/package=lavaan">lavaan</a> (Rosseel, 2012). The syntax holds a measurement model from each construct's <code>measurement</code>, a labelled regression for each path, a covariance for each association and, as comments, the sign each <code>increases</code> or <code>decreases</code> proposition states. It defines with <code>:=</code> the effect that each effect claim is about, and fixes at zero the covariances the graph rules out, which <code>lavaan::sem()</code> would otherwise free. The indicator names are the sanitised measurement entries and must match the columns of the data. Fitting the model, checking its identification and reading its estimates are left to lavaan, and the estimate and standard error of a defined effect can be recorded in a test outcome, where <code>post_data_severity()</code> reads them.</p>
+<p><a href="https://pypi.org/project/semopy/">semopy</a> (Igolkina &amp; Meshcheryakov, 2020; version 2.3.11) fits lavaan-like syntax in Python. It refuses the <code>:=</code> lines of <code>compile_sem()</code>, which therefore have to be deleted first. It then reads the rest, labels included, and keeps the fixed covariances at zero. The syntax assumes the defaults of <code>lavaan::sem()</code> for the covariances it does not write, so check the covariances semopy frees against those the theory intends.</p>
+<h2 id="bibliometrics-bibliometrix-and-openalexr">Bibliometrics: bibliometrix and openalexR<a class="headerlink" href="#bibliometrics-bibliometrix-and-openalexr" title="Permanent link">&para;</a></h2>
+<p><a href="https://cran.r-project.org/package=bibliometrix">bibliometrix</a> (Aria &amp; Cuccurullo, 2017) is a suite for mapping a scientific field. It reads exports from Web of Science, Scopus, OpenAlex and other databases, draws co-occurrence, co-citation and thematic maps and follows themes over time, with the biblioshiny app as its interface. Its <code>thematicMap()</code> and <code>litmap(method="simple_centres")</code> both place themes in a strategic diagram by centrality and density (Callon et al., 1991). They cluster the keywords differently, and bibliometrix places the themes by the ranks of the two measures, so their values are not comparable. theoryforge's map is narrower and adds <code>landscape()</code>, which places a theory and its registered rivals among the themes. A corpus moves from bibliometrix to theoryforge by writing each record's title, year, DOI, keywords and cited references in the corpus schema.</p>
+<p><a href="https://cran.r-project.org/package=openalexR">openalexR</a> (Aria et al., 2024) is an R client for OpenAlex, with its full filter syntax, citation chasing (<code>oa_snowball()</code>) and retries. <code>fetch_corpus()</code> meets a narrower need, turning an OpenAlex search into a theoryforge corpus with the same records in R and Python. For anything beyond a search, fetch the records with openalexR and write them in the corpus schema.</p>
+<h2 id="hypotheses-and-preregistration-scienceverse-preregr-and-toster">Hypotheses and preregistration: scienceverse, preregr and TOSTER<a class="headerlink" href="#hypotheses-and-preregistration-scienceverse-preregr-and-toster" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/scienceverse/scienceverse">scienceverse</a>, an R package on GitHub, describes a study in machine-readable form. Each hypothesis is stated as criteria on the results of an analysis, with conditions for corroboration and for falsification that the package evaluates (Lakens &amp; DeBruine, 2021). theoryforge records whether a test passed and leaves the criteria that decide it to the author, and scienceverse holds no theory, propositions or rivals from which a hypothesis is derived. The two complement each other, theoryforge for the theory and the derivation of its predictions and scienceverse for the criteria and their evaluation, and neither package converts the other's records.</p>
+<p><a href="https://cran.r-project.org/package=preregr">preregr</a>, archived from CRAN in July 2026, specifies a preregistration as a structured object, with form definitions such as PRP-QUANT, and exports it as HTML or PDF for readers and as JSON or YAML for machines. <code>preregister()</code> writes the theory and hypotheses sections of a preregistration from the theory, in its own layout and in no registered template, so its content is copied into the form that a registry or a journal asks for.</p>
+<p><a href="https://cran.r-project.org/package=TOSTER">TOSTER</a> runs equivalence tests (Lakens, 2017), in t-based, bootstrap and nonparametric variants, and computes power for planning them. For a claim with two finite bounds, <code>post_data_severity()</code> equals 1 minus the p value of the z-based two one-sided tests, which TOSTER's <code>TOSTmeta()</code> computes from an estimate and its standard error. TOSTER's t-based tests suit small samples, in which the normal approximation of <code>post_data_severity()</code> overstates the severity of an estimate inside the region, and its power functions can check a sampling plan that theoryforge records but does not recompute.</p>
+<h2 id="arguments-and-formal-models-vast-and-psychomodels">Arguments and formal models: VAST and PsychoModels<a class="headerlink" href="#arguments-and-formal-models-vast-and-psychomodels" title="Permanent link">&para;</a></h2>
+<p>The Visual Argument Structure Tool (VAST; Leising et al., 2023) visualises the relations that make up an argument. It keeps concepts apart from the names used for them, and it gives causation, conceptual implication, prediction, transformation and reasoning each a relation of its own, apart from beliefs about what is or ought to be the case. theoryforge's propositions hold causal relations and associations only, so a definitional or part-whole relation that VAST states has no counterpart, and a VAST diagram has to be reduced to its causal relations before it can be written as a theory.</p>
+<p>The PsychoModels database (Nak et al., 2025) is an online repository that stores, indexes and describes the mathematical and computational models of psychology by the FAIR principles. A theory whose formal model is a system of differential equations or an agent-based model can point to such a model through the <code>spec_ref</code> of its <code>formal_model</code>, and theoryforge then checks the verbal and causal structure around the model. theoryforge has no converter for VAST or PsychoModels.</p>
+<h2 id="computed-appraisal-ontologies-and-signed-graphs">Computed appraisal, ontologies and signed graphs<a class="headerlink" href="#computed-appraisal-ontologies-and-signed-graphs" title="Permanent link">&para;</a></h2>
+<p>Computing an appraisal of a theory has precedents. ECHO implements a theory of explanatory coherence as a connectionist network, in which a hypothesis is accepted when it coheres better overall than its competitors (Thagard, 1989), and IMEC implements explanatory coherence on the Ising model, in an R package that helps researchers evaluate their theories (Maier et al., 2024). Both weigh what a theory explains against what its rivals explain, which theoryforge does not do. Meehl (2002) proposed that a statistical composite of the attributes scientists use in appraising theories, among them parsimony and the number, diversity, novelty and precision of the facts a theory derives, could give an actuarial basis for theory appraisal. theoryforge's checklist score is a composite of another kind, of how completely the file states what the checklist asks for, and its weights have not been calibrated against the later fate of theories.</p>
+<p>The behaviour-change theory ontology represents a theory by its constructs, each labelled and defined, and by the relationships between pairs of them, which may be causal, structural or semantic (West et al., 2019). Its database holds 76 theories as construct-relationship-construct triples. Of the 71 theories encoded for it, 36 were finalised only after their constructs, their relationships or both were changed following feedback from the theories' authors or other experts, and the relationship used most often was 'influences' (Hale et al., 2020). theoryforge's propositions hold causal relations and associations only, so a structural or semantic relationship has no counterpart, and an unsigned relationship such as 'influences' becomes <code>causes</code>, whose sign the causal reading leaves open.</p>
+<p>Loop analysis (Levins, 1974) makes qualitative predictions, by sign alone, of how the variables of a system of causally interdependent variables change, and the R package <a href="https://cran.r-project.org/package=LoopAnalyst">LoopAnalyst</a> implements it. It is the precedent for deriving signs from a signed graph, which <code>entailments()</code> does for the effect of an intervention on one construct and for the association of two.</p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Ankan, A., &amp; Panda, A. (2015). pgmpy: Probabilistic graphical models using Python. In <em>Proceedings of the 14th Python in Science Conference</em> (pp. 6–11). SciPy. <a href="https://doi.org/10.25080/Majora-7b98e3ed-001">https://doi.org/10.25080/Majora-7b98e3ed-001</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Ankan, A., Wortel, I. M. N., &amp; Textor, J. (2021). Testing graphical causal models using the R package “dagitty”. <em>Current Protocols</em>, <em>1</em>(2), Article e45. <a href="https://doi.org/10.1002/cpz1.45">https://doi.org/10.1002/cpz1.45</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Aria, M., &amp; Cuccurullo, C. (2017). bibliometrix: An R-tool for comprehensive science mapping analysis. <em>Journal of Informetrics</em>, <em>11</em>(4), 959–975. <a href="https://doi.org/10.1016/j.joi.2017.08.007">https://doi.org/10.1016/j.joi.2017.08.007</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Aria, M., Le, T., Cuccurullo, C., Belfiore, A., &amp; Choe, J. (2024). openalexR: An R-tool for collecting bibliometric data from OpenAlex. <em>The R Journal</em>, <em>15</em>(4), 167–180. <a href="https://doi.org/10.32614/RJ-2023-089">https://doi.org/10.32614/RJ-2023-089</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Bongers, S., Forré, P., Peters, J., &amp; Mooij, J. M. (2021). Foundations of structural causal models with cycles and latent variables. <em>The Annals of Statistics</em>, <em>49</em>(5), 2885–2915. <a href="https://doi.org/10.1214/21-AOS2064">https://doi.org/10.1214/21-AOS2064</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Callon, M., Courtial, J. P., &amp; Laville, F. (1991). Co-word analysis as a tool for describing the network of interactions between basic and technological research: The case of polymer chemistry. <em>Scientometrics</em>, <em>22</em>(1), 155–205. <a href="https://doi.org/10.1007/BF02019280">https://doi.org/10.1007/BF02019280</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Hale, J., Hastings, J., West, R., Lefevre, C. E., Direito, A., Bohlen, L. C., Godinho, C., Anderson, N., Zink, S., Groarke, H., &amp; Michie, S. (2020). An ontology-based modelling system (OBMS) for representing behaviour change theories applied to 76 theories. <em>Wellcome Open Research</em>, <em>5</em>, Article 177. <a href="https://doi.org/10.12688/wellcomeopenres.16121.1">https://doi.org/10.12688/wellcomeopenres.16121.1</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Igolkina, A. A., &amp; Meshcheryakov, G. (2020). semopy: A Python package for structural equation modeling. <em>Structural Equation Modeling: A Multidisciplinary Journal</em>, <em>27</em>(6), 952–963. <a href="https://doi.org/10.1080/10705511.2019.1704289">https://doi.org/10.1080/10705511.2019.1704289</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Lakens, D. (2017). Equivalence tests: A practical primer for <em>t</em> tests, correlations, and meta-analyses. <em>Social Psychological and Personality Science</em>, <em>8</em>(4), 355–362. <a href="https://doi.org/10.1177/1948550617697177">https://doi.org/10.1177/1948550617697177</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Lakens, D., &amp; DeBruine, L. M. (2021). Improving transparency, falsifiability, and rigor by making hypothesis tests machine-readable. <em>Advances in Methods and Practices in Psychological Science</em>, <em>4</em>(2), Article 2515245920970949. <a href="https://doi.org/10.1177/2515245920970949">https://doi.org/10.1177/2515245920970949</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Leising, D., Grenke, O., &amp; Cramer, M. (2023). Visual Argument Structure Tool (VAST) Version 1.0. <em>Meta-Psychology</em>, <em>7</em>. <a href="https://doi.org/10.15626/MP.2021.2911">https://doi.org/10.15626/MP.2021.2911</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Levins, R. (1974). Discussion paper: The qualitative analysis of partially specified systems. <em>Annals of the New York Academy of Sciences</em>, <em>231</em>(1), 123–138. <a href="https://doi.org/10.1111/j.1749-6632.1974.tb20562.x">https://doi.org/10.1111/j.1749-6632.1974.tb20562.x</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Maier, M., van Dongen, N., &amp; Borsboom, D. (2024). Comparing theories with the Ising model of explanatory coherence. <em>Psychological Methods</em>, <em>29</em>(3), 519–536. <a href="https://doi.org/10.1037/met0000543">https://doi.org/10.1037/met0000543</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Meehl, P. E. (2002). Cliometric metatheory: II. Criteria scientists use in theory appraisal and why it is rational to do so. <em>Psychological Reports</em>, <em>91</em>(2), 339–404. <a href="https://doi.org/10.2466/pr0.2002.91.2.339">https://doi.org/10.2466/pr0.2002.91.2.339</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Nak, J., Volz, L., Verbrugh, V., Borsboom, D., &amp; van Dongen, N. (2025). The PsychoModels database – Facilitating the exchange of formal models. <em>Zeitschrift für Psychologie</em>, <em>233</em>(4), 271–278. <a href="https://doi.org/10.1027/2151-2604/a000601">https://doi.org/10.1027/2151-2604/a000601</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Rosseel, Y. (2012). lavaan: An R package for structural equation modeling. <em>Journal of Statistical Software</em>, <em>48</em>(2), 1–36. <a href="https://doi.org/10.18637/jss.v048.i02">https://doi.org/10.18637/jss.v048.i02</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Shipley, B. (2000). A new inferential test for path models based on directed acyclic graphs. <em>Structural Equation Modeling: A Multidisciplinary Journal</em>, <em>7</em>(2), 206–218. <a href="https://doi.org/10.1207/S15328007SEM0702_4">https://doi.org/10.1207/S15328007SEM0702_4</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Textor, J., Hardt, J., &amp; Knüppel, S. (2011). DAGitty: A graphical tool for analyzing causal diagrams. <em>Epidemiology</em>, <em>22</em>(5), 745. <a href="https://doi.org/10.1097/EDE.0b013e318225c2be">https://doi.org/10.1097/EDE.0b013e318225c2be</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Textor, J., van der Zander, B., Gilthorpe, M. S., Liśkiewicz, M., &amp; Ellison, G. T. H. (2016). Robust causal inference using directed acyclic graphs: The R package ‘dagitty’. <em>International Journal of Epidemiology</em>, <em>45</em>(6), 1887–1894. <a href="https://doi.org/10.1093/ije/dyw341">https://doi.org/10.1093/ije/dyw341</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Thagard, P. (1989). Explanatory coherence. <em>Behavioral and Brain Sciences</em>, <em>12</em>(3), 435–467. <a href="https://doi.org/10.1017/S0140525X00057046">https://doi.org/10.1017/S0140525X00057046</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">Van Lissa, C. J., Peikert, A., Ernst, M. S., van Dongen, N. N. N., Schönbrodt, F. D., &amp; Brandmaier, A. M. (2026). To be FAIR: Theory specification needs an update. <em>Perspectives on Psychological Science</em>, <em>21</em>(2), 173–191. <a href="https://doi.org/10.1177/17456916251401850">https://doi.org/10.1177/17456916251401850</a></p>
+
+<p style="margin: 0 0 0.6em 0; padding-left: 1.8em; text-indent: -1.8em;">West, R., Godinho, C. A., Bohlen, L. C., Carey, R. N., Hastings, J., Lefevre, C. E., &amp; Michie, S. (2019). Development of a formal system for representing behaviour-change theories. <em>Nature Human Behaviour</em>, <em>3</em>(5), 526–536. <a href="https://doi.org/10.1038/s41562-019-0561-2">https://doi.org/10.1038/s41562-019-0561-2</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../methodology/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Methodological foundations">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Methodological foundations
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../changelog/" class="md-footer__link md-footer__link--next" aria-label="Next: Changelog">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Changelog
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      <span class="mrd-footer-badges"> <a href="https://github.com/pablobernabeu/theoryforge/actions/workflows/ci.yml"><img src="https://github.com/pablobernabeu/theoryforge/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://lifecycle.r-lib.org/articles/stages.html#experimental"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a> <a href="https://opensource.org/license/MIT"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a> </span> Developed by <a href="https://pablobernabeu.github.io">Pablo Bernabeu</a>. Open, reproducible research software in R and Python. Released under the <a href="https://pablobernabeu.github.io/theoryforge/python/licence/">MIT licence</a>.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.follow", "content.code.copy", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.8.0"}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/_markdown_exec_pyodide.js"></script>
+      
+    
+  </body>
+</html>

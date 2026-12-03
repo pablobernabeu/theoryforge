@@ -1,0 +1,2836 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Systematic theory development. Helps researchers state scientific theories as structured, versioned files of constructs, propositions, predictions, rival accounts and test records. Functions check how completely a theory is specified against a versioned checklist, derive what its causal graph implies, compare it with a rival or an earlier version of itself and write the theory and hypotheses sections of a preregistration and a dossier for reviewers. An R package of the same name gives the same results for the same file and settings.">
+      
+      
+        <meta name="author" content="Pablo Bernabeu">
+      
+      
+        <link rel="canonical" href="https://pablobernabeu.github.io/theoryforge/python/workflow-modes/">
+      
+      
+        <link rel="prev" href="../api/">
+      
+      
+        <link rel="next" href="../literature/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Workflow modes - theoryforge (Python)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_markdown_exec_pyodide.css">
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../stylesheets/brand.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#workflow-modes" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="theoryforge (Python)" class="md-header__button md-logo" aria-label="theoryforge (Python)" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            theoryforge (Python)
+          </span>
+          <small class="mrd-version" title="Released version">0.8.0</small>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Workflow modes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- App link (added: not part of upstream header.html) -->
+    <a data-md-component="app-link" href="https://pablobernabeu.github.io/theoryforge/apps/py/" title="Open the interactive app" class="md-header__button">App</a>
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/pablobernabeu/theoryforge" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="amber"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Get started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../api/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../about/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  About
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="theoryforge (Python)" class="md-nav__button md-logo" aria-label="theoryforge (Python)" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    theoryforge (Python)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/pablobernabeu/theoryforge" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow modes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow modes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#building" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Building">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#assembling-a-theory-step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assembling a theory step by step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#starting-from-a-dagitty-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Starting from a DAGitty diagram
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#developing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Developing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Testing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-claim-form-rubric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The claim-form rubric
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-causal-graph-implies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the causal graph implies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-causal-graph-entails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the causal graph entails
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#equivalent-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Equivalent models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparing-the-theory-with-a-rival" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparing the theory with a rival
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preregistration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preregistration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-data-severity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-data severity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-dossier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The dossier
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compiling-a-measurement-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compiling a measurement model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rendering-and-depositing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rendering and depositing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visualising-the-theory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visualising the theory
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../literature/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Literature layer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser apps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methodological foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../related-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Related tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#building" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Building">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#assembling-a-theory-step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assembling a theory step by step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#starting-from-a-dagitty-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Starting from a DAGitty diagram
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#developing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Developing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Testing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-claim-form-rubric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The claim-form rubric
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-causal-graph-implies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the causal graph implies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-causal-graph-entails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the causal graph entails
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#equivalent-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Equivalent models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparing-the-theory-with-a-rival" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparing the theory with a rival
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preregistration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preregistration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-data-severity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-data severity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-dossier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The dossier
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compiling-a-measurement-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compiling a measurement model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rendering-and-depositing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rendering and depositing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visualising-the-theory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visualising the theory
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="workflow-modes">Workflow modes<a class="headerlink" href="#workflow-modes" title="Permanent link">&para;</a></h1>
+<p>A theory's <code>maturity</code> field records its stage as <code>building</code>, <code>developing</code> or <code>testing</code>, or
+as <code>draft</code>, which makes the checklist's gate advisory. Each stage has its own set of
+methods on the <code>Theory</code> object, so a theory built with the builders can be appraised as it
+develops and tested without conversion. This page follows the three stages with the example
+theories that ship with the package, read through <code>tf.example_path()</code> as on
+<a href="../getting-started/">Get started</a>, so the code runs as shown after
+<code>pip install theoryforge</code>. Every printed result and figure is produced when the page is
+built. <a href="../methodology/">Methodological foundations</a> gives the rationale and the
+computation behind the checks shown here.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">theoryforge</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tf</span>
+</code></pre></div>
+<div class="result"></div>
+<h2 id="building">Building<a class="headerlink" href="#building" title="Permanent link">&para;</a></h2>
+<h3 id="assembling-a-theory-step-by-step">Assembling a theory step by step<a class="headerlink" href="#assembling-a-theory-step-by-step" title="Permanent link">&para;</a></h3>
+<p><code>tf.new_theory()</code> returns an empty <code>Theory</code>, and the <code>add_*</code> methods append constructs,
+propositions, predictions, phenomena, alternatives, assumptions, evidence and test outcomes.
+Each method changes the theory in place and returns it, so calls chain, and each records a
+step in the theory's provenance log.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">t</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">tf</span><span class="o">.</span><span class="n">new_theory</span><span class="p">(</span><span class="s2">"panic_demo"</span><span class="p">,</span> <span class="s2">"A demonstration theory of panic"</span><span class="p">)</span>
+      <span class="o">.</span><span class="n">add_construct</span><span class="p">(</span>
+          <span class="s2">"arousal"</span><span class="p">,</span>
+          <span class="s2">"Physiological arousal"</span><span class="p">,</span>
+          <span class="s2">"bodily signs of sympathetic activation"</span><span class="p">,</span>
+          <span class="n">measurement</span><span class="o">=</span><span class="p">[</span><span class="s2">"heart_rate"</span><span class="p">,</span> <span class="s2">"skin_conductance"</span><span class="p">],</span>
+          <span class="n">boundary_conditions</span><span class="o">=</span><span class="p">[</span><span class="s2">"adults"</span><span class="p">],</span>
+      <span class="p">)</span>
+      <span class="o">.</span><span class="n">add_construct</span><span class="p">(</span>
+          <span class="s2">"catastrophic_interpretation"</span><span class="p">,</span>
+          <span class="s2">"Catastrophic interpretation"</span><span class="p">,</span>
+          <span class="s2">"appraisal of bodily sensations as dangerous"</span><span class="p">,</span>
+          <span class="n">measurement</span><span class="o">=</span><span class="p">[</span><span class="s2">"bsiq"</span><span class="p">],</span>
+      <span class="p">)</span>
+      <span class="o">.</span><span class="n">add_proposition</span><span class="p">(</span>
+          <span class="s2">"p1"</span><span class="p">,</span>
+          <span class="s2">"arousal"</span><span class="p">,</span>
+          <span class="s2">"catastrophic_interpretation"</span><span class="p">,</span>
+          <span class="s2">"increases"</span><span class="p">,</span>
+          <span class="n">mechanism</span><span class="o">=</span><span class="s2">"rising arousal is read as evidence of threat"</span><span class="p">,</span>
+      <span class="p">)</span>
+      <span class="o">.</span><span class="n">add_prediction</span><span class="p">(</span>
+          <span class="s2">"pred1"</span><span class="p">,</span>
+          <span class="s2">"higher arousal predicts more catastrophic interpretation"</span><span class="p">,</span>
+          <span class="s2">"directional"</span><span class="p">,</span>
+          <span class="n">derives_from</span><span class="o">=</span><span class="p">[</span><span class="s2">"p1"</span><span class="p">],</span>
+      <span class="p">)</span>
+<span class="p">)</span>
+</code></pre></div>
+<div class="result"></div>
+<p>The positional arguments follow the schema. <code>add_construct(id, label, definition)</code> takes
+optional <code>measurement</code> and <code>boundary_conditions</code>. <code>add_proposition(id, frm, to, relation)</code>
+takes optional <code>mechanism</code> and <code>functional_form</code>, and <code>frm</code> stands in for the schema's
+<code>from</code>, a reserved word in Python. The relation is one of <code>increases</code>, <code>decreases</code>,
+<code>moderates</code>, <code>mediates</code>, <code>causes</code> or <code>associates</code>. <code>add_prediction(id, statement, type)</code>
+takes optional <code>derives_from</code>, <code>diagnostic_vs</code>, <code>severity</code>, <code>test</code>, <code>bounds</code> and <code>claim</code>. A
+single string given where a list is expected is stored as a one-element list, so
+<code>derives_from="p1"</code> means <code>["p1"]</code>.</p>
+<p>The <code>type</code> of a prediction names the form of its claim. An <code>existence</code> prediction asserts
+that an effect or relation exists, without a direction. A <code>directional</code> one asserts a sign
+or an order. An <code>interval</code> prediction asserts that a quantity lies in a stated range, and a
+<code>point</code> prediction asserts one value, with the tolerance that measurement requires.
+<code>bounds: {lower, upper}</code> states the region, and the full validation checks that it fits the
+type, so an existence prediction takes none. The type is declared by the author, and no
+function checks it against the statement.</p>
+<p>How a theory is encoded decides what the package derives from it. A <code>moderates</code> proposition
+states that its <code>from</code> modifies the effect of other causes on its <code>to</code>, and the causal graph
+reads it as an edge without a sign from the moderator to the outcome. The relation it
+modifies keeps its sign, but every effect of the moderator on that outcome is left open,
+including a main effect the theory also states, even when that main effect is encoded as a
+signed proposition of its own, since an edge has a sign only when every proposition that
+states it gives it one. A theory whose main effect matters can record the interaction in the
+<code>functional_form</code> of the proposition it modifies, or in a prediction's statement, at the
+cost of a graph that does not show it. Whether a relation that a proposition states is also
+entered as a prediction is the encoder's choice too, and it changes the hypotheses that the
+preregistration lists.</p>
+<p>The provenance log records each step's number, the action and the identifier it affected.
+The action is named after the R function, <code>tf_theory</code> for <code>new_theory()</code>, so that a log reads
+the same in either language.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">t</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"provenance"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">step</span><span class="p">[</span><span class="s2">"step"</span><span class="p">],</span> <span class="n">step</span><span class="p">[</span><span class="s2">"action"</span><span class="p">],</span> <span class="n">step</span><span class="p">[</span><span class="s2">"detail"</span><span class="p">])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>1 tf_theory panic_demo
+2 tf_add_construct arousal
+3 tf_add_construct catastrophic_interpretation
+4 tf_add_proposition p1
+5 tf_add_prediction pred1
+</code></pre></div>
+</div>
+<p>The checklist shows what the theory still lacks. Its one prediction gives a direction
+without a range, one construct has no stated scope, no prediction names a rival and no
+formal model is declared.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">report</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">check</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">[</span><span class="s2">"aggregate_score"</span><span class="p">],</span> <span class="n">report</span><span class="p">[</span><span class="s2">"aggregate_range"</span><span class="p">],</span> <span class="n">report</span><span class="p">[</span><span class="s2">"gate"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">report</span><span class="p">[</span><span class="s2">"items"</span><span class="p">]</span> <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"warn"</span><span class="p">])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>58.7 [52.7, 64.5] pass
+['precision', 'risk_severity', 'construct_clarity', 'scope', 'diagnosticity', 'formalisation']
+</code></pre></div>
+</div>
+<p>The checklist score describes how completely the file states what checklist 3.1 asks for. Most items read whether a field is filled in or how a prediction is labelled, and stated claims are checked against the causal graph. Test outcomes are read only by the parsimony item, the weights are conventions, and no study has established what difference between two scores is meaningful. The score does not show that the theory is true or well reasoned.</p>
+<p>Because the builders change the theory in place, <code>v2 = v1.add_prediction(...)</code> leaves <code>v1</code>
+and <code>v2</code> naming one object, whereas the R builders return a modified copy. To amend a theory
+and keep the version it started from, begin with <code>copy()</code>, which copies every collection the
+theory holds.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">amended</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span><span class="o">.</span><span class="n">add_prediction</span><span class="p">(</span>
+    <span class="s2">"pred2"</span><span class="p">,</span>
+    <span class="s2">"the standardised effect of arousal lies between 0.2 and 0.4"</span><span class="p">,</span>
+    <span class="s2">"interval"</span><span class="p">,</span>
+    <span class="n">derives_from</span><span class="o">=</span><span class="s2">"p1"</span><span class="p">,</span>
+    <span class="n">bounds</span><span class="o">=</span><span class="p">{</span><span class="s2">"lower"</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">,</span> <span class="s2">"upper"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">},</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">p</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">t</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"predictions"</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">p</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">amended</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"predictions"</span><span class="p">]])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>['pred1']
+['pred1', 'pred2']
+</code></pre></div>
+</div>
+<h3 id="starting-from-a-dagitty-diagram">Starting from a DAGitty diagram<a class="headerlink" href="#starting-from-a-dagitty-diagram" title="Permanent link">&para;</a></h3>
+<p>Many causal theories are first drawn as a diagram in <a href="https://dagitty.net">DAGitty</a>
+(<a href="https://doi.org/10.1093/ije/dyw341">Textor et al., 2016</a>). <code>tf.read_dagitty()</code> reads its
+model code and returns a theory with one construct for each variable and one proposition
+for each edge. An arrow becomes <code>causes</code>, or <code>increases</code> or <code>decreases</code> when <code>relation</code> says
+so, and <code>&lt;-&gt;</code> becomes <code>associates</code>. The theory has the maturity <code>draft</code>, and it is not valid
+until every construct has a definition, which a diagram cannot supply.</p>
+<p>FAIR theory specifies a theory as a findable, accessible, interoperable and reusable digital
+object in a public archive
+(<a href="https://doi.org/10.1177/17456916251401850">Van Lissa et al., 2026</a>). Its worked example of
+self-determination theory, in the theorytools package
+(<a href="https://doi.org/10.32614/CRAN.package.theorytools">Van Lissa, 2025</a>), keeps the diagram in
+a DAGitty file and the construct definitions in a CSV table beside it. The example below
+imports the modality-switching graph in that form. The two files are written out as text so
+that the code runs as shown, and in practice each would be read from its file.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
+
+<span class="n">dagitty_file</span> <span class="o">=</span> <span class="s2">"""dag {</span>
+<span class="s2">  sensorimotor_experience -&gt; modality_activation</span>
+<span class="s2">  modality_activation -&gt; switch_cost</span>
+<span class="s2">  modality_activation -&gt; conceptual_access</span>
+<span class="s2">  lexical_familiarity -&gt; conceptual_access</span>
+<span class="s2">}"""</span>
+<span class="n">definitions_file</span> <span class="o">=</span> <span class="s2">"""Concept,Synonym,Definition,Operationalization</span>
+<span class="s2">Sensorimotor experience,,Perceptual and motor engagement with the referent of a concept.,Perceptual strength ratings</span>
+<span class="s2">Modality activation,,Recruitment of one modality's perceptual system while a word is understood.,Interference from a concurrent load</span>
+<span class="s2">Switch cost,,The extra time taken when consecutive trials address different modalities.,Switch-minus-repeat response time</span>
+<span class="s2">Conceptual access,,The speed with which the meaning of a word becomes available.,Semantic categorisation latency</span>
+<span class="s2">"""</span>
+
+<span class="n">imported</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">read_dagitty</span><span class="p">(</span>
+    <span class="n">dagitty_file</span><span class="p">,</span>
+    <span class="nb">id</span><span class="o">=</span><span class="s2">"modality-switching-fair"</span><span class="p">,</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Modality switching in grounded conceptual processing"</span><span class="p">,</span>
+    <span class="n">relation</span><span class="o">=</span><span class="s2">"increases"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">(</span><span class="n">definitions_file</span><span class="p">))</span>
+<span class="n">definitions</span> <span class="o">=</span> <span class="p">{</span><span class="n">row</span><span class="p">[</span><span class="s2">"Concept"</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">" "</span><span class="p">,</span> <span class="s2">"_"</span><span class="p">):</span> <span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">construct</span> <span class="ow">in</span> <span class="n">imported</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"constructs"</span><span class="p">]:</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="n">definitions</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">construct</span><span class="p">[</span><span class="s2">"id"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">row</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">construct</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"Concept"</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="n">construct</span><span class="p">[</span><span class="s2">"definition"</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"Definition"</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">([</span><span class="n">c</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">imported</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"constructs"</span><span class="p">]</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">c</span><span class="p">[</span><span class="s2">"definition"</span><span class="p">]])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>['lexical_familiarity']
+</code></pre></div>
+</div>
+<p>The table names its concepts in words, and the diagram in identifiers, so each concept is
+matched to a construct by its name lower-cased with spaces replaced by underscores. One
+construct, lexical familiarity, has no row in the table and is listed above. The
+operationalisation column is left out, because it describes measures in prose, whereas a
+construct's <code>measurement</code> lists indicator names that the lavaan syntax uses as columns of
+the data. The merge edits the theory's data directly, so the provenance log records the
+import and not the definitions.</p>
+<p>With the missing definition added, the theory validates in full. Its gate is advisory,
+since its maturity is <code>draft</code>, and the checklist reports what the diagram could not supply:
+a prediction that forbids some result, measures, scope conditions and mechanisms.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">familiarity</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">imported</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"constructs"</span><span class="p">]</span> <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"lexical_familiarity"</span><span class="p">)</span>
+<span class="n">familiarity</span><span class="p">[</span><span class="s2">"definition"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"How well established the form of a word is for a reader."</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">imported</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">full</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+<span class="n">report</span> <span class="o">=</span> <span class="n">imported</span><span class="o">.</span><span class="n">check</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">[</span><span class="s2">"gate"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">([</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">item</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">report</span><span class="p">[</span><span class="s2">"items"</span><span class="p">]</span> <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"pass"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">imported</span><span class="o">.</span><span class="n">implications</span><span class="p">()[</span><span class="s2">"n_implications"</span><span class="p">],</span> <span class="n">imported</span><span class="o">.</span><span class="n">equivalent_models</span><span class="p">()[</span><span class="s2">"n_reversible"</span><span class="p">])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>True
+advisory
+['falsifiability fail', 'precision warn', 'risk_severity warn', 'parsimony n/a', 'construct_clarity warn', 'scope warn', 'logical_why warn', 'diagnosticity warn', 'formalisation warn', 'derivation_chain n/a']
+6 2
+</code></pre></div>
+</div>
+<p>The graph alone already commits the imported theory to the conditional independencies and
+the untestable directions described under <a href="#testing">Testing</a>, which match those of the
+full modality-switching theory, since the two share a graph. The <code>causal_dag</code> view writes a
+theory back in DAGitty's syntax, keeping its directed edges, its associations and any
+variable marked as latent.</p>
+<h2 id="developing">Developing<a class="headerlink" href="#developing" title="Permanent link">&para;</a></h2>
+<p>A theory changes as it meets data, and the question is whether a change strengthens it.
+<code>appraise_amendment()</code> compares two versions and classifies the change as progressive,
+degenerating or neutral, by fixed rules that borrow the terms of Lakatos's methodology of
+research programmes. Call it on the newer version and pass the prior version, the version
+before the new predictions were stated. The two must be distinct objects, as they are when
+the amendment starts from <code>copy()</code>.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">v1</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">example_path</span><span class="p">(</span><span class="s2">"panic-network.theory.yaml"</span><span class="p">))</span>
+<span class="n">v2</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">example_path</span><span class="p">(</span><span class="s2">"panic-network-2026-v2.theory.yaml"</span><span class="p">))</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">v2</span><span class="o">.</span><span class="n">appraise_amendment</span><span class="p">(</span><span class="n">v1</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"verdict"</span><span class="p">,</span> <span class="s2">"new_predictions"</span><span class="p">,</span> <span class="s2">"corroborated_new"</span><span class="p">,</span> <span class="s2">"dropped"</span><span class="p">,</span>
+            <span class="s2">"ad_hoc_assumptions"</span><span class="p">,</span> <span class="s2">"content_lost"</span><span class="p">,</span> <span class="s2">"implications_lost"</span><span class="p">,</span>
+            <span class="s2">"implications_lost_unrefuted"</span><span class="p">,</span> <span class="s2">"signs_lost"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">result</span><span class="p">[</span><span class="n">key</span><span class="p">])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>verdict neutral
+new_predictions ['pred4']
+corroborated_new ['pred4']
+dropped ['pred_indep']
+ad_hoc_assumptions []
+content_lost []
+implications_lost ['c_arousal _||_ c_avoidance | c_perceived_threat']
+implications_lost_unrefuted []
+signs_lost ['effect of c_perceived_threat on c_avoidance: positive']
+</code></pre></div>
+</div>
+<p>The first version implies that arousal and avoidance are independent given perceived threat
+and states that independence as <code>pred_indep</code>, which a test refuted. The second drops
+<code>pred_indep</code>, adds a direct path from arousal to avoidance and derives from it a new
+prediction that a registered test corroborates. It gives up one implied independence, the
+refuted one. It also gives up a sign. Both versions say that perceived threat causes
+arousal without saying in which direction, so in the second version the new path opens a
+route from threat to avoidance through arousal whose sign is not stated. The first version
+entails that raising perceived threat raises avoidance, and the second does not, so the
+amendment loses unrefuted content and is <code>neutral</code>. Stating that threat increases arousal
+in both versions would make it <code>progressive</code>.</p>
+<p>The verdict is <code>progressive</code> when a corroborated new prediction adds content, no content is
+lost, no ad hoc assumption is added, no corroborated prediction is dropped and no failed
+prediction is weakened. It is never <code>progressive</code> when the causal graph of either version
+cannot be read, since the content of the two cannot then be compared. It is <code>degenerating</code>
+when an ad hoc assumption is added or a failed prediction is weakened and no corroborated
+new prediction adds content. Any other combination is <code>neutral</code>, theoryforge's label for an
+amendment that meets neither rule. A new prediction adds no content when it derives from no
+proposition or only articulates what the prior version already held, and a prediction
+under a new id with the same statement and type is reported as <code>renamed</code>. An assumption
+added for an anomaly is ad hoc when it protects no new prediction other than that anomaly,
+or when some of those predictions have been tested and none is corroborated. While all of
+them are untested, it is <code>pending</code>. An assumption rewritten under its id is appraised as a
+new one is, and one moved unchanged to another id is not appraised. Any change of wording
+counts, even one that keeps the meaning, so a core assumption reworded under its id is
+appraised and, when it protects a prediction that failed in the prior, is read as
+answering it. Each appraised assumption that answers an anomaly is listed in <code>assumptions</code>
+with its <code>change</code>, <code>new</code> or <code>revised</code>.</p>
+<p>The verdict holds only if what the two files declare is true, the test outcomes and the
+<code>added_for</code> and <code>protects</code> of each assumption above all. The appraisal reads no dates and
+nothing about where the data came from, so it cannot tell a prediction from an
+accommodation of data already seen, and deciding which version is the prior is the
+caller's responsibility. Read <code>refuted_new</code> and <code>corroborated_new_severity</code> with the
+verdict: one corroborated new prediction among many that failed, or a pass whose own
+estimate lies outside the claimed region, is enough for <code>progressive</code>. The returned
+dictionary holds further fields, listed in the
+<a href="../api/#theoryforge.appraise_amendment">API reference</a>, and
+<a href="../methodology/">Methodological foundations</a> gives the full rule.</p>
+<h2 id="testing">Testing<a class="headerlink" href="#testing" title="Permanent link">&para;</a></h2>
+<p>Testing starts from what the theory commits itself to. The testing sections read the
+modality-switching theory, whose causal graph is acyclic. Three of its four predictions and
+its one phenomenon state machine-readable claims, and its two rivals state propositions of
+their own. Where a feedback loop matters, the sections read the panic-network theory
+instead.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">switching</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">example_path</span><span class="p">(</span><span class="s2">"modality-switching.theory.yaml"</span><span class="p">))</span>
+</code></pre></div>
+<div class="result"></div>
+<h3 id="the-claim-form-rubric">The claim-form rubric<a class="headerlink" href="#the-claim-form-rubric" title="Permanent link">&para;</a></h3>
+<p><code>severity()</code> grades each prediction before any data, by the form of its claim. The base risk
+rises with the strength of the claim, from <code>existence</code> to <code>point</code>. A directional prediction
+is discounted for the correlations a field shows anyway, and a prediction that names a
+registered rival in <code>diagnostic_vs</code> gains a small bonus.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">switching</span><span class="o">.</span><span class="n">severity</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s2">"prediction_id"</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s2">"type"</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s2">"risk_score"</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s2">"computed_severity"</span><span class="p">])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>pred1 directional 0.4 0.3
+pred2 interval 0.7 0.7
+pred3 point 0.4 0.4
+pred4 interval 0.7 0.8
+</code></pre></div>
+</div>
+<p>The values, the discount and the bonus are the package's conventions. The rubric reads only
+the declared type and the named rivals, so it ranks claims by their form and says nothing
+about how severely a claim has been tested, which depends on the design and the data.
+<a href="#post-data-severity">Post-data severity</a> reads the data.</p>
+<h3 id="what-the-causal-graph-implies">What the causal graph implies<a class="headerlink" href="#what-the-causal-graph-implies" title="Permanent link">&para;</a></h3>
+<p>A theory's propositions together form a graph, and the graph implies conditional
+independencies that the theory does not state. <code>implications()</code> derives them. Each directed
+relation is an arrow, and an association is a bidirected edge, covariance the theory leaves
+unexplained. The graph is read as complete: every pair of constructs in it that no
+proposition joins is read as having no direct effect on each other and no unexplained
+association. Every such pair yields one statement when some set of other constructs
+separates it, usually the parents of both. The statements are consequences of the graph as
+encoded, so they are the theory's commitments only if its authors meant those omissions.
+When every relation is directed, these statements are the basis set, from which every other
+independence the graph implies follows when the distribution has the composition property,
+as a multivariate normal one does.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">implied</span> <span class="o">=</span> <span class="n">switching</span><span class="o">.</span><span class="n">implications</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">implied</span><span class="p">[</span><span class="s2">"implications"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">[</span><span class="s2">"statement"</span><span class="p">])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>c_sensorimotor_experience _||_ c_switch_cost | c_modality_activation
+c_sensorimotor_experience _||_ c_conceptual_access | c_modality_activation, c_lexical_familiarity
+c_sensorimotor_experience _||_ c_lexical_familiarity
+c_modality_activation _||_ c_lexical_familiarity | c_sensorimotor_experience
+c_switch_cost _||_ c_conceptual_access | c_modality_activation, c_lexical_familiarity
+c_switch_cost _||_ c_lexical_familiarity | c_modality_activation
+</code></pre></div>
+</div>
+<p>Switch cost and conceptual access are the two children of a fork at modality activation, so
+the theory says that their correlation is due to that shared cause and vanishes once it is
+held fixed. Sensorimotor experience and lexical familiarity meet only at the collider at
+conceptual access, so the theory says they are unrelated with nothing held fixed. The first
+statement is not among the theory's predictions, whereas the second is stated as <code>pred4</code>.
+Evidence against either would count against the theory as encoded, including the omissions
+the statement rests on.</p>
+<p>The basis set conditions on the parents of both constructs, which can be more than a single
+test needs. <code>given="minimal"</code> prunes each conditioning set until none of its members can be
+dropped.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">switching</span><span class="o">.</span><span class="n">implications</span><span class="p">(</span><span class="n">given</span><span class="o">=</span><span class="s2">"minimal"</span><span class="p">)[</span><span class="s2">"implications"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">[</span><span class="s2">"statement"</span><span class="p">])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>c_sensorimotor_experience _||_ c_switch_cost | c_modality_activation
+c_sensorimotor_experience _||_ c_conceptual_access | c_modality_activation
+c_sensorimotor_experience _||_ c_lexical_familiarity
+c_modality_activation _||_ c_lexical_familiarity
+c_switch_cost _||_ c_conceptual_access | c_modality_activation
+c_switch_cost _||_ c_lexical_familiarity
+</code></pre></div>
+</div>
+<p>A minimal set holds fewer constructs, and that matters because the constructs are measured
+with error. Error in a conditioning construct leaves part of the dependence that holding it
+fixed should remove, so a conditional statement tested on observed scores is rejected too
+often, and more often the larger the sample
+(<a href="https://doi.org/10.1371/journal.pone.0152719">Westfall &amp; Yarkoni, 2016</a>). Take a chain
+whose two paths have standardised coefficients of .5, with the middle construct measured at
+a reliability of .8. The block below computes the partial correlation of the two ends given
+the observed middle and the rate at which a test at the 5 per cent level rejects the true
+statement.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">atanh</span><span class="p">,</span> <span class="n">erfc</span><span class="p">,</span> <span class="n">sqrt</span>
+
+<span class="n">r_observed</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">sqrt</span><span class="p">(</span><span class="mf">0.8</span><span class="p">)</span>                       <span class="c1"># each end with the observed middle</span>
+<span class="n">partial</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">-</span> <span class="n">r_observed</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">r_observed</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">1000</span><span class="p">):</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">atanh</span><span class="p">(</span><span class="n">partial</span><span class="p">)</span> <span class="o">*</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="n">rejected</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">erfc</span><span class="p">((</span><span class="mf">1.96</span> <span class="o">-</span> <span class="n">z</span><span class="p">)</span> <span class="o">/</span> <span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">erfc</span><span class="p">((</span><span class="mf">1.96</span> <span class="o">+</span> <span class="n">z</span><span class="p">)</span> <span class="o">/</span> <span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">partial</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">rejected</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>200 0.0625 0.14
+500 0.0625 0.29
+1000 0.0625 0.51
+</code></pre></div>
+</div>
+<p>The minimal statements suit tests of single pairs. They are no longer a basis set, so their
+tests are not to be combined into one test of the model, as the tests of a basis set can be.
+A conditional statement is better tested in a latent-variable model, which takes the
+measurement error into account, and each statement can be tested in such a model separately
+(<a href="https://doi.org/10.1037/met0000147">Thoemmes et al., 2018</a>).</p>
+<p>A graph with a feedback loop is refused by default. The panic-network theory has a loop
+between arousal and perceived threat.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">panic</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">example_path</span><span class="p">(</span><span class="s2">"panic-network.theory.yaml"</span><span class="p">))</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">panic</span><span class="o">.</span><span class="n">implications</span><span class="p">()</span>
+<span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">problem</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span>
+
+<span class="n">looped</span> <span class="o">=</span> <span class="n">panic</span><span class="o">.</span><span class="n">implications</span><span class="p">(</span><span class="n">cycles</span><span class="o">=</span><span class="s2">"sigma"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">looped</span><span class="p">[</span><span class="s2">"feedback"</span><span class="p">],</span> <span class="p">[</span><span class="n">i</span><span class="p">[</span><span class="s2">"statement"</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">looped</span><span class="p">[</span><span class="s2">"implications"</span><span class="p">]])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>implications requires an acyclic causal graph; cycle found: c_arousal -&gt; c_perceived_threat -&gt; c_arousal; set cycles to 'sigma' to derive sigma-separation statements
+[['c_arousal', 'c_perceived_threat']] ['c_arousal _||_ c_avoidance | c_perceived_threat']
+</code></pre></div>
+</div>
+<p>The d-separation criterion, which dagitty applies to any graph, is guaranteed to hold in a
+model with feedback only in special cases, a linear model among them. Sigma-separation holds
+whenever each feedback loop settles into a unique equilibrium
+(<a href="https://doi.org/10.1214/21-AOS2064">Bongers et al., 2021</a>), and <code>cycles="sigma"</code> applies
+it. A theory that posits alternative stable states, such as a calm state and a panic state
+that each sustain themselves, violates that assumption, and its statements are then not
+guaranteed.</p>
+<h3 id="what-the-causal-graph-entails">What the causal graph entails<a class="headerlink" href="#what-the-causal-graph-entails" title="Permanent link">&para;</a></h3>
+<p>A prediction or a phenomenon can state its claim in machine-readable form, as the effect of
+one construct on another or the association between two, with a sign.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">switching</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"predictions"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"claim"</span><span class="p">])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>{'kind': 'effect', 'x': 'c_modality_activation', 'y': 'c_switch_cost', 'sign': 'positive'}
+</code></pre></div>
+</div>
+<p><code>entailments()</code> reads each claim against the graph. The signs of the routes between the two
+constructs decide whether the graph entails the claim, contradicts it or leaves it
+undetermined, and <code>via</code> names the propositions the verdict rests on. For an effect claim
+that no feedback loop reaches, <code>adjustment</code> gives a smallest set of constructs whose
+adjustment would identify the effect in observational data, or a minimal set when more than
+12 constructs are candidates. Here it is the empty set. <code>identified</code> reports identification
+by adjustment alone, so an effect without such a set may still be identified by other
+means, such as the front-door criterion, and a set for a cause or an outcome marked latent
+assumes a measure of it.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">entailed</span> <span class="o">=</span> <span class="n">switching</span><span class="o">.</span><span class="n">entailments</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">entailed</span><span class="p">[</span><span class="s2">"claims"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">"sign"</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">"verdict"</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">"via"</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">"adjustment"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">entailed</span><span class="p">[</span><span class="s2">"counts"</span><span class="p">])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>pred1 effect positive entailed ['p2'] []
+pred3 effect positive entailed ['p3'] []
+pred4 association zero entailed [] None
+ph1 association positive entailed ['p1', 'p3'] None
+{'entailed': 4, 'contradicted': 0, 'undetermined': 0, 'not_evaluated': 0}
+</code></pre></div>
+</div>
+<p>The derived signs hold when the graph is the causal structure, with no common cause of two
+constructs left out unless an association stands for it, and when each directed relation
+acts in its stated direction whatever the other inputs, as in a linear model or a uniformly
+monotone one. A verdict whose <code>faithfulness</code> is true also assumes that effects do not cancel
+exactly, along a route of unknown sign or between routes of opposite signs, and the
+preregistration and the dossier end its line with <code>unless effects cancel exactly</code>. Under
+<code>cycles="sigma"</code>, the sign of an effect further assumes that the system with the intervened
+construct held fixed settles, which the stability of the system as observed does not ensure.
+The function shows what the propositions commit the theory to and does not show whether a
+claim holds in data. The checklist's derivation-chain item counts a prediction whose claim
+the graph contradicts or leaves open as not derived from the propositions it cites.</p>
+<h3 id="equivalent-models">Equivalent models<a class="headerlink" href="#equivalent-models" title="Permanent link">&para;</a></h3>
+<p>Graphs that imply the same conditional independencies are Markov equivalent, and no test of
+conditional independence can tell them apart
+(<a href="https://doi.org/10.1214/aos/1031833662">Andersson et al., 1997</a>). In structural
+equation modelling, this is the problem of equivalent models
+(<a href="https://doi.org/10.1037/0033-2909.114.1.185">MacCallum et al., 1993</a>).
+<code>equivalent_models()</code> marks each directed edge as compelled, pointing the same way in every
+equivalent graph, or reversible.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">equivalent</span> <span class="o">=</span> <span class="n">switching</span><span class="o">.</span><span class="n">equivalent_models</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">equivalent</span><span class="p">[</span><span class="s2">"v_structures"</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">equivalent</span><span class="p">[</span><span class="s2">"edges"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">edge</span><span class="p">[</span><span class="s2">"propositions"</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="s2">"from"</span><span class="p">],</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">edge</span><span class="p">[</span><span class="s2">"to"</span><span class="p">],</span> <span class="n">edge</span><span class="p">[</span><span class="s2">"status"</span><span class="p">])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>[{'a': 'c_modality_activation', 'collider': 'c_conceptual_access', 'b': 'c_lexical_familiarity'}]
+['p1'] c_sensorimotor_experience -&gt; c_modality_activation reversible
+['p2'] c_modality_activation -&gt; c_switch_cost reversible
+['p3'] c_modality_activation -&gt; c_conceptual_access compelled
+['p4'] c_lexical_familiarity -&gt; c_conceptual_access compelled
+</code></pre></div>
+</div>
+<p>The collider at conceptual access compels the two edges into it. The other two edges are
+reversible, so no test of conditional independence can tell whether sensorimotor experience
+drives modality activation or the reverse. Telling the direction apart needs an
+intervention, a temporal order or distributional assumptions such as non-Gaussian errors.
+The function does not know which constructs a study manipulates, so an edge out of a
+construct that an experiment sets is listed as reversible all the same. The rule covers
+acyclic graphs of directed relations, so for a theory with a feedback loop or an association
+the record says why it was not computed.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">panic</span><span class="o">.</span><span class="n">equivalent_models</span><span class="p">()[</span><span class="s2">"reason"</span><span class="p">])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>feedback_loop
+</code></pre></div>
+</div>
+<h3 id="comparing-the-theory-with-a-rival">Comparing the theory with a rival<a class="headerlink" href="#comparing-the-theory-with-a-rival" title="Permanent link">&para;</a></h3>
+<p>A registered alternative can state its own propositions over the theory's constructs, under
+<code>alternatives[].propositions</code>. In grounding by interaction, perceptual activation follows
+access to the concept instead of feeding it.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">rival</span> <span class="o">=</span> <span class="n">switching</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">"alternatives"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">rival</span><span class="p">[</span><span class="s2">"propositions"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="s2">"from"</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="s2">"relation"</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="s2">"to"</span><span class="p">])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>g1 c_sensorimotor_experience increases c_modality_activation
+g2 c_conceptual_access increases c_modality_activation
+g3 c_modality_activation increases c_switch_cost
+g4 c_lexical_familiarity increases c_conceptual_access
+</code></pre></div>
+</div>
+<p><code>discriminate()</code> sets the two graphs side by side. It lists the claims of the theory on which
+the two graphs give opposite verdicts, the independencies one graph implies and the other
+does not, and the effects and associations whose sign differs between them. Each of these
+is a result that could tell the two accounts apart.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">compared</span> <span class="o">=</span> <span class="n">switching</span><span class="o">.</span><span class="n">discriminate</span><span class="p">(</span><span class="s2">"alt_grounding_by_interaction"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">compared</span><span class="p">[</span><span class="s2">"markov_equivalent"</span><span class="p">],</span> <span class="n">compared</span><span class="p">[</span><span class="s2">"counts"</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">compared</span><span class="p">[</span><span class="s2">"claims"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">"theory"</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">"rival"</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">"discriminates"</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">compared</span><span class="p">[</span><span class="s2">"independencies"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="s2">"implied_by"</span><span class="p">],</span> <span class="n">record</span><span class="p">[</span><span class="s2">"statement"</span><span class="p">])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>False {'discriminating_claims': 2, 'independencies': 4, 'decisive_effects': 6, 'decisive_associations': 3}
+pred1 entailed entailed False
+pred3 entailed contradicted True
+pred4 entailed entailed False
+ph1 entailed contradicted True
+theory c_sensorimotor_experience _||_ c_conceptual_access | c_modality_activation, c_lexical_familiarity
+rival c_sensorimotor_experience _||_ c_conceptual_access | c_lexical_familiarity
+theory c_modality_activation _||_ c_lexical_familiarity | c_sensorimotor_experience
+rival c_modality_activation _||_ c_lexical_familiarity | c_sensorimotor_experience, c_conceptual_access
+</code></pre></div>
+</div>
+<p>The rival can also be a theory of its own, a <code>Theory</code> or a mapping, whose constructs are
+matched to the theory's by id. The comparison reads only the propositions each account
+states and does not say which account the data favour. The checklist's diagnosticity item
+reads the same verdicts: a prediction that names a rival in <code>diagnostic_vs</code> counts only when
+the rival's own graph does not give its claim the same verdict.</p>
+<h3 id="preregistration">Preregistration<a class="headerlink" href="#preregistration" title="Permanent link">&para;</a></h3>
+<p><code>preregister()</code> writes the theory and hypotheses sections of a preregistration as Markdown.
+Its header gives the theory's version and content hash and the status of the checklist's
+derivation chain, read with the document's <code>cycles</code>, and, when the causal graph has a
+feedback loop, a line that says whether the document refuses the loop or reads it by
+sigma-separation. A line in italics then says what the document holds and what must be added
+before registration. The hypotheses section opens with the assumptions that the verdicts on
+the claims rest on. Each hypothesis is listed with its type, its derivation, its claim and
+what the graph says of it, the adjustment an observational test would need, the auxiliary
+assumptions that protect it, the rivals it is declared to discriminate and its test record.
+The hypotheses section of the modality-switching theory reads as follows.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">text</span> <span class="o">=</span> <span class="n">switching</span><span class="o">.</span><span class="n">preregister</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">[</span><span class="n">text</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"## Hypotheses"</span><span class="p">):</span><span class="n">text</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"## Sampling plan"</span><span class="p">)])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>## Hypotheses
+_The verdicts on the claims assume that the graph of the propositions is the causal structure, with no omitted common cause of two of its constructs, that each directed relation acts in its stated direction whatever the other inputs (as in a linear model or a uniformly monotone one), that effects do not cancel exactly where a verdict says 'unless effects cancel exactly' (faithfulness) and, for feedback loops read by sigma-separation, that each loop settles to a unique equilibrium, also once the intervened construct is held fixed._
+
+1. [directional] In property verification with word frequency, word length and property typicality matched across conditions, responses are slower when the property belongs to a different modality from the preceding trial than when it belongs to the same one. (pred1; derives from: p1, p2)
+   - Claim: the effect of c_modality_activation on c_switch_cost is positive; entailed by the causal graph through p2
+   - Adjustment for an observational test: none needed
+   - Auxiliary assumptions: aux1 (core)
+   - Test record: untested
+2. [interval] In that design the switch cost lies between 20 and 60 ms, averaged over items and participants. (pred2; derives from: p1, p2)
+   - Region the claim allows: [20, 60]
+   - Auxiliary assumptions: aux1 (core)
+   - Test record: already tested: passed
+3. [point] Concurrent dynamic visual noise removes the advantage of visual properties over auditory properties in semantic categorisation, leaving a difference of zero under load in the same participants who show the advantage without it. (pred3; derives from: p3)
+   - Claim: the effect of c_modality_activation on c_conceptual_access is positive; entailed by the causal graph through p3
+   - Adjustment for an observational test: none needed
+   - Auxiliary assumptions: aux1 (core)
+   - Rivals it is declared to discriminate: alt_grounding_by_interaction (its propositions contradict the claim)
+   - Test record: untested
+4. [interval] Across a corpus of concrete nouns matched for length, modality-specific perceptual strength and lexical familiarity correlate no more strongly than 0.10 in absolute value. (pred4; derives from: p1, p4)
+   - Region the claim allows: [-0.1, 0.1]
+   - Claim: c_sensorimotor_experience and c_lexical_familiarity are independent; entailed by the causal graph
+   - Auxiliary assumptions: aux2 (core)
+   - Rivals it is declared to discriminate: alt_symbol_interdependency (its propositions contradict the claim)
+   - Test record: untested
+</code></pre></div>
+</div>
+<p>A sampling plan section, the implied conditional independencies, with a line that says
+they rest on the omissions of the graph, and a severity line for each prediction follow. A
+registry also needs the study design, the analysis plan and the
+inference criteria, which a theory file does not hold, and a template such as PRP-QUANT
+sets them out (<a href="https://doi.org/10.1037/amp0000879">Bosnjak et al., 2022</a>). Passing a path,
+as in <code>switching.preregister("prereg.md")</code>, also writes the document to disk.</p>
+<h3 id="post-data-severity">Post-data severity<a class="headerlink" href="#post-data-severity" title="Permanent link">&para;</a></h3>
+<p>A prediction with <code>bounds</code> states the region of a quantity its claim allows, and a test
+outcome can record the estimate the test observed and its standard error.
+<code>post_data_severity()</code> computes, for each such outcome, how severely the claim passed. For a
+claim with one bound, it is the post-data severity of
+<a href="https://doi.org/10.1093/bjps/axl003">Mayo and Spanos (2006)</a>: the probability that the test
+would have given a result less in accord with the claim, had the quantity been at the bound.
+For a claim with two bounds, it takes the smaller of the two one-sided values, the package's
+own extension, which equals 1 minus the p value of the z-based two one-sided tests of
+equivalence (<a href="https://doi.org/10.1177/1948550617697177">Lakens, 2017</a>).</p>
+<p>The theory's interval prediction for the switch cost records one outcome, with illustrative
+values. A second outcome is added below, as a replication whose estimate falls above the
+region.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">replicated</span> <span class="o">=</span> <span class="n">switching</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span><span class="o">.</span><span class="n">add_test_outcome</span><span class="p">(</span>
+    <span class="s2">"pred2"</span><span class="p">,</span>
+    <span class="kc">True</span><span class="p">,</span>
+    <span class="n">estimate</span><span class="o">=</span><span class="mi">63</span><span class="p">,</span>
+    <span class="n">se</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+    <span class="n">observed</span><span class="o">=</span><span class="s2">"Illustrative values: switch cost 63 ms (SE 6 ms)."</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">replicated</span><span class="o">.</span><span class="n">post_data_severity</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"outcome"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"lower"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"upper"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"estimate"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"se"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"severity"</span><span class="p">])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>0 20.0 60.0 41.0 6.0 0.999
+1 20.0 60.0 63.0 6.0 0.309
+</code></pre></div>
+</div>
+<p>The dossier writes each value beside its outcome in its test record. It writes a value that
+rounds to 1 as <code>&gt; 0.999</code> and one that rounds to 0 as <code>&lt; 0.001</code>, since a test cannot give
+certainty, and it marks an outcome recorded as passed whose estimate lies outside the region
+and one recorded as failed whose estimate lies inside it.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">dossier</span> <span class="o">=</span> <span class="n">replicated</span><span class="o">.</span><span class="n">dossier</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dossier</span><span class="p">[</span><span class="n">dossier</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"## Test record"</span><span class="p">):</span><span class="n">dossier</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"## Evidence"</span><span class="p">)])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>## Test record
+
+- pred2: passed; observed: Illustrative values, not a reported result: switch cost 41 ms (SE 6 ms).; post-data severity 0.999 for [20, 60]
+- pred2: passed; observed: Illustrative values: switch cost 63 ms (SE 6 ms).; post-data severity 0.309 for [20, 60]; recorded as passed, with the estimate outside that region
+</code></pre></div>
+</div>
+<p>The computation uses a normal approximation and treats the standard error as known, so it
+overstates the severity of an estimate inside the region when the standard error comes from
+a small sample. The standard error must describe the sampling distribution of the estimate
+at the bound. The value is nominal, so it does not account for selection, such as a subgroup
+chosen after seeing the data, and it does not check the statistical adequacy of the model
+behind the estimate. A high value does not show that the claim is true, and the checklist
+does not read it.</p>
+<h3 id="the-dossier">The dossier<a class="headerlink" href="#the-dossier" title="Permanent link">&para;</a></h3>
+<p><code>dossier()</code> assembles one Markdown document for a reviewer or an editor. Its header gives the
+content hash, the checklist version, the checklist score with its range and the gate, and,
+when the causal graph has a feedback loop, how the dossier reads it. A paragraph in italics
+then says what the score describes, what the gate checks and what the dossier is: the test
+outcomes, evidence, registrations and declared severities are as the author recorded them,
+and the dossier checks none of them beyond the inconsistencies it flags, so it is not an
+independent audit. Sections on the checklist, where the two items that decide the gate are
+marked <code>(blocker)</code>, the severities, the test record, the evidence, the claims and the causal
+graph, the equivalent models for observational data, the rivals and the provenance follow,
+and the preregistration closes it. The same theory file gives the same dossier for the same
+<code>cycles</code>, so it can be committed or attached to a submission.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">dossier</span> <span class="o">=</span> <span class="n">switching</span><span class="o">.</span><span class="n">dossier</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dossier</span><span class="p">[:</span><span class="n">dossier</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"## Checklist"</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">line</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">dossier</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span> <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"## "</span><span class="p">)])</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code># theoryforge dossier: Modality switching in grounded conceptual processing
+
+- Theory ID: modality-switching-2026
+- Content hash: sha256:c8109f9b8b7ca5df9c28ea0b42d799a4e9e608cad9cb0641e6030f9cd7bbb630
+- Maturity: developing
+- Checklist version: 3.1
+- Checklist score: 87.1 (83.5 to 89.2 with equal weights or one weight halved or doubled)
+- Checklist coverage: 0.92
+- Gate: pass
+- Blockers failed: 0
+
+_Generated by theoryforge from the file with the content hash above. The checklist score describes how completely the file states what checklist 3.1 asks for. Most items read whether a field is filled in or how a prediction is labelled, and stated claims are checked against the causal graph. Test outcomes are read only by the parsimony item, the weights are conventions, and no study has established what difference between two scores is meaningful. The score does not show that the theory is true or well reasoned. The gate reports whether either blocking item failed: at least one prediction is typed point, interval or directional, and every prediction cites declared propositions whose graph entails any claim it states, with no stated phenomenon contradicted. Under the default reading of feedback loops, a claim that names a construct on a loop or downstream of one is not read and blocks nothing. The labels are the author's and are not checked against the statements. Test outcomes, evidence, registrations and declared severities are as the author recorded them. The dossier flags a recorded pass whose estimate lies outside its claimed region, a recorded failure whose estimate lies inside it and a declared severity more than 0.2 above the rubric, and checks nothing else that the author entered. It is not an independent audit._
+
+
+['## Checklist', '## Severity (pre-data rubric of claim form)', '## Test record', '## Evidence', '## Claims and the causal graph', '## Equivalent models (observational data)', '## Rivals', '## Provenance', '## Preregistration']
+</code></pre></div>
+</div>
+<h3 id="compiling-a-measurement-model">Compiling a measurement model<a class="headerlink" href="#compiling-a-measurement-model" title="Permanent link">&para;</a></h3>
+<p><code>compile_sem()</code> writes lavaan model syntax for <code>lavaan::sem()</code>. Constructs with indicators
+become latent variables with <code>=~</code>, directed propositions labelled paths with <code>~</code> and
+associations covariances with <code>~~</code>. Comments say whether the paths are identified, or what
+identifying them would need, and list the sign each <code>increases</code> or <code>decreases</code> proposition
+states, and the effect each claim is
+about is defined with <code>:=</code>, so that lavaan estimates the quantity the claim concerns.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">switching</span><span class="o">.</span><span class="n">compile_sem</span><span class="p">())</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code># lavaan model generated by theoryforge for modality-switching-2026
+# Written for lavaan::sem(); indicator names are the sanitised measurement entries and must match columns of the data.
+# Measurement model
+c_sensorimotor_experience =~ modality_specific_perceptual_strength_ratings + sensory_experience_ratings + self_reported_frequency_of_first_hand_encounters
+c_modality_activation =~ bold_response_in_modality_specific_sensory_cortex + interference_from_a_concurrent_load_in_the_same_modality
+c_switch_cost =~ switch_minus_repeat_response_time_difference + switch_minus_repeat_error_rate_difference
+c_conceptual_access =~ semantic_categorisation_latency + lexical_decision_latency + accuracy_on_either_task
+c_lexical_familiarity =~ subjective_familiarity_ratings + corpus_frequency_of_the_word_form + age_of_acquisition
+# Structural model
+c_modality_activation ~ b_c_sensorimotor_experience_c_modality_activation*c_sensorimotor_experience
+c_switch_cost ~ b_c_modality_activation_c_switch_cost*c_modality_activation
+c_conceptual_access ~ b_c_modality_activation_c_conceptual_access*c_modality_activation
+c_conceptual_access ~ b_c_lexical_familiarity_c_conceptual_access*c_lexical_familiarity
+# Identification: the paths among the constructs form no loop, and no two constructs are joined by both a path and a covariance (a bow). The path coefficients are therefore generically identified if the measurement model identifies the constructs (Brito &amp; Pearl, 2002). Whether it does has to be checked separately.
+# Signs the theory states, which the fit does not impose
+# b_c_sensorimotor_experience_c_modality_activation &gt; 0 (p1, increases)
+# b_c_modality_activation_c_switch_cost &gt; 0 (p2, increases)
+# b_c_modality_activation_c_conceptual_access &gt; 0 (p3, increases)
+# b_c_lexical_familiarity_c_conceptual_access &gt; 0 (p4, increases)
+# Effects the claims are about, each the sum over the directed paths from cause to outcome of the product of the labels along the path
+# pred1 claims that the effect of c_modality_activation on c_switch_cost is positive.
+effect_c_modality_activation_c_switch_cost := b_c_modality_activation_c_switch_cost
+# pred3 claims that the effect of c_modality_activation on c_conceptual_access is positive.
+effect_c_modality_activation_c_conceptual_access := b_c_modality_activation_c_conceptual_access
+# Covariances the theory fixes at zero (lavaan::sem() frees them by default; delete this block to restore its defaults)
+c_sensorimotor_experience ~~ 0*c_lexical_familiarity
+c_switch_cost ~~ 0*c_conceptual_access
+</code></pre></div>
+</div>
+<p>The last block fixes at zero the covariance of the two exogenous constructs and the residual
+covariance of the two terminal ones, which two of the implied independencies require.
+<code>lavaan::sem()</code> frees them by default, so a fit with its defaults could not refute either
+statement. Deleting the block restores lavaan's defaults. The indicator names are the
+measurement entries made safe for lavaan and must match columns of the data. A construct
+with a single indicator is treated as measured without error, and a feedback loop makes the
+model non-recursive, which may leave it unidentified, so the syntax is a starting point for
+a fit.</p>
+<h2 id="rendering-and-depositing">Rendering and depositing<a class="headerlink" href="#rendering-and-depositing" title="Permanent link">&para;</a></h2>
+<p><code>render_report()</code> writes the dossier as a Quarto source document, ready to render to HTML or
+PDF. A theory file may come from someone else, so the header tells Quarto to run no code,
+compile no OJS and load no MathJax, the theory's text is escaped so that Quarto reads it as
+text, and a theory whose text Quarto would decode as a shortcode is refused. With Quarto
+1.11, reports of hostile theory files rendered this way to html, revealjs and dashboard, and
+opened in a browser that loaded their scripts and clicked their links, ran none of the code,
+shortcodes or scripts the files held. The escaping holds for Quarto and Pandoc alone:
+writers of other markup languages, such as <code>hugo-md</code>, <code>docusaurus-md</code>, <code>org</code> or <code>mediawiki</code>,
+write the text back for programs that can run it, so render such a file to <code>html</code>,
+<code>revealjs</code>, <code>dashboard</code>, <code>pdf</code>, <code>typst</code>, <code>docx</code>, <code>odt</code>, <code>pptx</code> or <code>epub</code>. Quarto also runs
+the scripts and filters that <code>_quarto.yml</code>, <code>_metadata.yml</code>, <code>_brand.yml</code> and <code>_extensions</code>
+name in the report's folder or any folder above it, so write the report into a folder of
+your own. With <code>render=False</code>, the default, it writes the <code>.qmd</code> without calling Quarto, and
+it returns the path of the file it wrote.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="c1"># Shown and not run when the page is built: it writes a file, and rendering</span>
+<span class="c1"># needs a Quarto installation.</span>
+<span class="n">report_path</span> <span class="o">=</span> <span class="n">switching</span><span class="o">.</span><span class="n">render_report</span><span class="p">(</span><span class="s2">"modality-switching.qmd"</span><span class="p">)</span>
+</code></pre></div>
+<p><code>osf_push()</code> deposits the dossier on an Open Science Framework node, as <code>&lt;id&gt;.dossier.md</code>.
+It defaults to <code>dry_run=True</code>, which assembles the request and returns it without sending
+anything, so the planned deposit can be inspected offline and without a token.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">switching</span><span class="o">.</span><span class="n">osf_push</span><span class="p">(</span><span class="n">node</span><span class="o">=</span><span class="s2">"ab12c"</span><span class="p">),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+</code></pre></div>
+<div class="result">
+<div class="language-json highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"dry_run"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"request"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PUT"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://files.osf.io/v1/resources/ab12c/providers/osfstorage/?kind=file&amp;name=modality-switching-2026.dossier.md"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"filename"</span><span class="p">:</span><span class="w"> </span><span class="s2">"modality-switching-2026.dossier.md"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"content_bytes"</span><span class="p">:</span><span class="w"> </span><span class="mi">15068</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"set dry_run=False with a valid token and node to perform the upload"</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+<p>A live deposit needs <code>dry_run=False</code>, a personal access token and the node id. OSF refuses a
+second file with the same name, which <code>osf_push()</code> raises as <code>OSFUploadError</code> with HTTP 409.
+Pass a filename that names the version, or <code>overwrite=True</code> to send the dossier to the
+existing file as a new OSF version.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="n">switching</span><span class="o">.</span><span class="n">osf_push</span><span class="p">(</span><span class="n">node</span><span class="o">=</span><span class="s2">"ab12c"</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"OSF_PAT"</span><span class="p">],</span> <span class="n">dry_run</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="visualising-the-theory">Visualising the theory<a class="headerlink" href="#visualising-the-theory" title="Permanent link">&para;</a></h2>
+<p><code>diagram()</code> returns ten views of a theory. Seven are graphs written in Graphviz DOT, or for
+the <code>causal_dag</code> view in DAGitty's syntax, and three are SVG images. The
+<a href="../getting-started/#drawing-the-theory">Get started</a> page shows the nomological network and
+the causal graph. The views below draw the panic-network theory, which records test outcomes
+and scope conditions, and each is drawn with <code>render_diagram()</code>, as in
+<code>tf.render_diagram(panic, "workflow")</code>, which needs the render extra. The <code>workflow</code> view
+traces the theory from its constructs through its propositions and predictions to the
+recorded test outcomes.</p>
+<div class="tf-figure tf-diagram"><svg width="512pt" height="313pt"
+ viewBox="0.00 0.00 512.00 313.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 298.4)">
+<title>workflow</title>
+<g id="clust1" class="cluster">
+<title>cluster_build</title>
+<path fill="none" stroke="#c4d1d9" d="M20,-10C20,-10 125.79,-10 125.79,-10 131.79,-10 137.79,-16 137.79,-22 137.79,-22 137.79,-199 137.79,-199 137.79,-205 131.79,-211 125.79,-211 125.79,-211 20,-211 20,-211 14,-211 8,-205 8,-199 8,-199 8,-22 8,-22 8,-16 14,-10 20,-10"/>
+<text xml:space="preserve" text-anchor="middle" x="72.89" y="-196.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#5b7285">building</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_relate</title>
+<path fill="none" stroke="#c4d1d9" d="M165.79,-8C165.79,-8 233.33,-8 233.33,-8 239.33,-8 245.33,-14 245.33,-20 245.33,-20 245.33,-201 245.33,-201 245.33,-207 239.33,-213 233.33,-213 233.33,-213 165.79,-213 165.79,-213 159.79,-213 153.79,-207 153.79,-201 153.79,-201 153.79,-20 153.79,-20 153.79,-14 159.79,-8 165.79,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="199.56" y="-198.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#5b7285">propositions</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_predict</title>
+<path fill="none" stroke="#c4d1d9" d="M273.33,-8C273.33,-8 348.37,-8 348.37,-8 354.37,-8 360.37,-14 360.37,-20 360.37,-20 360.37,-264 360.37,-264 360.37,-270 354.37,-276 348.37,-276 348.37,-276 273.33,-276 273.33,-276 267.33,-276 261.33,-270 261.33,-264 261.33,-264 261.33,-20 261.33,-20 261.33,-14 267.33,-8 273.33,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="310.85" y="-261.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#5b7285">predictions</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_test</title>
+<path fill="none" stroke="#c4d1d9" d="M388.37,-8C388.37,-8 463.41,-8 463.41,-8 469.41,-8 475.41,-14 475.41,-20 475.41,-20 475.41,-138 475.41,-138 475.41,-144 469.41,-150 463.41,-150 463.41,-150 388.37,-150 388.37,-150 382.37,-150 376.37,-144 376.37,-138 376.37,-138 376.37,-20 376.37,-20 376.37,-14 382.37,-8 388.37,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="425.89" y="-135.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#5b7285">testing</text>
+</g>
+<!-- c_arousal -->
+<g id="node1" class="node">
+<title>c_arousal</title>
+<path fill="#e4f1f1" stroke="#1e7b7b" stroke-width="1.1" d="M108.04,-59.7C108.04,-59.7 37.75,-59.7 37.75,-59.7 31.75,-59.7 25.75,-53.7 25.75,-47.7 25.75,-47.7 25.75,-30.3 25.75,-30.3 25.75,-24.3 31.75,-18.3 37.75,-18.3 37.75,-18.3 108.04,-18.3 108.04,-18.3 114.04,-18.3 120.04,-24.3 120.04,-30.3 120.04,-30.3 120.04,-47.7 120.04,-47.7 120.04,-53.7 114.04,-59.7 108.04,-59.7"/>
+<text xml:space="preserve" text-anchor="middle" x="72.89" y="-42.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">Physiological</text>
+<text xml:space="preserve" text-anchor="middle" x="72.89" y="-28.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">arousal</text>
+</g>
+<!-- prop_p1 -->
+<g id="node4" class="node">
+<title>prop_p1</title>
+<path fill="#fbf1dc" stroke="#9c6b14" stroke-width="1.1" d="M225.33,-57.7C225.33,-57.7 173.79,-57.7 173.79,-57.7 167.79,-57.7 161.79,-51.7 161.79,-45.7 161.79,-45.7 161.79,-28.3 161.79,-28.3 161.79,-22.3 167.79,-16.3 173.79,-16.3 173.79,-16.3 225.33,-16.3 225.33,-16.3 231.33,-16.3 237.33,-22.3 237.33,-28.3 237.33,-28.3 237.33,-45.7 237.33,-45.7 237.33,-51.7 231.33,-57.7 225.33,-57.7"/>
+<text xml:space="preserve" text-anchor="middle" x="199.56" y="-40.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">p1</text>
+<text xml:space="preserve" text-anchor="middle" x="199.56" y="-26.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">increases</text>
+</g>
+<!-- c_arousal&#45;&gt;prop_p1 -->
+<g id="edge1" class="edge">
+<title>c_arousal&#45;&gt;prop_p1</title>
+<path fill="none" stroke="#7b909f" d="M120.32,-38.26C131.02,-38.08 142.4,-37.9 153.07,-37.73"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="152.97,-40.18 159.93,-37.62 152.89,-35.28 152.97,-40.18"/>
+</g>
+<!-- c_perceived_threat -->
+<g id="node2" class="node">
+<title>c_perceived_threat</title>
+<path fill="#e4f1f1" stroke="#1e7b7b" stroke-width="1.1" d="M117.79,-118C117.79,-118 28,-118 28,-118 22,-118 16,-112 16,-106 16,-106 16,-94 16,-94 16,-88 22,-82 28,-82 28,-82 117.79,-82 117.79,-82 123.79,-82 129.79,-88 129.79,-94 129.79,-94 129.79,-106 129.79,-106 129.79,-112 123.79,-118 117.79,-118"/>
+<text xml:space="preserve" text-anchor="middle" x="72.89" y="-96.3" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">Perceived threat</text>
+</g>
+<!-- prop_p2 -->
+<g id="node5" class="node">
+<title>prop_p2</title>
+<path fill="#fbf1dc" stroke="#9c6b14" stroke-width="1.1" d="M225.33,-183.7C225.33,-183.7 173.79,-183.7 173.79,-183.7 167.79,-183.7 161.79,-177.7 161.79,-171.7 161.79,-171.7 161.79,-154.3 161.79,-154.3 161.79,-148.3 167.79,-142.3 173.79,-142.3 173.79,-142.3 225.33,-142.3 225.33,-142.3 231.33,-142.3 237.33,-148.3 237.33,-154.3 237.33,-154.3 237.33,-171.7 237.33,-171.7 237.33,-177.7 231.33,-183.7 225.33,-183.7"/>
+<text xml:space="preserve" text-anchor="middle" x="199.56" y="-166.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">p2</text>
+<text xml:space="preserve" text-anchor="middle" x="199.56" y="-152.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">increases</text>
+</g>
+<!-- c_perceived_threat&#45;&gt;prop_p2 -->
+<g id="edge3" class="edge">
+<title>c_perceived_threat&#45;&gt;prop_p2</title>
+<path fill="none" stroke="#7b909f" d="M116.07,-118.53C123.36,-121.91 130.83,-125.48 137.79,-129 143.33,-131.8 149.09,-134.84 154.76,-137.92"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="153.23,-139.88 160.54,-141.09 155.58,-135.58 153.23,-139.88"/>
+</g>
+<!-- prop_p3 -->
+<g id="node6" class="node">
+<title>prop_p3</title>
+<path fill="#fbf1dc" stroke="#9c6b14" stroke-width="1.1" d="M218.2,-120.7C218.2,-120.7 180.91,-120.7 180.91,-120.7 174.91,-120.7 168.91,-114.7 168.91,-108.7 168.91,-108.7 168.91,-91.3 168.91,-91.3 168.91,-85.3 174.91,-79.3 180.91,-79.3 180.91,-79.3 218.2,-79.3 218.2,-79.3 224.2,-79.3 230.2,-85.3 230.2,-91.3 230.2,-91.3 230.2,-108.7 230.2,-108.7 230.2,-114.7 224.2,-120.7 218.2,-120.7"/>
+<text xml:space="preserve" text-anchor="middle" x="199.56" y="-103.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">p3</text>
+<text xml:space="preserve" text-anchor="middle" x="199.56" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">causes</text>
+</g>
+<!-- c_perceived_threat&#45;&gt;prop_p3 -->
+<g id="edge5" class="edge">
+<title>c_perceived_threat&#45;&gt;prop_p3</title>
+<path fill="none" stroke="#7b909f" d="M130.03,-100C140.22,-100 150.64,-100 160.17,-100"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="160.14,-102.45 167.14,-100 160.14,-97.55 160.14,-102.45"/>
+</g>
+<!-- c_avoidance -->
+<g id="node3" class="node">
+<title>c_avoidance</title>
+<path fill="#e4f1f1" stroke="#1e7b7b" stroke-width="1.1" d="M100.54,-181.7C100.54,-181.7 45.25,-181.7 45.25,-181.7 39.25,-181.7 33.25,-175.7 33.25,-169.7 33.25,-169.7 33.25,-152.3 33.25,-152.3 33.25,-146.3 39.25,-140.3 45.25,-140.3 45.25,-140.3 100.54,-140.3 100.54,-140.3 106.54,-140.3 112.54,-146.3 112.54,-152.3 112.54,-152.3 112.54,-169.7 112.54,-169.7 112.54,-175.7 106.54,-181.7 100.54,-181.7"/>
+<text xml:space="preserve" text-anchor="middle" x="72.89" y="-164.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">Avoidance</text>
+<text xml:space="preserve" text-anchor="middle" x="72.89" y="-150.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">behaviour</text>
+</g>
+<!-- prop_p1&#45;&gt;c_perceived_threat -->
+<g id="edge2" class="edge">
+<title>prop_p1&#45;&gt;c_perceived_threat</title>
+<path fill="none" stroke="#7b909f" stroke-dasharray="5,2" d="M161.87,-58.18C153.99,-62.54 145.67,-67.02 137.79,-71 133.22,-73.31 128.44,-75.64 123.62,-77.92"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="122.73,-75.64 117.44,-80.82 124.81,-80.07 122.73,-75.64"/>
+</g>
+<!-- pred_pred1 -->
+<g id="node7" class="node">
+<title>pred_pred1</title>
+<path fill="#e7edf5" stroke="#33567a" stroke-width="1.1" d="M326.12,-57.7C326.12,-57.7 295.58,-57.7 295.58,-57.7 289.58,-57.7 283.58,-51.7 283.58,-45.7 283.58,-45.7 283.58,-28.3 283.58,-28.3 283.58,-22.3 289.58,-16.3 295.58,-16.3 295.58,-16.3 326.12,-16.3 326.12,-16.3 332.12,-16.3 338.12,-22.3 338.12,-28.3 338.12,-28.3 338.12,-45.7 338.12,-45.7 338.12,-51.7 332.12,-57.7 326.12,-57.7"/>
+<text xml:space="preserve" text-anchor="middle" x="310.85" y="-40.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">pred1</text>
+<text xml:space="preserve" text-anchor="middle" x="310.85" y="-26.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">point</text>
+</g>
+<!-- prop_p1&#45;&gt;pred_pred1 -->
+<g id="edge7" class="edge">
+<title>prop_p1&#45;&gt;pred_pred1</title>
+<path fill="none" stroke="#7b909f" d="M237.87,-37C249.81,-37 262.98,-37 274.76,-37"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="274.54,-39.45 281.54,-37 274.54,-34.55 274.54,-39.45"/>
+</g>
+<!-- pred_pred_indep -->
+<g id="node10" class="node">
+<title>pred_pred_indep</title>
+<path fill="#e7edf5" stroke="#33567a" stroke-width="1.1" d="M340.37,-120.7C340.37,-120.7 281.33,-120.7 281.33,-120.7 275.33,-120.7 269.33,-114.7 269.33,-108.7 269.33,-108.7 269.33,-91.3 269.33,-91.3 269.33,-85.3 275.33,-79.3 281.33,-79.3 281.33,-79.3 340.37,-79.3 340.37,-79.3 346.37,-79.3 352.37,-85.3 352.37,-91.3 352.37,-91.3 352.37,-108.7 352.37,-108.7 352.37,-114.7 346.37,-120.7 340.37,-120.7"/>
+<text xml:space="preserve" text-anchor="middle" x="310.85" y="-103.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">pred_indep</text>
+<text xml:space="preserve" text-anchor="middle" x="310.85" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">interval</text>
+</g>
+<!-- prop_p1&#45;&gt;pred_pred_indep -->
+<g id="edge11" class="edge">
+<title>prop_p1&#45;&gt;pred_pred_indep</title>
+<path fill="none" stroke="#7b909f" d="M237.26,-58.15C246.45,-63.45 256.4,-69.19 265.9,-74.67"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="264.47,-76.67 271.75,-78.04 266.91,-72.42 264.47,-76.67"/>
+</g>
+<!-- prop_p2&#45;&gt;c_avoidance -->
+<g id="edge4" class="edge">
+<title>prop_p2&#45;&gt;c_avoidance</title>
+<path fill="none" stroke="#7b909f" stroke-dasharray="5,2" d="M161.3,-162.4C148.8,-162.2 134.68,-161.98 121.5,-161.76"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="121.55,-159.31 114.51,-161.65 121.47,-164.21 121.55,-159.31"/>
+</g>
+<!-- pred_pred2 -->
+<g id="node8" class="node">
+<title>pred_pred2</title>
+<path fill="#e7edf5" stroke="#33567a" stroke-width="1.1" d="M331.37,-183.7C331.37,-183.7 290.33,-183.7 290.33,-183.7 284.33,-183.7 278.33,-177.7 278.33,-171.7 278.33,-171.7 278.33,-154.3 278.33,-154.3 278.33,-148.3 284.33,-142.3 290.33,-142.3 290.33,-142.3 331.37,-142.3 331.37,-142.3 337.37,-142.3 343.37,-148.3 343.37,-154.3 343.37,-154.3 343.37,-171.7 343.37,-171.7 343.37,-177.7 337.37,-183.7 331.37,-183.7"/>
+<text xml:space="preserve" text-anchor="middle" x="310.85" y="-166.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">pred2</text>
+<text xml:space="preserve" text-anchor="middle" x="310.85" y="-152.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">interval</text>
+</g>
+<!-- prop_p2&#45;&gt;pred_pred2 -->
+<g id="edge9" class="edge">
+<title>prop_p2&#45;&gt;pred_pred2</title>
+<path fill="none" stroke="#7b909f" d="M237.87,-163C248.01,-163 259.05,-163 269.36,-163"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="269.3,-165.45 276.3,-163 269.3,-160.55 269.3,-165.45"/>
+</g>
+<!-- pred_pred3 -->
+<g id="node9" class="node">
+<title>pred_pred3</title>
+<path fill="#e7edf5" stroke="#33567a" stroke-width="1.1" d="M339.24,-246.7C339.24,-246.7 282.45,-246.7 282.45,-246.7 276.45,-246.7 270.45,-240.7 270.45,-234.7 270.45,-234.7 270.45,-217.3 270.45,-217.3 270.45,-211.3 276.45,-205.3 282.45,-205.3 282.45,-205.3 339.24,-205.3 339.24,-205.3 345.24,-205.3 351.24,-211.3 351.24,-217.3 351.24,-217.3 351.24,-234.7 351.24,-234.7 351.24,-240.7 345.24,-246.7 339.24,-246.7"/>
+<text xml:space="preserve" text-anchor="middle" x="310.85" y="-229.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">pred3</text>
+<text xml:space="preserve" text-anchor="middle" x="310.85" y="-215.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">directional</text>
+</g>
+<!-- prop_p2&#45;&gt;pred_pred3 -->
+<g id="edge10" class="edge">
+<title>prop_p2&#45;&gt;pred_pred3</title>
+<path fill="none" stroke="#7b909f" d="M237.26,-184.15C246.45,-189.45 256.4,-195.19 265.9,-200.67"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="264.47,-202.67 271.75,-204.04 266.91,-198.42 264.47,-202.67"/>
+</g>
+<!-- prop_p2&#45;&gt;pred_pred_indep -->
+<g id="edge12" class="edge">
+<title>prop_p2&#45;&gt;pred_pred_indep</title>
+<path fill="none" stroke="#7b909f" d="M237.26,-141.85C246.45,-136.55 256.4,-130.81 265.9,-125.33"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="266.91,-127.58 271.75,-121.96 264.47,-123.33 266.91,-127.58"/>
+</g>
+<!-- prop_p3&#45;&gt;c_arousal -->
+<g id="edge6" class="edge">
+<title>prop_p3&#45;&gt;c_arousal</title>
+<path fill="none" stroke="#7b909f" stroke-dasharray="5,2" d="M168.72,-85.4C155.45,-78.91 139.47,-71.09 124.44,-63.73"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="125.87,-61.7 118.51,-60.83 123.72,-66.11 125.87,-61.7"/>
+</g>
+<!-- prop_p3&#45;&gt;pred_pred1 -->
+<g id="edge8" class="edge">
+<title>prop_p3&#45;&gt;pred_pred1</title>
+<path fill="none" stroke="#7b909f" d="M230.71,-82.62C244.7,-74.55 261.39,-64.93 275.83,-56.61"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="277,-58.77 281.84,-53.15 274.55,-54.52 277,-58.77"/>
+</g>
+<!-- prop_p3&#45;&gt;pred_pred_indep -->
+<g id="edge13" class="edge">
+<title>prop_p3&#45;&gt;pred_pred_indep</title>
+<path fill="none" stroke="#7b909f" d="M230.71,-100C239.99,-100 250.46,-100 260.67,-100"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="260.64,-102.45 267.64,-100 260.64,-97.55 260.64,-102.45"/>
+</g>
+<!-- outcome_pred1 -->
+<g id="node11" class="node">
+<title>outcome_pred1</title>
+<path fill="#e5f2e7" stroke="#3e7a46" stroke-width="1.1" d="M444.91,-57.7C444.91,-57.7 406.87,-57.7 406.87,-57.7 400.87,-57.7 394.87,-51.7 394.87,-45.7 394.87,-45.7 394.87,-28.3 394.87,-28.3 394.87,-22.3 400.87,-16.3 406.87,-16.3 406.87,-16.3 444.91,-16.3 444.91,-16.3 450.91,-16.3 456.91,-22.3 456.91,-28.3 456.91,-28.3 456.91,-45.7 456.91,-45.7 456.91,-51.7 450.91,-57.7 444.91,-57.7"/>
+<text xml:space="preserve" text-anchor="middle" x="425.89" y="-40.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">pred1</text>
+<text xml:space="preserve" text-anchor="middle" x="425.89" y="-26.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">passed</text>
+</g>
+<!-- pred_pred1&#45;&gt;outcome_pred1 -->
+<g id="edge14" class="edge">
+<title>pred_pred1&#45;&gt;outcome_pred1</title>
+<path fill="none" stroke="#7b909f" d="M338.64,-37C352.85,-37 370.57,-37 386.24,-37"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="386.19,-39.45 393.19,-37 386.19,-34.55 386.19,-39.45"/>
+</g>
+<!-- outcome_pred_indep -->
+<g id="node12" class="node">
+<title>outcome_pred_indep</title>
+<path fill="#f9e5e4" stroke="#b2453c" stroke-width="1.1" d="M455.41,-120.7C455.41,-120.7 396.37,-120.7 396.37,-120.7 390.37,-120.7 384.37,-114.7 384.37,-108.7 384.37,-108.7 384.37,-91.3 384.37,-91.3 384.37,-85.3 390.37,-79.3 396.37,-79.3 396.37,-79.3 455.41,-79.3 455.41,-79.3 461.41,-79.3 467.41,-85.3 467.41,-91.3 467.41,-91.3 467.41,-108.7 467.41,-108.7 467.41,-114.7 461.41,-120.7 455.41,-120.7"/>
+<text xml:space="preserve" text-anchor="middle" x="425.89" y="-103.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">pred_indep</text>
+<text xml:space="preserve" text-anchor="middle" x="425.89" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">failed</text>
+</g>
+<!-- pred_pred_indep&#45;&gt;outcome_pred_indep -->
+<g id="edge15" class="edge">
+<title>pred_pred_indep&#45;&gt;outcome_pred_indep</title>
+<path fill="none" stroke="#7b909f" d="M352.66,-100C360.18,-100 368.11,-100 375.85,-100"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="375.63,-102.45 382.63,-100 375.63,-97.55 375.63,-102.45"/>
+</g>
+</g>
+</svg>
+</div>
+
+<p>The <code>context</code> view places the theory among its scope conditions and the rivals it is meant
+to outpredict.</p>
+<div class="tf-figure tf-diagram"><svg width="649pt" height="318pt"
+ viewBox="0.00 0.00 649.00 318.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 303.8)">
+<title>context</title>
+<!-- theory -->
+<g id="node1" class="node">
+<title>theory</title>
+<ellipse fill="#12283a" stroke="#12283a" stroke-width="1.1" cx="306.12" cy="-146.7" rx="86.83" ry="29.27"/>
+<text xml:space="preserve" text-anchor="middle" x="306.12" y="-149.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#ffffff">Network theory of</text>
+<text xml:space="preserve" text-anchor="middle" x="306.12" y="-136.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#ffffff">panic disorder</text>
+</g>
+<!-- c_arousal -->
+<g id="node2" class="node">
+<title>c_arousal</title>
+<path fill="#e4f1f1" stroke="#1e7b7b" stroke-width="1.1" d="M592.36,-289.4C592.36,-289.4 522.07,-289.4 522.07,-289.4 516.07,-289.4 510.07,-283.4 510.07,-277.4 510.07,-277.4 510.07,-260 510.07,-260 510.07,-254 516.07,-248 522.07,-248 522.07,-248 592.36,-248 592.36,-248 598.36,-248 604.36,-254 604.36,-260 604.36,-260 604.36,-277.4 604.36,-277.4 604.36,-283.4 598.36,-289.4 592.36,-289.4"/>
+<text xml:space="preserve" text-anchor="middle" x="557.21" y="-271.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">Physiological</text>
+<text xml:space="preserve" text-anchor="middle" x="557.21" y="-258.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">arousal</text>
+</g>
+<!-- theory&#45;&gt;c_arousal -->
+<g id="edge1" class="edge">
+<title>theory&#45;&gt;c_arousal</title>
+<path fill="none" stroke="#7b909f" d="M356.57,-171C373.21,-179.18 391.87,-188.34 408.94,-196.7 440.96,-212.39 476.92,-229.97 505.29,-243.83"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="503.98,-245.92 511.34,-246.79 506.13,-241.52 503.98,-245.92"/>
+</g>
+<!-- c_perceived_threat -->
+<g id="node3" class="node">
+<title>c_perceived_threat</title>
+<path fill="#e4f1f1" stroke="#1e7b7b" stroke-width="1.1" d="M602.11,-225.7C602.11,-225.7 512.32,-225.7 512.32,-225.7 506.32,-225.7 500.32,-219.7 500.32,-213.7 500.32,-213.7 500.32,-201.7 500.32,-201.7 500.32,-195.7 506.32,-189.7 512.32,-189.7 512.32,-189.7 602.11,-189.7 602.11,-189.7 608.11,-189.7 614.11,-195.7 614.11,-201.7 614.11,-201.7 614.11,-213.7 614.11,-213.7 614.11,-219.7 608.11,-225.7 602.11,-225.7"/>
+<text xml:space="preserve" text-anchor="middle" x="557.21" y="-204" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">Perceived threat</text>
+</g>
+<!-- theory&#45;&gt;c_perceived_threat -->
+<g id="edge2" class="edge">
+<title>theory&#45;&gt;c_perceived_threat</title>
+<path fill="none" stroke="#7b909f" d="M377.17,-163.85C413.29,-172.7 457.03,-183.41 492.23,-192.03"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="491.21,-194.3 498.59,-193.59 492.38,-189.55 491.21,-194.3"/>
+</g>
+<!-- c_avoidance -->
+<g id="node4" class="node">
+<title>c_avoidance</title>
+<path fill="#e4f1f1" stroke="#1e7b7b" stroke-width="1.1" d="M584.86,-167.4C584.86,-167.4 529.57,-167.4 529.57,-167.4 523.57,-167.4 517.57,-161.4 517.57,-155.4 517.57,-155.4 517.57,-138 517.57,-138 517.57,-132 523.57,-126 529.57,-126 529.57,-126 584.86,-126 584.86,-126 590.86,-126 596.86,-132 596.86,-138 596.86,-138 596.86,-155.4 596.86,-155.4 596.86,-161.4 590.86,-167.4 584.86,-167.4"/>
+<text xml:space="preserve" text-anchor="middle" x="557.21" y="-149.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">Avoidance</text>
+<text xml:space="preserve" text-anchor="middle" x="557.21" y="-136.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">behaviour</text>
+</g>
+<!-- theory&#45;&gt;c_avoidance -->
+<g id="edge3" class="edge">
+<title>theory&#45;&gt;c_avoidance</title>
+<path fill="none" stroke="#7b909f" d="M393.19,-146.7C431.92,-146.7 476.15,-146.7 508.76,-146.7"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="508.69,-149.15 515.69,-146.7 508.69,-144.25 508.69,-149.15"/>
+</g>
+<!-- alt_cognitive -->
+<g id="node10" class="node">
+<title>alt_cognitive</title>
+<path fill="#f1f1f1" stroke="#8a8a8a" stroke-width="1.1" stroke-dasharray="5,2" d="M608.48,-104.4C608.48,-104.4 505.94,-104.4 505.94,-104.4 499.94,-104.4 493.94,-98.4 493.94,-92.4 493.94,-92.4 493.94,-75 493.94,-75 493.94,-69 499.94,-63 505.94,-63 505.94,-63 608.48,-63 608.48,-63 614.48,-63 620.48,-69 620.48,-75 620.48,-75 620.48,-92.4 620.48,-92.4 620.48,-98.4 614.48,-104.4 608.48,-104.4"/>
+<text xml:space="preserve" text-anchor="middle" x="557.21" y="-86.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">Cognitive model of</text>
+<text xml:space="preserve" text-anchor="middle" x="557.21" y="-73.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">panic</text>
+</g>
+<!-- theory&#45;&gt;alt_cognitive -->
+<g id="edge9" class="edge">
+<title>theory&#45;&gt;alt_cognitive</title>
+<path fill="none" stroke="#7b909f" stroke-dasharray="5,2" d="M376.5,-129.15C410.49,-120.56 451.34,-110.22 485.5,-101.58"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="485.92,-104 492.11,-99.91 484.72,-99.25 485.92,-104"/>
+<text xml:space="preserve" text-anchor="middle" x="443.44" y="-124.09" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#0f6e6e">contrasts with</text>
+</g>
+<!-- alt_biological -->
+<g id="node11" class="node">
+<title>alt_biological</title>
+<path fill="#f1f1f1" stroke="#8a8a8a" stroke-width="1.1" stroke-dasharray="5,2" d="M601.73,-41.4C601.73,-41.4 512.69,-41.4 512.69,-41.4 506.69,-41.4 500.69,-35.4 500.69,-29.4 500.69,-29.4 500.69,-12 500.69,-12 500.69,-6 506.69,0 512.69,0 512.69,0 601.73,0 601.73,0 607.73,0 613.73,-6 613.73,-12 613.73,-12 613.73,-29.4 613.73,-29.4 613.73,-35.4 607.73,-41.4 601.73,-41.4"/>
+<text xml:space="preserve" text-anchor="middle" x="557.21" y="-23.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">Biological model</text>
+<text xml:space="preserve" text-anchor="middle" x="557.21" y="-10.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">of panic</text>
+</g>
+<!-- theory&#45;&gt;alt_biological -->
+<g id="edge10" class="edge">
+<title>theory&#45;&gt;alt_biological</title>
+<path fill="none" stroke="#7b909f" stroke-dasharray="5,2" d="M348.09,-120.72C366.42,-109.5 388.46,-96.55 408.94,-85.95 437.32,-71.27 469.7,-56.69 496.86,-45.05"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="497.51,-47.44 502.98,-42.45 495.58,-42.94 497.51,-47.44"/>
+<text xml:space="preserve" text-anchor="middle" x="443.44" y="-89.2" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#0f6e6e">contrasts with</text>
+</g>
+<!-- scope1 -->
+<g id="node5" class="node">
+<title>scope1</title>
+<polygon fill="#fbf7ea" stroke="#b49b55" stroke-width="1.1" points="86.41,-288.7 35.62,-288.7 35.62,-252.7 92.41,-252.7 92.41,-282.7 86.41,-288.7"/>
+<polyline fill="none" stroke="#b49b55" stroke-width="1.1" points="86.41,-288.7 86.41,-282.7"/>
+<polyline fill="none" stroke="#b49b55" stroke-width="1.1" points="92.41,-282.7 86.41,-282.7"/>
+<text xml:space="preserve" text-anchor="middle" x="64.02" y="-267" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">adults</text>
+</g>
+<!-- scope1&#45;&gt;theory -->
+<g id="edge4" class="edge">
+<title>scope1&#45;&gt;theory</title>
+<path fill="none" stroke="#7b909f" stroke-dasharray="1,5" d="M92.67,-258.08C103.69,-253.03 116.48,-247.12 128.04,-241.7 161.6,-225.95 170.5,-223.01 203.29,-205.7 220.52,-196.6 239.05,-186.1 255.51,-176.49"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="256.32,-178.85 261.13,-173.2 253.85,-174.63 256.32,-178.85"/>
+<text xml:space="preserve" text-anchor="middle" x="173.67" y="-237.53" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#0f6e6e">holds within</text>
+</g>
+<!-- scope2 -->
+<g id="node6" class="node">
+<title>scope2</title>
+<polygon fill="#fbf7ea" stroke="#b49b55" stroke-width="1.1" points="100.29,-230.4 21.75,-230.4 21.75,-189 106.29,-189 106.29,-224.4 100.29,-230.4"/>
+<polyline fill="none" stroke="#b49b55" stroke-width="1.1" points="100.29,-230.4 100.29,-224.4"/>
+<polyline fill="none" stroke="#b49b55" stroke-width="1.1" points="106.29,-224.4 100.29,-224.4"/>
+<text xml:space="preserve" text-anchor="middle" x="64.02" y="-212.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">non&#45;clinical</text>
+<text xml:space="preserve" text-anchor="middle" x="64.02" y="-199.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">baseline</text>
+</g>
+<!-- scope2&#45;&gt;theory -->
+<g id="edge5" class="edge">
+<title>scope2&#45;&gt;theory</title>
+<path fill="none" stroke="#7b909f" stroke-dasharray="1,5" d="M106.57,-198.8C140.16,-189.98 188.37,-177.33 228.86,-166.71"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="229.24,-169.14 235.39,-165 228,-164.4 229.24,-169.14"/>
+<text xml:space="preserve" text-anchor="middle" x="173.67" y="-190.77" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#0f6e6e">holds within</text>
+</g>
+<!-- scope3 -->
+<g id="node7" class="node">
+<title>scope3</title>
+<polygon fill="#fbf7ea" stroke="#b49b55" stroke-width="1.1" points="112.29,-167.4 9.75,-167.4 9.75,-126 118.29,-126 118.29,-161.4 112.29,-167.4"/>
+<polyline fill="none" stroke="#b49b55" stroke-width="1.1" points="112.29,-167.4 112.29,-161.4"/>
+<polyline fill="none" stroke="#b49b55" stroke-width="1.1" points="118.29,-161.4 112.29,-161.4"/>
+<text xml:space="preserve" text-anchor="middle" x="64.02" y="-149.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">no beta&#45;blocker</text>
+<text xml:space="preserve" text-anchor="middle" x="64.02" y="-136.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">medication</text>
+</g>
+<!-- scope3&#45;&gt;theory -->
+<g id="edge6" class="edge">
+<title>scope3&#45;&gt;theory</title>
+<path fill="none" stroke="#7b909f" stroke-dasharray="1,5" d="M118.6,-146.7C145.75,-146.7 179.53,-146.7 210.84,-146.7"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="210.66,-149.15 217.66,-146.7 210.66,-144.25 210.66,-149.15"/>
+<text xml:space="preserve" text-anchor="middle" x="173.67" y="-149.95" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#0f6e6e">holds within</text>
+</g>
+<!-- scope4 -->
+<g id="node8" class="node">
+<title>scope4</title>
+<polygon fill="#fbf7ea" stroke="#b49b55" stroke-width="1.1" points="105.91,-103.7 16.12,-103.7 16.12,-67.7 111.91,-67.7 111.91,-97.7 105.91,-103.7"/>
+<polyline fill="none" stroke="#b49b55" stroke-width="1.1" points="105.91,-103.7 105.91,-97.7"/>
+<polyline fill="none" stroke="#b49b55" stroke-width="1.1" points="111.91,-97.7 105.91,-97.7"/>
+<text xml:space="preserve" text-anchor="middle" x="64.02" y="-82" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">waking hours</text>
+</g>
+<!-- scope4&#45;&gt;theory -->
+<g id="edge7" class="edge">
+<title>scope4&#45;&gt;theory</title>
+<path fill="none" stroke="#7b909f" stroke-dasharray="1,5" d="M112.46,-97.75C145.37,-106.11 189.96,-117.44 227.95,-127.09"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="227.09,-129.4 234.48,-128.75 228.3,-124.66 227.09,-129.4"/>
+<text xml:space="preserve" text-anchor="middle" x="173.67" y="-123.1" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#0f6e6e">holds within</text>
+</g>
+<!-- scope5 -->
+<g id="node9" class="node">
+<title>scope5</title>
+<polygon fill="#fbf7ea" stroke="#b49b55" stroke-width="1.1" points="122.04,-45.7 0,-45.7 0,-9.7 128.04,-9.7 128.04,-39.7 122.04,-45.7"/>
+<polyline fill="none" stroke="#b49b55" stroke-width="1.1" points="122.04,-45.7 122.04,-39.7"/>
+<polyline fill="none" stroke="#b49b55" stroke-width="1.1" points="128.04,-39.7 122.04,-39.7"/>
+<text xml:space="preserve" text-anchor="middle" x="64.02" y="-24" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">community sample</text>
+</g>
+<!-- scope5&#45;&gt;theory -->
+<g id="edge8" class="edge">
+<title>scope5&#45;&gt;theory</title>
+<path fill="none" stroke="#7b909f" stroke-dasharray="1,5" d="M109.75,-46.19C137.08,-57.81 172.57,-73.48 203.29,-88.95 220.29,-97.51 238.48,-107.54 254.71,-116.81"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="253.42,-118.89 260.71,-120.26 255.86,-114.64 253.42,-118.89"/>
+<text xml:space="preserve" text-anchor="middle" x="173.67" y="-92.2" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#0f6e6e">holds within</text>
+</g>
+</g>
+</svg>
+</div>
+
+<p>The <code>pipeline</code> view links each prediction to its test outcomes, one node for each, so a
+failed replication appears beside the pass it followed. The <code>provenance</code> view draws the
+provenance log.</p>
+<div class="tf-figure tf-diagram"><svg width="206pt" height="259pt"
+ viewBox="0.00 0.00 206.00 259.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 244.8)">
+<title>pipeline</title>
+<!-- pred1 -->
+<g id="node1" class="node">
+<title>pred1</title>
+<path fill="#e7edf5" stroke="#33567a" stroke-width="1.1" d="M56.79,-230.4C56.79,-230.4 26.25,-230.4 26.25,-230.4 20.25,-230.4 14.25,-224.4 14.25,-218.4 14.25,-218.4 14.25,-201 14.25,-201 14.25,-195 20.25,-189 26.25,-189 26.25,-189 56.79,-189 56.79,-189 62.79,-189 68.79,-195 68.79,-201 68.79,-201 68.79,-218.4 68.79,-218.4 68.79,-224.4 62.79,-230.4 56.79,-230.4"/>
+<text xml:space="preserve" text-anchor="middle" x="41.52" y="-212.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">pred1</text>
+<text xml:space="preserve" text-anchor="middle" x="41.52" y="-199.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">point</text>
+</g>
+<!-- pred2 -->
+<g id="node2" class="node">
+<title>pred2</title>
+<path fill="#e7edf5" stroke="#33567a" stroke-width="1.1" d="M62.04,-167.4C62.04,-167.4 21,-167.4 21,-167.4 15,-167.4 9,-161.4 9,-155.4 9,-155.4 9,-138 9,-138 9,-132 15,-126 21,-126 21,-126 62.04,-126 62.04,-126 68.04,-126 74.04,-132 74.04,-138 74.04,-138 74.04,-155.4 74.04,-155.4 74.04,-161.4 68.04,-167.4 62.04,-167.4"/>
+<text xml:space="preserve" text-anchor="middle" x="41.52" y="-149.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">pred2</text>
+<text xml:space="preserve" text-anchor="middle" x="41.52" y="-136.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">interval</text>
+</g>
+<!-- pred1&#45;&gt;pred2 -->
+<!-- result_pred1 -->
+<g id="node5" class="node">
+<title>result_pred1</title>
+<path fill="#e5f2e7" stroke="#3e7a46" stroke-width="1.1" d="M165.08,-227.7C165.08,-227.7 127.04,-227.7 127.04,-227.7 121.04,-227.7 115.04,-221.7 115.04,-215.7 115.04,-215.7 115.04,-203.7 115.04,-203.7 115.04,-197.7 121.04,-191.7 127.04,-191.7 127.04,-191.7 165.08,-191.7 165.08,-191.7 171.08,-191.7 177.08,-197.7 177.08,-203.7 177.08,-203.7 177.08,-215.7 177.08,-215.7 177.08,-221.7 171.08,-227.7 165.08,-227.7"/>
+<text xml:space="preserve" text-anchor="middle" x="146.06" y="-206" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">passed</text>
+</g>
+<!-- pred1&#45;&gt;result_pred1 -->
+<g id="edge4" class="edge">
+<title>pred1&#45;&gt;result_pred1</title>
+<path fill="none" stroke="#7b909f" d="M69.19,-209.7C80.48,-209.7 93.84,-209.7 106.18,-209.7"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="106.02,-212.15 113.02,-209.7 106.02,-207.25 106.02,-212.15"/>
+</g>
+<!-- pred3 -->
+<g id="node3" class="node">
+<title>pred3</title>
+<path fill="#e7edf5" stroke="#33567a" stroke-width="1.1" d="M69.91,-104.4C69.91,-104.4 13.12,-104.4 13.12,-104.4 7.12,-104.4 1.12,-98.4 1.12,-92.4 1.12,-92.4 1.12,-75 1.12,-75 1.12,-69 7.12,-63 13.12,-63 13.12,-63 69.91,-63 69.91,-63 75.91,-63 81.91,-69 81.91,-75 81.91,-75 81.91,-92.4 81.91,-92.4 81.91,-98.4 75.91,-104.4 69.91,-104.4"/>
+<text xml:space="preserve" text-anchor="middle" x="41.52" y="-86.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">pred3</text>
+<text xml:space="preserve" text-anchor="middle" x="41.52" y="-73.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">directional</text>
+</g>
+<!-- pred2&#45;&gt;pred3 -->
+<!-- pred_indep -->
+<g id="node4" class="node">
+<title>pred_indep</title>
+<path fill="#e7edf5" stroke="#33567a" stroke-width="1.1" d="M71.04,-41.4C71.04,-41.4 12,-41.4 12,-41.4 6,-41.4 0,-35.4 0,-29.4 0,-29.4 0,-12 0,-12 0,-6 6,0 12,0 12,0 71.04,0 71.04,0 77.04,0 83.04,-6 83.04,-12 83.04,-12 83.04,-29.4 83.04,-29.4 83.04,-35.4 77.04,-41.4 71.04,-41.4"/>
+<text xml:space="preserve" text-anchor="middle" x="41.52" y="-23.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">pred_indep</text>
+<text xml:space="preserve" text-anchor="middle" x="41.52" y="-10.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">interval</text>
+</g>
+<!-- pred3&#45;&gt;pred_indep -->
+<!-- result_pred_indep -->
+<g id="node6" class="node">
+<title>result_pred_indep</title>
+<path fill="#f9e5e4" stroke="#b2453c" stroke-width="1.1" d="M161.06,-38.7C161.06,-38.7 131.06,-38.7 131.06,-38.7 125.06,-38.7 119.06,-32.7 119.06,-26.7 119.06,-26.7 119.06,-14.7 119.06,-14.7 119.06,-8.7 125.06,-2.7 131.06,-2.7 131.06,-2.7 161.06,-2.7 161.06,-2.7 167.06,-2.7 173.06,-8.7 173.06,-14.7 173.06,-14.7 173.06,-26.7 173.06,-26.7 173.06,-32.7 167.06,-38.7 161.06,-38.7"/>
+<text xml:space="preserve" text-anchor="middle" x="146.06" y="-17" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">failed</text>
+</g>
+<!-- pred_indep&#45;&gt;result_pred_indep -->
+<g id="edge5" class="edge">
+<title>pred_indep&#45;&gt;result_pred_indep</title>
+<path fill="none" stroke="#7b909f" d="M83.34,-20.7C92.22,-20.7 101.54,-20.7 110.16,-20.7"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="110,-23.15 117,-20.7 110,-18.25 110,-23.15"/>
+</g>
+</g>
+</svg>
+</div>
+
+<p>The <code>venn</code>, <code>rigour</code> and <code>severity</code> views are returned as SVG. The <code>venn</code> view draws the
+boundary conditions of the first three constructs as overlapping sets, the <code>rigour</code> view the
+checklist as a grid of statuses and the <code>severity</code> view one bar per prediction.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">panic</span><span class="o">.</span><span class="n">diagram</span><span class="p">(</span><span class="s2">"venn"</span><span class="p">))</span>      <span class="c1"># where the scopes of the constructs overlap</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">panic</span><span class="o">.</span><span class="n">diagram</span><span class="p">(</span><span class="s2">"rigour"</span><span class="p">))</span>    <span class="c1"># the checklist as a status grid</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">panic</span><span class="o">.</span><span class="n">diagram</span><span class="p">(</span><span class="s2">"severity"</span><span class="p">))</span>  <span class="c1"># the claim-form rubric, one bar per prediction</span>
+</code></pre></div>
+<div class="tf-figure"><svg xmlns="http://www.w3.org/2000/svg" width="460" height="360" viewBox="0 0 460 360" font-family="sans-serif" font-size="13">
+  <text x="20" y="28" font-size="15">Checklist 3.1</text>
+  <text x="20" y="46">checklist score 88.0, gate pass</text>
+  <rect x="20" y="60" width="16" height="16" rx="3" fill="#4caf50"/>
+  <text x="44" y="72">falsifiability</text>
+  <text x="320" y="72">pass</text>
+  <rect x="20" y="84" width="16" height="16" rx="3" fill="#4caf50"/>
+  <text x="44" y="96">precision</text>
+  <text x="320" y="96">pass</text>
+  <rect x="20" y="108" width="16" height="16" rx="3" fill="#4caf50"/>
+  <text x="44" y="120">risk_severity</text>
+  <text x="320" y="120">pass</text>
+  <rect x="20" y="132" width="16" height="16" rx="3" fill="#9e9e9e"/>
+  <text x="44" y="144">parsimony</text>
+  <text x="320" y="144">n/a</text>
+  <rect x="20" y="156" width="16" height="16" rx="3" fill="#4caf50"/>
+  <text x="44" y="168">non_redundancy</text>
+  <text x="320" y="168">pass</text>
+  <rect x="20" y="180" width="16" height="16" rx="3" fill="#4caf50"/>
+  <text x="44" y="192">construct_clarity</text>
+  <text x="320" y="192">pass</text>
+  <rect x="20" y="204" width="16" height="16" rx="3" fill="#4caf50"/>
+  <text x="44" y="216">scope</text>
+  <text x="320" y="216">pass</text>
+  <rect x="20" y="228" width="16" height="16" rx="3" fill="#4caf50"/>
+  <text x="44" y="240">logical_why</text>
+  <text x="320" y="240">pass</text>
+  <rect x="20" y="252" width="16" height="16" rx="3" fill="#4caf50"/>
+  <text x="44" y="264">causal_testability</text>
+  <text x="320" y="264">pass</text>
+  <rect x="20" y="276" width="16" height="16" rx="3" fill="#4caf50"/>
+  <text x="44" y="288">diagnosticity</text>
+  <text x="320" y="288">pass</text>
+  <rect x="20" y="300" width="16" height="16" rx="3" fill="#4caf50"/>
+  <text x="44" y="312">formalisation</text>
+  <text x="320" y="312">pass</text>
+  <rect x="20" y="324" width="16" height="16" rx="3" fill="#ff9800"/>
+  <text x="44" y="336">derivation_chain</text>
+  <text x="320" y="336">warn</text>
+</svg>
+</div>
+
+<p>The <code>development_roadmap</code> view turns the checklist into a worklist. It keeps the items that
+fail or warn and orders them as the work should be done: the items that block the gate
+first, heaviest first, then the advisory ones. The weak theory of the
+<a href="../#a-worked-result">home page</a> gives the full list.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">weak</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">example_path</span><span class="p">(</span><span class="s2">"weak-theory.theory.yaml"</span><span class="p">))</span>
+<span class="n">roadmap</span> <span class="o">=</span> <span class="n">weak</span><span class="o">.</span><span class="n">diagram</span><span class="p">(</span><span class="s2">"development_roadmap"</span><span class="p">)</span>   <span class="c1"># Graphviz DOT, drawn below</span>
+</code></pre></div>
+<div class="result"></div>
+<div class="tf-figure tf-diagram"><svg width="577pt" height="979pt"
+ viewBox="0.00 0.00 577.00 979.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 964.13)">
+<title>development_roadmap</title>
+<!-- roadmap -->
+<g id="node1" class="node">
+<title>roadmap</title>
+<ellipse fill="#12283a" stroke="#12283a" stroke-width="1.1" cx="144.1" cy="-901.37" rx="144.1" ry="48.37"/>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-917.92" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#ffffff">An underspecified</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-904.42" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#ffffff">motivation theory</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-890.92" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#ffffff">checklist 3.1</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-877.42" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#ffffff">checklist score 2.2, gate blocked</text>
+</g>
+<!-- falsifiability -->
+<g id="node2" class="node">
+<title>falsifiability</title>
+<path fill="#f9e5e4" stroke="#b2453c" stroke-width="1.1" d="M200.25,-821C200.25,-821 87.96,-821 87.96,-821 81.96,-821 75.96,-815 75.96,-809 75.96,-809 75.96,-724.1 75.96,-724.1 75.96,-718.1 81.96,-712.1 87.96,-712.1 87.96,-712.1 200.25,-712.1 200.25,-712.1 206.25,-712.1 212.25,-718.1 212.25,-724.1 212.25,-724.1 212.25,-809 212.25,-809 212.25,-815 206.25,-821 200.25,-821"/>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-803.35" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">1. falsifiability</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-789.85" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">At least one</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-776.35" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">prediction is typed</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-762.85" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">point, interval or</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-749.35" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">directional; the label</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-735.85" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">is the author&#39;s</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-722.35" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">blocks the gate</text>
+</g>
+<!-- roadmap&#45;&gt;falsifiability -->
+<g id="edge1" class="edge">
+<title>roadmap&#45;&gt;falsifiability</title>
+<path fill="none" stroke="#7b909f" d="M144.1,-852.79C144.1,-845.25 144.1,-837.35 144.1,-829.54"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="146.55,-829.62 144.1,-822.62 141.65,-829.62 146.55,-829.62"/>
+</g>
+<!-- derivation_chain -->
+<g id="node3" class="node">
+<title>derivation_chain</title>
+<path fill="#f9e5e4" stroke="#b2453c" stroke-width="1.1" d="M208.87,-680.1C208.87,-680.1 79.33,-680.1 79.33,-680.1 73.33,-680.1 67.33,-674.1 67.33,-668.1 67.33,-668.1 67.33,-529.2 67.33,-529.2 67.33,-523.2 73.33,-517.2 79.33,-517.2 79.33,-517.2 208.87,-517.2 208.87,-517.2 214.87,-517.2 220.87,-523.2 220.87,-529.2 220.87,-529.2 220.87,-668.1 220.87,-668.1 220.87,-674.1 214.87,-680.1 208.87,-680.1"/>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-662.45" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">2. derivation_chain</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-648.95" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">Every prediction cites</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-635.45" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">declared propositions,</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-621.95" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">the causal graph</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-608.45" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">entails any claim it</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-594.95" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">states and contradicts</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-581.45" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">no phenomenon&#39;s claim</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-567.95" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">(a claim left unread</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-554.45" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">because of a feedback</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-540.95" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">loop warns)</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-527.45" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">blocks the gate</text>
+</g>
+<!-- falsifiability&#45;&gt;derivation_chain -->
+<g id="edge2" class="edge">
+<title>falsifiability&#45;&gt;derivation_chain</title>
+<path fill="none" stroke="#7b909f" d="M144.1,-711.69C144.1,-704.32 144.1,-696.61 144.1,-688.82"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="146.55,-688.86 144.1,-681.86 141.65,-688.86 146.55,-688.86"/>
+</g>
+<!-- precision -->
+<g id="node4" class="node">
+<title>precision</title>
+<path fill="#fbf1dc" stroke="#9c6b14" stroke-width="1.1" d="M208.87,-471.7C208.87,-471.7 79.33,-471.7 79.33,-471.7 73.33,-471.7 67.33,-465.7 67.33,-459.7 67.33,-459.7 67.33,-347.8 67.33,-347.8 67.33,-341.8 73.33,-335.8 79.33,-335.8 79.33,-335.8 208.87,-335.8 208.87,-335.8 214.87,-335.8 220.87,-341.8 220.87,-347.8 220.87,-347.8 220.87,-459.7 220.87,-459.7 220.87,-465.7 214.87,-471.7 208.87,-471.7"/>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-454.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">3. precision</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-440.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">Share of predictions</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-427.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">typed point or</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-413.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">interval with a finite</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-400.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">lower and upper bound,</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-386.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">at or above threshold;</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-373.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">the width of the</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-359.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">region is not read</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-346.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">advisory</text>
+</g>
+<!-- derivation_chain&#45;&gt;precision -->
+<g id="edge3" class="edge">
+<title>derivation_chain&#45;&gt;precision</title>
+<path fill="none" stroke="#7b909f" d="M144.1,-516.68C144.1,-504.62 144.1,-492.22 144.1,-480.28"/>
+<polygon fill="#7b909f" stroke="#7b909f" points="146.55,-480.6 144.1,-473.6 141.65,-480.6 146.55,-480.6"/>
+</g>
+<!-- risk_severity -->
+<g id="node5" class="node">
+<title>risk_severity</title>
+<path fill="#fbf1dc" stroke="#9c6b14" stroke-width="1.1" d="M367.25,-458.2C367.25,-458.2 254.96,-458.2 254.96,-458.2 248.96,-458.2 242.96,-452.2 242.96,-446.2 242.96,-446.2 242.96,-361.3 242.96,-361.3 242.96,-355.3 248.96,-349.3 254.96,-349.3 254.96,-349.3 367.25,-349.3 367.25,-349.3 373.25,-349.3 379.25,-355.3 379.25,-361.3 379.25,-361.3 379.25,-446.2 379.25,-446.2 379.25,-452.2 373.25,-458.2 367.25,-458.2"/>
+<text xml:space="preserve" text-anchor="middle" x="311.1" y="-440.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">4. risk_severity</text>
+<text xml:space="preserve" text-anchor="middle" x="311.1" y="-427.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">Mean prediction</text>
+<text xml:space="preserve" text-anchor="middle" x="311.1" y="-413.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">riskiness (declared</text>
+<text xml:space="preserve" text-anchor="middle" x="311.1" y="-400.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">severity, else the</text>
+<text xml:space="preserve" text-anchor="middle" x="311.1" y="-386.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">claim&#45;form rubric) at</text>
+<text xml:space="preserve" text-anchor="middle" x="311.1" y="-373.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">or above threshold</text>
+<text xml:space="preserve" text-anchor="middle" x="311.1" y="-359.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">advisory</text>
+</g>
+<!-- precision&#45;&gt;risk_severity -->
+<!-- construct_clarity -->
+<g id="node7" class="node">
+<title>construct_clarity</title>
+<path fill="#fbf1dc" stroke="#9c6b14" stroke-width="1.1" d="M216,-290.3C216,-290.3 72.21,-290.3 72.21,-290.3 66.21,-290.3 60.21,-284.3 60.21,-278.3 60.21,-278.3 60.21,-206.9 60.21,-206.9 60.21,-200.9 66.21,-194.9 72.21,-194.9 72.21,-194.9 216,-194.9 216,-194.9 222,-194.9 228,-200.9 228,-206.9 228,-206.9 228,-278.3 228,-278.3 228,-284.3 222,-290.3 216,-290.3"/>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-272.65" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">6. construct_clarity</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-259.15" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">Every construct has</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-245.65" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">definition +</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-232.15" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">measurement + boundary</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-218.65" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">conditions</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-205.15" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">advisory</text>
+</g>
+<!-- precision&#45;&gt;construct_clarity -->
+<!-- non_redundancy -->
+<g id="node6" class="node">
+<title>non_redundancy</title>
+<path fill="#fbf1dc" stroke="#9c6b14" stroke-width="1.1" d="M536.5,-485.2C536.5,-485.2 413.71,-485.2 413.71,-485.2 407.71,-485.2 401.71,-479.2 401.71,-473.2 401.71,-473.2 401.71,-334.3 401.71,-334.3 401.71,-328.3 407.71,-322.3 413.71,-322.3 413.71,-322.3 536.5,-322.3 536.5,-322.3 542.5,-322.3 548.5,-328.3 548.5,-334.3 548.5,-334.3 548.5,-473.2 548.5,-473.2 548.5,-479.2 542.5,-485.2 536.5,-485.2"/>
+<text xml:space="preserve" text-anchor="middle" x="475.1" y="-467.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">5. non_redundancy</text>
+<text xml:space="preserve" text-anchor="middle" x="475.1" y="-454.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">Every construct is</text>
+<text xml:space="preserve" text-anchor="middle" x="475.1" y="-440.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">defined, and no two</text>
+<text xml:space="preserve" text-anchor="middle" x="475.1" y="-427.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">have near&#45;duplicate or</text>
+<text xml:space="preserve" text-anchor="middle" x="475.1" y="-413.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">contained definitions</text>
+<text xml:space="preserve" text-anchor="middle" x="475.1" y="-400.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">or one label, and no</text>
+<text xml:space="preserve" text-anchor="middle" x="475.1" y="-386.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">construct&#39;s measures</text>
+<text xml:space="preserve" text-anchor="middle" x="475.1" y="-373.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">are all listed for</text>
+<text xml:space="preserve" text-anchor="middle" x="475.1" y="-359.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">another (lexical</text>
+<text xml:space="preserve" text-anchor="middle" x="475.1" y="-346.05" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">screen)</text>
+<text xml:space="preserve" text-anchor="middle" x="475.1" y="-332.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">advisory</text>
+</g>
+<!-- risk_severity&#45;&gt;non_redundancy -->
+<!-- logical_why -->
+<g id="node8" class="node">
+<title>logical_why</title>
+<path fill="#fbf1dc" stroke="#9c6b14" stroke-width="1.1" d="M366.5,-290.3C366.5,-290.3 261.71,-290.3 261.71,-290.3 255.71,-290.3 249.71,-284.3 249.71,-278.3 249.71,-278.3 249.71,-206.9 249.71,-206.9 249.71,-200.9 255.71,-194.9 261.71,-194.9 261.71,-194.9 366.5,-194.9 366.5,-194.9 372.5,-194.9 378.5,-200.9 378.5,-206.9 378.5,-206.9 378.5,-278.3 378.5,-278.3 378.5,-284.3 372.5,-290.3 366.5,-290.3"/>
+<text xml:space="preserve" text-anchor="middle" x="314.1" y="-272.65" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">7. logical_why</text>
+<text xml:space="preserve" text-anchor="middle" x="314.1" y="-259.15" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">Every proposition&#39;s</text>
+<text xml:space="preserve" text-anchor="middle" x="314.1" y="-245.65" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">mechanism field is</text>
+<text xml:space="preserve" text-anchor="middle" x="314.1" y="-232.15" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">filled in; its text is</text>
+<text xml:space="preserve" text-anchor="middle" x="314.1" y="-218.65" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">not judged</text>
+<text xml:space="preserve" text-anchor="middle" x="314.1" y="-205.15" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">advisory</text>
+</g>
+<!-- construct_clarity&#45;&gt;logical_why -->
+<!-- causal_testability -->
+<g id="node10" class="node">
+<title>causal_testability</title>
+<path fill="#fbf1dc" stroke="#9c6b14" stroke-width="1.1" d="M198.75,-122.4C198.75,-122.4 89.46,-122.4 89.46,-122.4 83.46,-122.4 77.46,-116.4 77.46,-110.4 77.46,-110.4 77.46,-52.5 77.46,-52.5 77.46,-46.5 83.46,-40.5 89.46,-40.5 89.46,-40.5 198.75,-40.5 198.75,-40.5 204.75,-40.5 210.75,-46.5 210.75,-52.5 210.75,-52.5 210.75,-110.4 210.75,-110.4 210.75,-116.4 204.75,-122.4 198.75,-122.4"/>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-104.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">9. causal_testability</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-91.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">At least one</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-77.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">proposition states a</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-64.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">causal relation</text>
+<text xml:space="preserve" text-anchor="middle" x="144.1" y="-50.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">advisory</text>
+</g>
+<!-- construct_clarity&#45;&gt;causal_testability -->
+<!-- scope -->
+<g id="node9" class="node">
+<title>scope</title>
+<path fill="#fbf1dc" stroke="#9c6b14" stroke-width="1.1" d="M523.87,-276.8C523.87,-276.8 412.33,-276.8 412.33,-276.8 406.33,-276.8 400.33,-270.8 400.33,-264.8 400.33,-264.8 400.33,-220.4 400.33,-220.4 400.33,-214.4 406.33,-208.4 412.33,-208.4 412.33,-208.4 523.87,-208.4 523.87,-208.4 529.87,-208.4 535.87,-214.4 535.87,-220.4 535.87,-220.4 535.87,-264.8 535.87,-264.8 535.87,-270.8 529.87,-276.8 523.87,-276.8"/>
+<text xml:space="preserve" text-anchor="middle" x="468.1" y="-259.15" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">8. scope</text>
+<text xml:space="preserve" text-anchor="middle" x="468.1" y="-245.65" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">Boundary conditions</text>
+<text xml:space="preserve" text-anchor="middle" x="468.1" y="-232.15" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">explicitly stated</text>
+<text xml:space="preserve" text-anchor="middle" x="468.1" y="-218.65" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">advisory</text>
+</g>
+<!-- logical_why&#45;&gt;scope -->
+<!-- diagnosticity -->
+<g id="node11" class="node">
+<title>diagnosticity</title>
+<path fill="#fbf1dc" stroke="#9c6b14" stroke-width="1.1" d="M367.87,-162.9C367.87,-162.9 244.33,-162.9 244.33,-162.9 238.33,-162.9 232.33,-156.9 232.33,-150.9 232.33,-150.9 232.33,-12 232.33,-12 232.33,-6 238.33,0 244.33,0 244.33,0 367.87,0 367.87,0 373.87,0 379.87,-6 379.87,-12 379.87,-12 379.87,-150.9 379.87,-150.9 379.87,-156.9 373.87,-162.9 367.87,-162.9"/>
+<text xml:space="preserve" text-anchor="middle" x="306.1" y="-145.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">10. diagnosticity</text>
+<text xml:space="preserve" text-anchor="middle" x="306.1" y="-131.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">At least one</text>
+<text xml:space="preserve" text-anchor="middle" x="306.1" y="-118.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">prediction names a</text>
+<text xml:space="preserve" text-anchor="middle" x="306.1" y="-104.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">registered alternative</text>
+<text xml:space="preserve" text-anchor="middle" x="306.1" y="-91.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">it discriminates from</text>
+<text xml:space="preserve" text-anchor="middle" x="306.1" y="-77.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">(declared, and not</text>
+<text xml:space="preserve" text-anchor="middle" x="306.1" y="-64.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">shown false where the</text>
+<text xml:space="preserve" text-anchor="middle" x="306.1" y="-50.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">claim and the rival&#39;s</text>
+<text xml:space="preserve" text-anchor="middle" x="306.1" y="-37.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">propositions are</text>
+<text xml:space="preserve" text-anchor="middle" x="306.1" y="-23.75" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">stated)</text>
+<text xml:space="preserve" text-anchor="middle" x="306.1" y="-10.25" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">advisory</text>
+</g>
+<!-- causal_testability&#45;&gt;diagnosticity -->
+<!-- formalisation -->
+<g id="node12" class="node">
+<title>formalisation</title>
+<path fill="#fbf1dc" stroke="#9c6b14" stroke-width="1.1" d="M536.5,-129.15C536.5,-129.15 413.71,-129.15 413.71,-129.15 407.71,-129.15 401.71,-123.15 401.71,-117.15 401.71,-117.15 401.71,-45.75 401.71,-45.75 401.71,-39.75 407.71,-33.75 413.71,-33.75 413.71,-33.75 536.5,-33.75 536.5,-33.75 542.5,-33.75 548.5,-39.75 548.5,-45.75 548.5,-45.75 548.5,-117.15 548.5,-117.15 548.5,-123.15 542.5,-129.15 536.5,-129.15"/>
+<text xml:space="preserve" text-anchor="middle" x="475.1" y="-111.5" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">11. formalisation</text>
+<text xml:space="preserve" text-anchor="middle" x="475.1" y="-98" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">A formal model of a</text>
+<text xml:space="preserve" text-anchor="middle" x="475.1" y="-84.5" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">recognised type (ode,</text>
+<text xml:space="preserve" text-anchor="middle" x="475.1" y="-71" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">abm, network, sem) is</text>
+<text xml:space="preserve" text-anchor="middle" x="475.1" y="-57.5" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">declared</text>
+<text xml:space="preserve" text-anchor="middle" x="475.1" y="-44" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#12283a">advisory</text>
+</g>
+<!-- diagnosticity&#45;&gt;formalisation -->
+</g>
+</svg>
+</div>
+
+<p>The <a href="../api/#theoryforge.diagram.diagram">API reference</a> documents each view.</p>
+<h2 id="simulation">Simulation<a class="headerlink" href="#simulation" title="Permanent link">&para;</a></h2>
+<p><code>simulate()</code> treats each construct as a state variable and propagates the signed network of
+propositions as a linear dynamical system. <code>increases</code> couples positively and <code>decreases</code>
+negatively. <code>causes</code> and <code>mediates</code> state no sign, so they are coupled positively by an
+assumption the record lists under <code>assumed_positive</code>, and <code>moderates</code> and <code>associates</code> are
+not coupled. A theory states no parameter values, so the trajectory is that of one linear
+model consistent with the signs the propositions state, with one gain <code>k</code> for every coupling
+and a decay at the rate <code>damping</code> for every state. Each row is the solution of the system at
+its time, computed with the matrix exponential, whatever the step size.</p>
+<p>The example closes a loop in which avoidance lowers arousal. The run covers 20 time units in
+steps of 0.5 and prints the state every two time units.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">s</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">tf</span><span class="o">.</span><span class="n">new_theory</span><span class="p">(</span><span class="s2">"regulation_demo"</span><span class="p">,</span> <span class="s2">"Arousal regulated by avoidance"</span><span class="p">)</span>
+      <span class="o">.</span><span class="n">add_construct</span><span class="p">(</span><span class="s2">"arousal"</span><span class="p">,</span> <span class="s2">"Physiological arousal"</span><span class="p">,</span> <span class="s2">"bodily activation"</span><span class="p">)</span>
+      <span class="o">.</span><span class="n">add_construct</span><span class="p">(</span><span class="s2">"threat"</span><span class="p">,</span> <span class="s2">"Perceived threat"</span><span class="p">,</span> <span class="s2">"appraised danger"</span><span class="p">)</span>
+      <span class="o">.</span><span class="n">add_construct</span><span class="p">(</span><span class="s2">"avoidance"</span><span class="p">,</span> <span class="s2">"Avoidance behaviour"</span><span class="p">,</span> <span class="s2">"protective withdrawal"</span><span class="p">)</span>
+      <span class="o">.</span><span class="n">add_proposition</span><span class="p">(</span><span class="s2">"p1"</span><span class="p">,</span> <span class="s2">"arousal"</span><span class="p">,</span> <span class="s2">"threat"</span><span class="p">,</span> <span class="s2">"increases"</span><span class="p">)</span>
+      <span class="o">.</span><span class="n">add_proposition</span><span class="p">(</span><span class="s2">"p2"</span><span class="p">,</span> <span class="s2">"threat"</span><span class="p">,</span> <span class="s2">"avoidance"</span><span class="p">,</span> <span class="s2">"increases"</span><span class="p">)</span>
+      <span class="o">.</span><span class="n">add_proposition</span><span class="p">(</span><span class="s2">"p3"</span><span class="p">,</span> <span class="s2">"avoidance"</span><span class="p">,</span> <span class="s2">"arousal"</span><span class="p">,</span> <span class="s2">"decreases"</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="n">sim</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">steps</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sim</span><span class="p">[</span><span class="s2">"states"</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">step</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sim</span><span class="p">[</span><span class="s2">"trajectory"</span><span class="p">]):</span>
+    <span class="k">if</span> <span class="n">step</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">step</span> <span class="o">*</span> <span class="n">sim</span><span class="p">[</span><span class="s2">"dt"</span><span class="p">],</span> <span class="n">row</span><span class="p">)</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>['arousal', 'threat', 'avoidance']
+0.0 [1.0, 1.0, 1.0]
+2.0 [-1.230162, -0.230671, 1.049278]
+4.0 [-0.26549, -1.265417, -0.997448]
+6.0 [1.332317, 0.620111, -0.712082]
+8.0 [-0.161493, 1.06545, 1.226949]
+10.0 [-1.280417, -0.962283, 0.318135]
+12.0 [0.572654, -0.75645, -1.329104]
+14.0 [1.096531, 1.205189, 0.108658]
+16.0 [-0.924764, 0.369449, 1.294213]
+18.0 [-0.799577, -1.323824, -0.524246]
+20.0 [1.181519, 0.055648, -1.12587]
+</code></pre></div>
+</div>
+<p>Arousal falls first, pushed down by avoidance. Threat and avoidance rise briefly and then
+follow it down, each later than the one before, and arousal later climbs back above its
+starting value. The three constructs keep cycling, and at the default gain of 1 and damping
+of 0.5 the swings neither grow nor fade.</p>
+<p>Whether a feedback loop grows or settles is set by the gain against the damping, neither of
+which the theory states. The loop of arousal and perceived threat in the panic-network
+theory, closed by a <code>causes</code> proposition coupled positively by assumption, grows at the
+defaults, a gain of 1 and a damping of 0.5, holds its level at a damping of 1 and settles
+above it. Time is in units of <code>1/k</code>, and the window that <code>steps</code> and <code>dt</code> choose decides
+what is seen. The last construct of a chain of five, which decays in the long run, shows
+only a rise in the default window of one time unit.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="k">for</span> <span class="n">damping</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"damping"</span><span class="p">,</span> <span class="n">damping</span><span class="p">,</span> <span class="n">panic</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">steps</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">damping</span><span class="o">=</span><span class="n">damping</span><span class="p">)[</span><span class="s2">"trajectory"</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+
+<span class="n">chain</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">new_theory</span><span class="p">(</span><span class="s2">"chain"</span><span class="p">,</span> <span class="s2">"A chain of five constructs"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+    <span class="n">chain</span><span class="o">.</span><span class="n">add_construct</span><span class="p">(</span><span class="sa">f</span><span class="s2">"c</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"C</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"A state."</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+    <span class="n">chain</span><span class="o">.</span><span class="n">add_proposition</span><span class="p">(</span><span class="sa">f</span><span class="s2">"p</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"c</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"c</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"increases"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">steps</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">400</span><span class="p">):</span>
+    <span class="n">last</span> <span class="o">=</span> <span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">chain</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">steps</span><span class="o">=</span><span class="n">steps</span><span class="p">)[</span><span class="s2">"trajectory"</span><span class="p">]]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"time"</span><span class="p">,</span> <span class="n">steps</span> <span class="o">*</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="n">last</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"peak"</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">last</span><span class="p">))</span>
+</code></pre></div>
+<div class="result">
+<div class="language-text highlight"><pre><span></span><code>damping 0.5 [4.481689, 4.481689, 4.481689]
+damping 1.0 [1.0, 1.0, 1.0]
+damping 1.5 [0.22313, 0.22313, 0.22313]
+time 1.0 end 1.642687 peak 1.642687
+time 40.0 end 0.000244 peak 5.768572
+</code></pre></div>
+</div>
+<p>A linear system has one equilibrium, or a continuum of them, and never two separate ones, so
+it cannot show the alternative stable states that some theories posit. <code>method="euler"</code> takes
+fixed explicit steps, which stay close to the solution only while <code>dt</code> is small against the
+network's rates. On the regulation loop above, they inflate the oscillation, and <code>simulate()</code>
+warns when an Euler trajectory departs from the exact one by more than 5 per cent of the
+larger of the exact value and the largest absolute starting value. <code>init</code> sets the starting
+values, one number for every construct or a mapping such as <code>{"arousal": 1}</code>, which starts
+the constructs it leaves out at 0 and so traces the response to an impulse. No data enter the
+trajectory, and it does not show what the propositions imply beyond the signs it was built
+from.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../api/" class="md-footer__link md-footer__link--prev" aria-label="Previous: API reference">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                API reference
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../literature/" class="md-footer__link md-footer__link--next" aria-label="Next: Literature layer">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Literature layer
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      <span class="mrd-footer-badges"> <a href="https://github.com/pablobernabeu/theoryforge/actions/workflows/ci.yml"><img src="https://github.com/pablobernabeu/theoryforge/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="https://lifecycle.r-lib.org/articles/stages.html#experimental"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a> <a href="https://opensource.org/license/MIT"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a> </span> Developed by <a href="https://pablobernabeu.github.io">Pablo Bernabeu</a>. Open, reproducible research software in R and Python. Released under the <a href="https://pablobernabeu.github.io/theoryforge/python/licence/">MIT licence</a>.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "toc.follow", "content.code.copy", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "0.8.0"}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/_markdown_exec_pyodide.js"></script>
+      
+    
+  </body>
+</html>

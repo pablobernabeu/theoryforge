@@ -1,0 +1,136 @@
+{
+  "pkgVersion": "0.8.0",
+  "pyFiles": [
+    "theoryforge/__init__.py",
+    "theoryforge/_access.py",
+    "theoryforge/_causal.py",
+    "theoryforge/_compat.py",
+    "theoryforge/_graph.py",
+    "theoryforge/_io.py",
+    "theoryforge/_load.py",
+    "theoryforge/_num.py",
+    "theoryforge/_relations.py",
+    "theoryforge/_resources.py",
+    "theoryforge/_status.py",
+    "theoryforge/_text.py",
+    "theoryforge/core.py",
+    "theoryforge/develop.py",
+    "theoryforge/diagram.py",
+    "theoryforge/dossier.py",
+    "theoryforge/embedding.py",
+    "theoryforge/entailment.py",
+    "theoryforge/examples.py",
+    "theoryforge/fixtures/modality-switching.theory.yaml",
+    "theoryforge/fixtures/openalex-panic-2026.corpus.yaml",
+    "theoryforge/fixtures/panic-corpus.yaml",
+    "theoryforge/fixtures/panic-network-2026-v2.theory.yaml",
+    "theoryforge/fixtures/panic-network.theory.yaml",
+    "theoryforge/fixtures/weak-theory.theory.yaml",
+    "theoryforge/hashing.py",
+    "theoryforge/implications.py",
+    "theoryforge/interop.py",
+    "theoryforge/lit.py",
+    "theoryforge/osf.py",
+    "theoryforge/prereg.py",
+    "theoryforge/py.typed",
+    "theoryforge/redundancy.py",
+    "theoryforge/render.py",
+    "theoryforge/report_render.py",
+    "theoryforge/rigor.py",
+    "theoryforge/schema/corpus.schema.json",
+    "theoryforge/schema/fold.json",
+    "theoryforge/schema/rigor_checklist.yaml",
+    "theoryforge/schema/theory.schema.json",
+    "theoryforge/scoring.py",
+    "theoryforge/sem.py",
+    "theoryforge/simulate.py"
+  ],
+  "examples": [
+    {
+      "name": "Panic disorder network (developing)",
+      "path": "fixtures/panic-network.theory.yaml",
+      "kind": "theory",
+      "desc": "A network theory of panic in which arousal and perceived threat form a feedback loop that drives avoidance. It was invented to show every operation, and its test outcomes and registrations are illustrative.",
+      "shipped": true
+    },
+    {
+      "name": "Panic network, amended v2 (testing)",
+      "path": "fixtures/panic-network-2026-v2.theory.yaml",
+      "kind": "theory",
+      "desc": "An amended version of the invented panic network, with a fourth prediction derived from a new proposition. Its test outcomes and registrations are illustrative.",
+      "shipped": true
+    },
+    {
+      "name": "Self-determination theory (developing)",
+      "path": "fixtures/self-determination.theory.yaml",
+      "kind": "theory",
+      "desc": "Three basic needs driving intrinsic motivation, a simplified encoding of Ryan & Deci (2000). Each prediction states a machine-readable claim about two constructs.",
+      "shipped": false
+    },
+    {
+      "name": "Effort-recovery regulation (developing)",
+      "path": "fixtures/effort-recovery.theory.yaml",
+      "kind": "theory",
+      "desc": "A negative feedback loop: fatigue overshoots its resting level of zero while recovery peaks, a damped oscillation that keeps the curves distinct. Lower damping to 0.1 and raise steps to 150 to see it cycle.",
+      "shipped": false
+    },
+    {
+      "name": "Happy vowel, Manchester English (testing)",
+      "path": "fixtures/happy-vowel-manchester.theory.yaml",
+      "kind": "theory",
+      "desc": "Turton & Baranowski (2026), a real sociolinguistic study: a stable vocalic variable, socially stratified yet with linguistic constraints that hold independently of social class and ethnicity.",
+      "shipped": false
+    },
+    {
+      "name": "Cognitive dissonance (testing)",
+      "path": "fixtures/cognitive-dissonance.theory.yaml",
+      "kind": "theory",
+      "desc": "Festinger & Carlsmith (1959): a smaller incentive for a counter-attitudinal act produces more attitude change, the reverse of what reinforcement theory predicts. Both rivals state propositions, so Compare with a rival can set each against the theory.",
+      "shipped": false
+    },
+    {
+      "name": "Stereotype threat (testing)",
+      "path": "fixtures/stereotype-threat.theory.yaml",
+      "kind": "theory",
+      "desc": "Steele & Aronson (1995): framing a test as diagnostic of ability depresses performance for a negatively stereotyped group, but not under a non-diagnostic frame.",
+      "shipped": false
+    },
+    {
+      "name": "Theory of planned behaviour (developing)",
+      "path": "fixtures/planned-behaviour.theory.yaml",
+      "kind": "theory",
+      "desc": "Ajzen (1991): attitude, subjective norm and perceived behavioural control predict intention, which predicts behaviour, extending the theory of reasoned action, which is registered as a rival with its own propositions.",
+      "shipped": false
+    },
+    {
+      "name": "Deliberately weak theory (building)",
+      "path": "fixtures/weak-theory.theory.yaml",
+      "kind": "theory",
+      "desc": "A theory that states few of the fields the checklist reads, kept as a worked example of how the checklist reports what is missing.",
+      "shipped": true
+    },
+    {
+      "name": "Modality switching (developing)",
+      "path": "fixtures/modality-switching.theory.yaml",
+      "kind": "theory",
+      "desc": "An acyclic theory of grounded conceptual processing. Implied independencies derives six statements from it, among them the independence its fourth prediction tests.",
+      "shipped": true
+    }
+  ],
+  "corpora": [
+    {
+      "key": "demo",
+      "name": "Panic literature corpus (demo)",
+      "path": "fixtures/panic-corpus.yaml",
+      "desc": "Eight designed records whose keywords fall into four clean themes, a worked example of the method.",
+      "shipped": true
+    },
+    {
+      "key": "openalex",
+      "name": "OpenAlex: panic disorder, 150 works (frozen)",
+      "path": "fixtures/openalex-panic-2026.corpus.yaml",
+      "desc": "The first 150 works OpenAlex returned for the search 'panic disorder' on 1 October 2026, with OpenAlex's model-generated keywords and without references, so it has no co-citation.",
+      "shipped": true
+    }
+  ]
+}
