@@ -33,6 +33,9 @@ that concern it alone.
   it, changed the severities, the checklist score, the gate, the `compile_sem()` syntax and
   the problems `validate()` finds, and it could empty `post_data_severity()` or, with
   `I()`, reach a JSON file as an array. It now reads and writes as the plain string.
+- R's builders stored a factor as it was, so a theory built from a data frame with factor
+  columns had no implied independencies, entailed claims or model paths until it was written
+  and read back. They now store its labels, at any depth.
 
 ## [0.8.0] - 2026-11-25
 

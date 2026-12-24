@@ -25,6 +25,10 @@
   `tf_post_data_severity()` or, with `I()`, reach a JSON file as an array. It now
   reads and writes as the plain string.
 
+* The builders stored a factor as it was, so a theory built from a data frame with
+  factor columns had no implied independencies, entailed claims or model paths until
+  it was written and read back. They now store its labels, at any depth.
+
 # theoryforge 0.8.0
 
 The repository's [changelog](https://github.com/pablobernabeu/theoryforge/blob/main/CHANGELOG.md)

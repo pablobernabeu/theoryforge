@@ -997,7 +997,8 @@ tf_write <- function(theory, path) {
 .tf_provenance_append <- function(theory, action, detail) {
   prov <- .tf_coll(theory, "provenance")
   step <- as.character(length(prov) + 1L)
-  prov[[length(prov) + 1L]] <- list(step = step, action = action, detail = detail)
+  prov[[length(prov) + 1L]] <- list(step = step, action = action,
+                                    detail = .tf_factors_as_text(detail))
   theory$provenance <- prov
   theory
 }
@@ -1029,9 +1030,20 @@ tf_write <- function(theory, path) {
 .tf_add <- function(theory, key, item, action, detail) {
   coll <- .tf_coll(theory, key)
   .tf_coll(theory, "provenance")
-  coll[[length(coll) + 1L]] <- item
+  coll[[length(coll) + 1L]] <- .tf_factors_as_text(item)
   theory[[key]] <- coll
   .tf_provenance_append(theory, action, detail)
+}
+
+# Each factor in a builder's arguments, at any depth, as its labels, which is how
+# tf_write() writes it and tf_content_hash() reads it. Every other function reads
+# a factor as no text at all, so a theory built from a data frame with factor
+# columns had an empty graph until it was written and read back. A list with a
+# class of its own, such as a POSIXlt date-time, is kept as it is.
+.tf_factors_as_text <- function(v) {
+  if (is.factor(v)) return(as.character(v))
+  if (is.list(v) && (!is.object(v) || is.data.frame(v))) v[] <- lapply(v, .tf_factors_as_text)
+  v
 }
 
 # A builder's string-array argument as the list the schema stores: its values,
@@ -1050,7 +1062,8 @@ tf_write <- function(theory, path) {
 #' The builders do not check field values. [tf_validate()] reports a value
 #' outside its enum, except that it checks the formal-model type, an evidence
 #' entry's \code{direction} and a \code{test} block's \code{sided} only with
-#' \code{full = TRUE}.
+#' \code{full = TRUE}. A factor, as a column of a data frame may be, is stored as
+#' its labels.
 #'
 #' @param id Theory id.
 #' @param title Human-readable title.
@@ -1065,13 +1078,13 @@ tf_write <- function(theory, path) {
 #' tf_theory("demo-1", "A demonstration theory")
 #' @export
 tf_theory <- function(id, title, maturity = "building", theory_form = "network") {
-  theory <- list(
+  theory <- .tf_factors_as_text(list(
     schema_version = "1.1",
     id = id,
     title = title,
     maturity = maturity,
     theory_form = theory_form
-  )
+  ))
   .tf_provenance_append(theory, "tf_theory", id)
 }
 
@@ -1348,6 +1361,6 @@ tf_add_test_outcome <- function(theory, prediction_id, passed, observed = NULL, 
 #' @export
 tf_set_formal_model <- function(theory, type, spec_ref = NULL) {
   .tf_coll(theory, "provenance")
-  theory$formal_model <- list(type = type, spec_ref = spec_ref)
+  theory$formal_model <- .tf_factors_as_text(list(type = type, spec_ref = spec_ref))
   .tf_provenance_append(theory, "tf_set_formal_model", type)
 }
