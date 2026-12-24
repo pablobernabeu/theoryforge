@@ -15,7 +15,7 @@ that concern it alone.
 -->
 
 
-## [0.8.0] - 2026-11-25
+## [0.8.0] - 2026-12-03
 
 ### Added
 - Added `entailments()`, which reads each claim of a prediction or phenomenon (an effect or
