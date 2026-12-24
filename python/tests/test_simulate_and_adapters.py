@@ -177,6 +177,35 @@ def test_embedding_redundancy_with_fake_embedder(weak_path):
     assert {rows[0]["a"], rows[0]["b"]} == {"k_motivation", "k_drive"}
 
 
+def test_embedding_redundancy_reads_numpy_vectors_as_the_numbers_they_hold():
+    # The cosine was computed in the vector's own type, so half-precision vectors
+    # gave an infinite cosine and int8 ones overflowed.
+    np = pytest.importorskip("numpy")
+    t = tf.new_theory("t", "T")
+    t.add_construct("c1", "One", "one").add_construct("c2", "Two", "two")
+
+    def rows(vecs, dtype, **kwargs):
+        return t.embedding_redundancy(lambda d: np.array(vecs[d], dtype=dtype), **kwargs)
+
+    signed = {"one": [0.6, 0.8], "two": [0.8, -0.5]}
+    assert rows(signed, np.float64) == [{"a": "c1", "b": "c2", "cosine": 0.0848, "flag": "ok"}]
+    # float16 holds each entry to about three digits, and the cosine of the
+    # entries it holds is computed in full.
+    half = {d: [float(np.float16(x)) for x in v] for d, v in signed.items()}
+    want = t.embedding_redundancy(lambda d: half[d])
+    assert want[0]["cosine"] == pytest.approx(0.0848, abs=1e-3)
+    for dtype in (np.float16, np.float32):
+        assert rows(half, dtype) == want
+    whole = {"one": [100, 20], "two": [90, 30]}
+    for dtype in (np.int8, np.uint8, np.int64, np.float16):
+        got = rows(whole, dtype)
+        assert got == [{"a": "c1", "b": "c2", "cosine": 0.992278, "flag": "review"}]
+        assert type(got[0]["cosine"]) is float
+    # The threshold is read as a number too. In half precision, 0.0849 is 0.08489990,
+    # which the cosine of 0.084885 does not reach, although it rounds to it there.
+    assert rows(half, np.float64, threshold=np.float16(0.0849))[0]["flag"] == "ok"
+
+
 def test_embedding_redundancy_refuses_unequal_length_vectors():
     # R recycled the shorter vector and Python truncated the longer, two
     # confident wrong cosines from the same embedder. The R suite asserts the

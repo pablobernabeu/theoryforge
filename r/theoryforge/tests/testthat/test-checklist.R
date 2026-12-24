@@ -824,6 +824,23 @@ test_that("full validation reports a directional claim that states no direction"
   expect_identical(ck_item(t, "falsifiability"), list(status = "pass", score = 1.0))
 })
 
+test_that("tf_validate names every problem, however many there are", {
+  # stop() cut the text it was given at 8190 bytes, in the middle of a problem.
+  ends <- c("missing_construct_number_%03d", "another_missing_construct_%03d")
+  t <- ck_bare(constructs = ck_two_constructs, propositions = lapply(seq_len(60), function(i) {
+    list(id = paste0("p", i), from = sprintf(ends[[1]], i), to = sprintf(ends[[2]], i),
+         relation = "increases")
+  }))
+  err <- tryCatch(tf_validate(t, full = TRUE), error = identity)
+  problems <- strsplit(sub("^invalid theory object: ", "", conditionMessage(err)), "; ",
+                       fixed = TRUE)[[1]]
+  expect_identical(problems, .tf_validation_problems(t, TRUE))
+  expect_length(problems, 120L)
+  expect_match(problems[[120]], "another_missing_construct_060' is not a known construct$")
+  expect_s3_class(err, "simpleError")
+  expect_null(conditionCall(err))
+})
+
 test_that("the rubric rates a point or interval label without bounds as directional", {
   # fixtures/edge/label-without-content. A point label without bounds was
   # graded 0.9, the highest value, while the precision item gave it nothing.

@@ -66,6 +66,54 @@ test_that("optional fields are omitted when NULL", {
   expect_false("boundary_conditions" %in% names(t$constructs[[1]]))
 })
 
+test_that("a factor is stored as its label, at any depth", {
+  # A data frame with factor columns gave a theory whose causal graph was empty
+  # until it was written and read back.
+  build <- function(f) {
+    rows <- data.frame(id = c("p1", "p2"), from = c("a", "b"), to = c("b", "c"),
+                       relation = "increases")
+    rows[] <- lapply(rows, f)
+    t <- tf_theory(f("d"), f("D"), maturity = f("draft"), theory_form = f("variance"))
+    for (k in c("a", "b", "c")) t <- tf_add_construct(t, f(k), f(toupper(k)), f(paste("Concept", k)))
+    for (i in 1:2) {
+      t <- tf_add_proposition(t, rows$id[i], rows$from[i], rows$to[i], rows$relation[i],
+                              mechanism = f("Because."))
+    }
+    t |>
+      tf_add_prediction(f("h1"), f("a raises c."), f("directional"), derives_from = f(c("p1", "p2")),
+                        test = list(n_planned = 40, sided = f("two")),
+                        claim = list(kind = f("effect"), x = f("a"), y = f("c"),
+                                     sign = f("positive"))) |>
+      tf_add_alternative(f("alt1"), f("A rival"),
+                         propositions = list(list(id = f("r1"), from = f("c"), to = f("a"),
+                                                  relation = f("causes")))) |>
+      tf_add_phenomenon(f("ph1"), f("a and c covary."),
+                        claim = list(kind = f("association"), x = f("a"), y = f("c"),
+                                     sign = f("positive"))) |>
+      tf_add_assumption(f("a1"), f("An assumption.")) |>
+      tf_add_evidence(f("h1"), f("mixed")) |>
+      tf_add_test_outcome(f("h1"), TRUE, observed = f("as predicted")) |>
+      tf_set_formal_model(f("sem"))
+  }
+  t <- build(factor)
+  expect_identical(t, build(identity))
+  expect_true(tf_validate(t, full = TRUE))
+  expect_identical(tf_implications(t)$n_implications, 1L)
+  expect_identical(tf_entailments(t)$claims[[1L]]$verdict, "entailed")
+  # A date-time, which is a list inside, is stored as it was given.
+  when <- as.POSIXlt("2026-11-23 10:00:00", tz = "UTC")
+  t <- tf_add_test_outcome(t, "h1", TRUE, date = when)
+  expect_identical(t$test_outcomes[[2L]]$date, when)
+  # A list with a class of its own keeps the class, and its factors are labels too.
+  claim <- function(f) {
+    structure(list(kind = f("effect"), x = f("a"), y = f("c"), sign = f("positive"), x_when = when,
+                   x_none = NULL), class = "my_claim")
+  }
+  add <- function(f) tf_add_prediction(t, "h2", "a raises c.", "directional", claim = claim(f))
+  expect_identical(add(factor), add(identity))
+  expect_identical(tf_entailments(add(factor))$claims[[2L]]$verdict, "entailed")
+})
+
 # The R builders have always taken a single string and a template with null
 # collections. The Python builders of 0.6.0 split the string into characters and
 # failed on the template. test_builders.py runs the same calls there, and these

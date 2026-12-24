@@ -16,6 +16,11 @@ NULL
   is.character(v) && length(v) == 1L && !is.na(v)
 }
 
+# A string without its names, its class or any other attribute, each of which
+# identical() counts as a difference: row["type"] carries a name, and a string
+# from glue() or I() a class. Any other value is returned as it is.
+.tf_plain <- function(v) if (is.character(v)) as.character(v) else v
+
 # Whether validation reads a value as absent: NULL, as a missing key or a YAML
 # null reads, or a single NA that is not NaN, which tf_write() writes as null.
 .tf_absent <- function(v) {
@@ -67,8 +72,8 @@ NULL
   if (is.null(v)) default else v
 }
 
-# A value read as text. A string is returned as it is, and a sequence whose
-# first element is a string gives that element. Anything else reads as "": a
+# A value read as text. A string is returned without its attributes, and a
+# sequence whose first element is a string gives that element. Anything else reads as "": a
 # missing value, a number and a logical included, because R holds `1.0` as the
 # number 1 and `Yes` as TRUE, and no reading of either gives back what the file
 # says. Refusing such a value is tf_validate()'s job.
@@ -79,7 +84,7 @@ NULL
     if (is.list(v)) return("")
   }
   if (!is.character(v) || length(v) == 0L || is.na(v[[1L]])) return("")
-  v[[1L]]
+  .tf_plain(v[[1L]])
 }
 
 # A text field of an entry (mirrors Python's text(field(d, key))).
@@ -92,7 +97,7 @@ NULL
 # an evidence entry's direction and a test block's sided, so a value outside the
 # enum, a sequence included, takes part in no verdict and prints as nothing.
 .tf_enum <- function(v, allowed) {
-  if (is.character(v) && length(v) == 1L && !is.na(v) && v %in% allowed) v else NULL
+  if (is.character(v) && length(v) == 1L && !is.na(v) && v %in% allowed) .tf_plain(v) else NULL
 }
 
 # An enum field of an entry as text: its value, or "" when it is absent.
@@ -112,7 +117,7 @@ NULL
     keep <- vapply(v, .tf_ne_str, logical(1))
     return(as.character(unlist(v[keep], use.names = FALSE)))
   }
-  if (is.character(v)) return(unname(v[!is.na(v) & nzchar(.tf_trim(v))]))
+  if (is.character(v)) return(.tf_plain(v[!is.na(v) & nzchar(.tf_trim(v))]))
   character(0)
 }
 
@@ -296,11 +301,24 @@ NULL
 # it validate. YAML 1.1 lists y, Y, n and N as booleans and PyYAML reads them as
 # text, so they stay text, while the other boolean words keep their meaning. R's
 # own missing-value forms (.na, .na.real, .na.integer, .na.character) stay text
-# too, as Python reads them.
+# too, as Python reads them. yaml matches a boolean, a null or a non-finite
+# number that a character outside ASCII follows as if nothing followed it, so it
+# reads 'No\u2013go' as FALSE, but it hands the handler the whole text, which
+# .tf_yaml_word() compares with the words. The tag !!null reaches the null
+# handler too, and it makes a null of any text. yaml does not say which of the two
+# it was, so only a word that such a character follows is text there.
+.tf_yaml_word <- function(words, value) function(x) if (x %in% words) value else x
+.tf_YAML_NULL_CUT <- "^(?:~|null|Null|NULL)[\\x80-\\xFF]"
+
 .tf_yaml_handlers <- list(
   seq = function(x) as.list(x),
-  "bool#yes" = function(x) if (x %in% c("y", "Y")) x else TRUE,
-  "bool#no" = function(x) if (x %in% c("n", "N")) x else FALSE,
+  "bool#yes" = .tf_yaml_word(c("yes", "Yes", "YES", "true", "True", "TRUE", "on", "On", "ON"), TRUE),
+  "bool#no" = .tf_yaml_word(c("no", "No", "NO", "false", "False", "FALSE", "off", "Off", "OFF"),
+                            FALSE),
+  "null" = function(x) if (grepl(.tf_YAML_NULL_CUT, x, perl = TRUE, useBytes = TRUE)) x,
+  "float#nan" = .tf_yaml_word(c(".nan", ".NaN", ".NAN"), NaN),
+  "float#inf" = .tf_yaml_word(c(".inf", ".Inf", ".INF", "+.inf", "+.Inf", "+.INF"), Inf),
+  "float#neginf" = .tf_yaml_word(c("-.inf", "-.Inf", "-.INF"), -Inf),
   "bool#na" = function(x) x,
   "int#na" = function(x) x,
   "float#na" = function(x) x,
@@ -1224,6 +1242,29 @@ NULL
   if (inherits(x, c("Date", "POSIXt"))) return(format(x))
   if (is.list(x) && !is.object(x)) {
     for (i in seq_along(x)) if (!is.null(x[[i]])) x[[i]] <- .tf_dates_as_text(x[[i]])
+  }
+  x
+}
+
+# Each string in x, at any depth, re-encoded as UTF-8 and without a class, names
+# and factor levels included. yaml reads a string's bytes as UTF-8 whatever
+# encoding R has marked, so text marked latin1 made it loop without end or stop.
+# jsonlite refuses a string whose class it has no method for, such as one from
+# noquote(), and it writes any value from I() as an array, so these classes are
+# dropped. A list keeps its class, and its elements are read without it, since a
+# class can give `[[` a meaning of its own.
+.tf_text_as_utf8 <- function(x) {
+  if (inherits(x, "AsIs")) oldClass(x) <- setdiff(oldClass(x), "AsIs")
+  if (!is.null(names(x))) names(x) <- enc2utf8(names(x))
+  if (is.factor(x)) {
+    levels(x) <- enc2utf8(levels(x))
+  } else if (is.character(x)) {
+    x <- enc2utf8(unclass(x))
+  } else if (is.list(x)) {
+    cls <- oldClass(x)
+    x <- unclass(x)
+    for (i in seq_along(x)) if (!is.null(x[[i]])) x[[i]] <- .tf_text_as_utf8(x[[i]])
+    oldClass(x) <- cls
   }
   x
 }

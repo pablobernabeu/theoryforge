@@ -1042,12 +1042,15 @@ class _Dumper(yaml.SafeDumper):
     """SafeDumper that also quotes every string the R twin would read as something else.
 
     SafeDumper already quotes what PyYAML would resolve to a number, boolean, null
-    or date. Four more resolvers make it quote ``y``, ``Y``, ``n`` and ``N``, which
+    or date. Five more resolvers make it quote ``y``, ``Y``, ``n`` and ``N``, which
     theoryforge 0.6.0 in R reads as logicals, and a signed leading dot (``-.5``),
     which both readers take for a number. They also quote R's missing-value forms
     (``.na``, ``.na.real``, ``.na.integer``, ``.na.character``) and text that R's
     yaml package takes for a number although it has a comma or no digit
-    (``1,000``, ``.``), all of which theoryforge 0.6.0 in R reads as ``NA``.
+    (``1,000``, ``.``), all of which theoryforge 0.6.0 in R reads as ``NA``. The
+    last one quotes text in which a character outside ASCII directly follows a
+    word such as ``no``, ``null`` or ``.inf`` (``Noël``), which theoryforge 0.8.0
+    and earlier in R read as the word alone.
     """
 
 
@@ -1062,6 +1065,17 @@ _Dumper.add_implicit_resolver("tag:yaml.org,2002:float", _FLOAT, list("-+0123456
 _Dumper.add_implicit_resolver(
     "tag:yaml.org,2002:null", re.compile(r"^\.na(?:\.real|\.integer|\.character)?$"), ["."])
 _Dumper.add_implicit_resolver("tag:yaml.org,2002:float", _R_NUMBER, list("-+0123456789."))
+
+# A boolean, a null, a merge key, a non-finite number or a missing-value form of R
+# with a character outside ASCII straight after it. R's yaml package matches the
+# word and ignores the rest of the text. The reader checks the whole text, except
+# for a merge key, for which yaml has no handler.
+_WORD_BEFORE_NON_ASCII = re.compile(
+    r"^(?:yes|Yes|YES|no|No|NO|true|True|TRUE|false|False|FALSE|on|On|ON|off|Off|OFF"
+    r"|null|Null|NULL|~|<<|[-+]?\.(?:inf|Inf|INF)|\.(?:nan|NaN|NAN)"
+    r"|\.na\.(?:real|integer|character))[^\x00-\x7f]"
+)
+_Dumper.add_implicit_resolver("tag:yaml.org,2002:null", _WORD_BEFORE_NON_ASCII, list("yYnNtTfFoO~<-+."))
 
 # YAML counts U+0085 (NEL) as a line break. PyYAML writes a string that holds
 # one in single quotes with the break as it is, which libyaml reads as a line

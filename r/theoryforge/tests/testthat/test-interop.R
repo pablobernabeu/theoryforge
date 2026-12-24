@@ -37,6 +37,67 @@ test_that("arrows take the relation asked for and refuse what theoryforge cannot
   expect_error(tf_read_dagitty("x -- y"), "undirected edge (--)", fixed = TRUE)
 })
 
+test_that("every mark dagitty reads as unobserved keeps the variable out of adjustment", {
+  # dagitty reads latent, l, unobserved and u as one mark, and its own help page
+  # writes 'z [unobserved]' and 'z[u]'. White space separates attributes as a
+  # comma does. z is the only confounder of x and y, so no set of observed
+  # variables identifies the effect.
+  marks <- c("latent", "l", "unobserved", "u", '"latent"', "u=1", 'label="a, b",u',
+             'label="a \\" b",u', 'latent pos="0,1"', "exposure latent", "exposure\tu",
+             'pos="0,1" u', 'latent\npos="0,1"', 'pos = "0,1" l', 'pos="0,1"unobserved',
+             '"lat" + "ent"')
+  for (mark in marks) {
+    codes <- c(
+      sprintf("dag { x -> y ; x <- z -> y ; x [exposure] y [outcome] z [%s] }", mark),
+      sprintf("dag { x -> y ; {z [%s]} -> {x y} }", mark)
+    )
+    for (code in codes) {
+      t <- tf_read_dagitty(code)
+      latent <- vapply(t$constructs, function(c) isTRUE(c$x_latent), NA)
+      expect_identical(vapply(t$constructs[latent], function(c) c$id, ""), "z", info = code)
+      t <- tf_add_prediction(t, "h1", "x affects y", "existence",
+                             claim = list(kind = "effect", x = "x", y = "y", sign = "nonzero"))
+      claim <- tf_entailments(t)$claims[[1]]
+      expect_false(claim$identified, info = code)
+      expect_identical(claim$adjustment, NA, info = code)
+    }
+  }
+})
+
+test_that("both marks of a selected variable are refused", {
+  for (code in c("dag { x -> y; x -> w; w [selected] }", "dag { x -> y; x -> w; w [s] }",
+                 "dag { x -> {y w [s]} }", 'dag { x -> y; x -> w; w [selected pos="0,1"] }',
+                 "dag { x -> y; x -> w; w [exposure s] }")) {
+    expect_error(tf_read_dagitty(code),
+                 paste("read_dagitty cannot read a selected variable; theoryforge holds no",
+                       "selection on a variable"),
+                 fixed = TRUE, info = code)
+  }
+})
+
+test_that("the value of an attribute marks nothing", {
+  # dagitty joins quoted texts with a plus sign, so 'label="a" + "u"' is one label.
+  for (value in c("label=latent", "label = u", 'label="u l, s"', 'label="a" + "u"', "beta=\nl",
+                  "latent2 s2")) {
+    t <- tf_read_dagitty(sprintf("dag { x -> y ; x [%s] y [%s, exposure] }", value, value))
+    expect_identical(lapply(t$constructs, function(c) c$x_latent), list(NULL, NULL), info = value)
+  }
+})
+
+test_that("a name with quotation marks reads back from the causal_dag export", {
+  # DAGitty writes a quotation mark inside a quoted name as \", and so does the
+  # view. A backslash before any other character stands for itself.
+  for (name in c('said "yes"', '"', '5" screen', 'a\\"b', "a\\b", '"a" and "b"')) {
+    t <- tf_theory("q", "Q") |>
+      tf_add_construct(name, "A", "d") |>
+      tf_add_construct("y", "Y", "d") |>
+      tf_add_proposition("p1", name, "y", "increases")
+    back <- tf_read_dagitty(tf_diagram(t, "causal_dag"))
+    expect_identical(vapply(back$constructs, function(c) c$id, ""), c(name, "y"))
+    expect_identical(lapply(back$propositions, function(p) c(p$from, p$to)), list(c(name, "y")))
+  }
+})
+
 test_that("a variable associated only with itself reads as a construct outside the graph", {
   # DAGitty writes z <-> z without complaint. The association adds nothing, so
   # z is no vertex, as in the Python suite.

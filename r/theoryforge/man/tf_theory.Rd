@@ -30,7 +30,8 @@ Seeds \code{schema_version = "1.1"} and a first provenance entry
 The builders do not check field values. \code{\link[=tf_validate]{tf_validate()}} reports a value
 outside its enum, except that it checks the formal-model type, an evidence
 entry's \code{direction} and a \code{test} block's \code{sided} only with
-\code{full = TRUE}.
+\code{full = TRUE}. A factor, as a column of a data frame may be, is stored as
+its labels.
 }
 \examples{
 tf_theory("demo-1", "A demonstration theory")

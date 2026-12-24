@@ -197,6 +197,19 @@ def test_the_default_is_one_request_of_per_page_works(monkeypatch, no_env_key):
     assert fake.timeouts == [30]
 
 
+@pytest.mark.parametrize("query", ["50%decrease & stress", "25%ABV beer", "a%20b&c=d", "100%25",
+                                   "caf\u00e9 & 5% change"])
+def test_a_query_that_holds_a_percent_sign_is_sent_as_given(monkeypatch, no_env_key, query):
+    # R's URLencode() returned text that already holds % and two hexadecimal
+    # digits as it was, so another search was run.
+    fake = _install(monkeypatch, lambda request: (200, {"results": []}))
+    corpus = tf.fetch_corpus(query)
+    sent = _query(fake.requests[0])
+    assert sent["search"] == [query]
+    assert sent["per-page"] == ["25"]
+    assert corpus["source"]["query"] == query
+
+
 def test_an_empty_mailto_is_not_sent(monkeypatch, no_env_key):
     fake = _install(monkeypatch, _paged)
     tf.fetch_corpus("panic", per_page=2, mailto="")

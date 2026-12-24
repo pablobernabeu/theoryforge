@@ -560,6 +560,7 @@ tf_check <- function(theory, cycles = "refuse") {
 #' @export
 tf_report <- function(theory, format = "json") {
   rep <- tf_check(theory)
+  format <- .tf_plain(format)
   if (identical(format, "json")) {
     json <- jsonlite::toJSON(rep, auto_unbox = TRUE, pretty = 2, digits = NA,
                              null = "null")
@@ -572,13 +573,14 @@ tf_report <- function(theory, format = "json") {
     # Every interpolated value is escaped: the schema allows any non-empty id,
     # so '<' or '&' in it would otherwise reach the markup. A blocking item is
     # marked as the dossier marks it, so that the table shows the two items the
-    # gate reads.
+    # gate reads. .tf_fmt() writes a score as Python's str() does, whatever the
+    # session's print options.
     rows <- vapply(rep$items, function(it) {
       criterion <- if (it$id %in% names(criteria)) criteria[[it$id]] else ""
       blocker <- if (identical(it$severity_if_fail, "blocker")) " (blocker)" else ""
       sprintf('    <tr><td>%s%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>',
               .tf_xml(it$id), blocker, .tf_xml(criterion), .tf_xml(it$status),
-              .tf_xml(.tf_format_score_html(it$score)), .tf_xml(it$citation))
+              .tf_xml(.tf_fmt(it$score)), .tf_xml(it$citation))
     }, character(1))
     rows <- paste(rows, collapse = "\n")
     return(paste0(
@@ -587,9 +589,9 @@ tf_report <- function(theory, format = "json") {
       sprintf(paste0('  <p>Checklist score: %s (%s to %s with equal ',
                      'weights or one weight halved or doubled) &middot; gate: ',
                      '%s</p>\n'),
-              .tf_xml(.tf_format_score_html(rep$aggregate_score)),
-              .tf_xml(.tf_format_score_html(rep$aggregate_range[[1]])),
-              .tf_xml(.tf_format_score_html(rep$aggregate_range[[2]])), .tf_xml(rep$gate)),
+              .tf_xml(.tf_fmt(rep$aggregate_score)),
+              .tf_xml(.tf_fmt(rep$aggregate_range[[1]])),
+              .tf_xml(.tf_fmt(rep$aggregate_range[[2]])), .tf_xml(rep$gate)),
       sprintf('  <p>%s</p>\n', .tf_xml(sprintf(.tf_SCOPE, rep$checklist_version))),
       sprintf('  <p>%s</p>\n', .tf_xml(.tf_GATE)),
       '  <table>\n    <tr><th>item</th><th>criterion</th><th>status</th><th>score</th>',
@@ -598,20 +600,4 @@ tf_report <- function(theory, format = "json") {
     ))
   }
   stop(paste0("unknown report format: ", .tf_quote_arg(format)), call. = FALSE)
-}
-
-# Render a numeric score the way Python's str() would for the HTML table
-# (e.g. 1.0, 0.667), and the NULL score of an item with nothing to assess as
-# "n/a". Not parity-tested, but kept readable. The integrality test uses
-# trunc() rather than base round(), so that no call to base round() (which is
-# banker's rounding, and diverges across platforms) remains in the package.
-.tf_format_score_html <- function(x) {
-  if (is.null(x)) return("n/a")
-  if (is.numeric(x)) {
-    if (x == trunc(x)) {
-      return(sprintf("%.1f", x))
-    }
-    return(format(x, trim = TRUE))
-  }
-  as.character(x)
 }

@@ -72,6 +72,7 @@ tf_osf_push <- function(theory, token = NULL, node = NULL,
   if (!nzchar(tid)) tid <- "theory"
   # An empty filename means the default, as Python's `filename or ...` does.
   fname <- if (is.null(filename) || !nzchar(filename)) paste0(tid, ".dossier.md") else filename
+  fname <- .tf_plain(fname)
   content <- tf_dossier(T)
   content_bytes <- length(charToRaw(enc2utf8(content)))
   # An empty node is absent, as in Python, where '' is falsy.
@@ -80,10 +81,11 @@ tf_osf_push <- function(theory, token = NULL, node = NULL,
   # carry spaces, '&' or '#'); mirrors the Python urllib.parse.quote(fname,
   # safe="") call so the dry-run request dicts stay parity-identical.
   # repeated = TRUE matters: without it URLencode() returns any string that
-  # already holds a %XX sequence unchanged, spaces and '&' included.
+  # already holds a %XX sequence unchanged, spaces and '&' included. It encodes
+  # the bytes the string holds, hence enc2utf8().
   url <- if (has_node) {
     paste0(base_url, node, "/providers/osfstorage/?kind=file&name=",
-           utils::URLencode(fname, reserved = TRUE, repeated = TRUE))
+           utils::URLencode(enc2utf8(fname), reserved = TRUE, repeated = TRUE))
   } else {
     NULL
   }

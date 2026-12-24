@@ -16,6 +16,11 @@ _ARROW_RELATIONS = ("causes", "increases", "decreases")
 _SPECIAL = set('{}[]";=,<>-@')
 _SPACE = set(" \t\n\r\f\v")
 _GRAPH_TYPES = ("dag", "pdag", "mag", "pag", "graph", "digraph")
+# The names DAGitty reads for the two marks that matter here, its short forms
+# included. The first set marks a variable as unobserved, the second as held
+# fixed by selection.
+_LATENT = {"latent", "l", "unobserved", "u"}
+_SELECTED = {"selected", "s"}
 # Ancestral graphs carry edge marks and a meaning theoryforge has no relation
 # for. A graph type is read before the text is split into tokens, so that the
 # marks themselves do not decide the message.
@@ -26,13 +31,25 @@ def _fail(message: str) -> ValueError:
     return ValueError("read_dagitty " + message)
 
 
+def _closing_quote(text: str, start: int) -> int:
+    """The index of the quotation mark that closes the quoted text from ``start``, or -1.
+
+    A mark after a backslash belongs to the text, since ``\\"`` is how DAGitty
+    writes one there.
+    """
+    end = text.find('"', start)
+    while end > 0 and text[end - 1] == "\\":
+        end = text.find('"', end + 1)
+    return end
+
+
 def _tokens(text: str) -> list[tuple[str, str]]:
     """The tokens of ``text`` as ``(kind, value)`` pairs.
 
-    The kinds are ``name`` (a quoted name loses its quotation marks), ``edge``
-    (``->``, ``<-``, ``<->`` or ``--``), ``{``, ``}``, ``=`` and ``attrs`` (a
-    bracketed attribute list, kept whole and then ignored). A semicolon or a
-    comma separates like white space.
+    The kinds are ``name`` (a quoted name loses its quotation marks, and ``\\"``
+    inside it becomes ``"``), ``edge`` (``->``, ``<-``, ``<->`` or ``--``),
+    ``{``, ``}``, ``=`` and ``attrs`` (a bracketed attribute list, kept
+    whole). A semicolon or a comma separates like white space.
     """
     out: list[tuple[str, str]] = []
     i, n = 0, len(text)
@@ -41,16 +58,16 @@ def _tokens(text: str) -> list[tuple[str, str]]:
         if ch in _SPACE or ch in ";,":
             i += 1
         elif ch == '"':
-            end = text.find('"', i + 1)
+            end = _closing_quote(text, i + 1)
             if end < 0:
                 raise _fail("found an unclosed quotation mark")
-            out.append(("name", text[i + 1:end]))
+            out.append(("name", text[i + 1:end].replace('\\"', '"')))
             i = end + 1
         elif ch == "[":
             depth, j = 0, i
             while j < n:
                 if text[j] == '"':
-                    close = text.find('"', j + 1)
+                    close = _closing_quote(text, j + 1)
                     if close < 0:
                         raise _fail("found an unclosed quotation mark")
                     j = close
@@ -86,22 +103,48 @@ def _tokens(text: str) -> list[tuple[str, str]]:
 
 
 def _attr_keys(attrs: str) -> list[str]:
-    """The keys of a bracketed attribute list, such as ``latent`` and ``pos`` in ``[latent,pos="0,1"]``."""
-    keys, key, quoted, past_eq = [], "", False, False
-    for ch in attrs[1:-1]:
-        if ch == '"':
-            quoted = not quoted
-        elif quoted:
+    """The keys of a bracketed attribute list, such as ``latent`` and ``pos`` in ``[latent,pos="0,1"]``.
+
+    An attribute is a key, or a key, ``=`` and a value, read as DAGitty reads
+    them. White space or a semicolon ends either as a comma does, and may stand
+    beside ``=``. The end of quoted text ends them too, unless ``+`` joins more
+    quoted text to it, and so does a ``-``, which only begins a word.
+    """
+    text = attrs[1:-1]
+
+    def past_space(i: int) -> int:
+        while i < len(text) and (text[i] in _SPACE or text[i] == ";"):
+            i += 1
+        return i
+
+    keys, is_value = [], False
+    i = past_space(0)
+    while i < len(text):
+        if text[i] in ",=":
+            is_value = text[i] == "="
+            i = past_space(i + 1)
             continue
-        elif ch in ",;":
-            keys.append(key.strip(" \t\n\r\f\v"))
-            key, past_eq = "", False
-        elif ch == "=":
-            past_eq = True
-        elif not past_eq:
-            key += ch
-    keys.append(key.strip(" \t\n\r\f\v"))
-    return [k for k in keys if k]
+        if text[i] == '"':
+            word = ""
+            while True:
+                end = _closing_quote(text, i + 1)
+                word += text[i + 1:end]
+                i = past_space(end + 1)
+                more = past_space(i + 1) if text.startswith("+", i) else i
+                if more == i or not text.startswith('"', more):
+                    break
+                i = more
+        else:
+            start = i
+            i += 1
+            while i < len(text) and text[i] not in _SPACE and text[i] not in ',;="-':
+                i += 1
+            word = text[start:i]
+            i = past_space(i)
+        if word and not is_value:
+            keys.append(word)
+        is_value = False
+    return keys
 
 
 def _body(tokens: list[tuple[str, str]]) -> list[tuple[str, str]]:
@@ -145,10 +188,11 @@ def read_dagitty(text: str, id: str = "dagitty-import",
     appearance, and a repeated edge is kept once. Bracketed attributes such
     as ``[exposure]``, ``[latent]`` or ``pos="0,1"``, and graph settings such
     as ``bb="0,0,1,1"``, are read and ignored, except that a variable marked
-    ``[latent]`` keeps the mark as ``x_latent: true``. It stays a construct
-    whose relations the theory states. ``entailments()`` never adjusts for
-    it, while ``implications()`` may write a statement that holds it fixed,
-    which needs a measure of it before data can test it.
+    as unobserved, which DAGitty reads from ``[latent]``, ``[unobserved]``,
+    ``[l]`` or ``[u]``, keeps the mark as ``x_latent: true``. It stays a
+    construct whose relations the theory states. ``entailments()`` never
+    adjusts for it, while ``implications()`` may write a statement that holds
+    it fixed, which needs a measure of it before data can test it.
     ``diagram("causal_dag")`` writes the mark back.
 
     The theory is at ``draft`` maturity and records the import in its
@@ -167,8 +211,9 @@ def read_dagitty(text: str, id: str = "dagitty-import",
             ``decreases``, when the diagram holds an undirected edge (``--``),
             which theoryforge has no relation for, or is a MAG or a PAG, whose
             edge marks it cannot hold, when a variable is marked
-            ``[selected]``, when an edge lacks a variable at one end, and when
-            a quotation mark, an attribute list or a brace is left open.
+            ``[selected]`` or ``[s]``, when an edge lacks a variable at one
+            end, and when a quotation mark, an attribute list or a brace is
+            left open.
     """
     if not isinstance(relation, str) or relation not in _ARROW_RELATIONS:
         raise _fail("requires relation to be one of " + ", ".join(_ARROW_RELATIONS))
@@ -192,6 +237,14 @@ def read_dagitty(text: str, id: str = "dagitty-import",
             named.add(name)
             names.append(name)
 
+    def mark(members: list[str], keys: list[str]) -> None:
+        """Apply the attribute keys of a variable, or of the group, to ``members``."""
+        if not _SELECTED.isdisjoint(keys):
+            raise _fail("cannot read a selected variable; theoryforge holds no selection "
+                        "on a variable")
+        if not _LATENT.isdisjoint(keys):
+            latent.update(members)
+
     def group(k: int) -> tuple[list[str], int, list[str]]:
         """The variables of the group that starts at token ``k``, the next token's
         index and the keys of the attribute lists that follow it."""
@@ -204,7 +257,10 @@ def read_dagitty(text: str, id: str = "dagitty-import",
             while k < len(tokens) and tokens[k][0] != "}":
                 if tokens[k][0] == "name":
                     members.append(tokens[k][1])
-                elif tokens[k][0] != "attrs":
+                elif tokens[k][0] == "attrs":
+                    # Inside the braces, a list belongs to the variable before it.
+                    mark(members[-1:], _attr_keys(tokens[k][1]))
+                else:
                     raise _fail("can read only variables inside a group in braces")
                 k += 1
             if k >= len(tokens):
@@ -237,11 +293,7 @@ def read_dagitty(text: str, id: str = "dagitty-import",
         left, k, keys = group(k)
         if not (k < len(tokens) and tokens[k][0] == "edge"):
             # A variable declared on its own carries its own attributes.
-            if "selected" in keys:
-                raise _fail("cannot read a selected variable; theoryforge holds no selection "
-                            "on a variable")
-            if "latent" in keys:
-                latent.update(left)
+            mark(left, keys)
         while k < len(tokens) and tokens[k][0] == "edge":
             op = tokens[k][1]
             if op == "--":

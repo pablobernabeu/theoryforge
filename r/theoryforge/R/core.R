@@ -23,10 +23,12 @@ NULL
 #' into a named list.
 #'
 #' The file is read as the Python package's \code{theoryforge.read()} reads
-#' it. The text is UTF-8, and a byte-order mark is ignored. A file that is not
-#' valid UTF-8 stops with \code{(<path>) the file is not valid UTF-8}, and one
-#' that holds a NUL byte with \code{(<path>) the file holds a NUL byte, which
-#' theoryforge cannot read}. A YAML or JSON
+#' it, apart from a few rare values, the main ones of which are named below. The
+#' text is UTF-8, and a byte-order mark is ignored. A file that is not valid
+#' UTF-8 stops with
+#' \code{(<path>) the file is not valid UTF-8}, and one that holds a NUL byte
+#' with \code{(<path>) the file holds a NUL byte, which theoryforge cannot
+#' read}. A YAML or JSON
 #' sequence is always a list, even with one element, so [tf_validate()] refuses
 #' \code{maturity: [draft]}.
 #' Unquoted \code{y}, \code{Y}, \code{n} and \code{N} stay strings, as do
@@ -34,7 +36,20 @@ NULL
 #' \code{off} are logicals. Integers are decimal, octal or hexadecimal only, so
 #' \code{1:30} and \code{1_000} are strings, and so is a number written with a
 #' comma (\code{1,000}). An integer too large for an R integer is read as a
-#' double. A tab is read as YAML allows it: as white space after a value, before
+#' double, which beyond 2^53 is the nearest one, where Python keeps every digit.
+#' A block scalar (\code{|} or \code{>}) is text, but when its whole
+#' text is a number, a boolean or a null, without a line feed at its end, the
+#' yaml package reads it as that value, where the Python package keeps the text.
+#' So \code{title: >-} over a line \code{1984} is the integer 1984
+#' and an empty block is \code{NULL}. Quote such a value instead
+#' (\code{title: "1984"}). In the same way, quote a value that is \code{<<},
+#' and a value or a key that begins with \code{<<} and a character outside
+#' ASCII. The yaml package takes these for a merge key, so such a value reads as
+#' \code{"_yaml.merge_"}. Quote also text of digits with two dots or more and a
+#' signed exponent, such as \code{1.2.3e+4}, which would read as \code{NA}. A
+#' key that is a number is named as \code{as.character()} writes it, so
+#' \code{100000.0} is \code{1e+05} here and \code{100000} in Python. A tab is
+#' read as YAML allows it: as white space after a value, before
 #' a comment and in a flow collection, and as text inside an unquoted value. A
 #' merge key (\code{<<}) lets the mapping's own keys win. A key repeated in any
 #' mapping, in YAML or JSON, stops with \code{(<path>) Duplicate map key:
@@ -159,7 +174,9 @@ tf_read <- function(path) {
 tf_validate <- function(theory, full = FALSE) {
   errors <- .tf_validation_problems(theory, full)
   if (length(errors) > 0L) {
-    stop("invalid theory object: ", paste(errors, collapse = "; "), call. = FALSE)
+    # stop() cuts a text of its own at 8190 bytes, and a condition keeps it whole.
+    stop(simpleError(paste0("invalid theory object: ", paste(errors, collapse = "; ")),
+                     call = NULL))
   }
   invisible(TRUE)
 }
@@ -405,7 +422,7 @@ tf_validate <- function(theory, full = FALSE) {
           .tf_optional_text(.tf_get(ver, "content_hash"), "version content_hash",
                             nullable = TRUE))
       recorded <- .tf_get(ver, "content_hash")
-      if (.tf_ne_str(recorded) && !identical(recorded, tf_content_hash(d))) {
+      if (.tf_ne_str(recorded) && !identical(.tf_plain(recorded), tf_content_hash(d))) {
         add("version content_hash does not match the theory's content")
       }
     }
@@ -532,7 +549,7 @@ tf_validate <- function(theory, full = FALSE) {
     # statement.
     for (i in seq_along(preds)) {
       ty <- .tf_get(preds[[i]], "type")
-      ty <- if (.tf_is_string(ty)) ty else ""
+      ty <- if (.tf_is_string(ty)) .tf_plain(ty) else ""
       claim <- .tf_get(preds[[i]], "claim")
       sign <- if (.tf_is_mapping(claim)) .tf_get(claim, "sign") else NULL
       sign <- if (.tf_is_string(sign)) sign else ""
@@ -876,16 +893,16 @@ keys(item$properties$propositions$items)))
     }
   }
   out <- c(out, .tf_required_fields(v, name, c("kind", "x", "y", "sign")))
-  kind <- .tf_get(v, "kind")
-  sign <- .tf_get(v, "sign")
+  kind <- .tf_plain(.tf_get(v, "kind"))
+  sign <- .tf_plain(.tf_get(v, "sign"))
   if (.tf_ne_str(kind) && !(kind %in% .tf_CLAIM_KINDS)) {
     out <- c(out, sprintf("%s kind '%s' not allowed", name, kind))
   }
   if (.tf_ne_str(sign) && !(sign %in% .tf_CLAIM_SIGNS)) {
     out <- c(out, sprintf("%s sign '%s' not allowed", name, sign))
   }
-  x <- .tf_get(v, "x")
-  y <- .tf_get(v, "y")
+  x <- .tf_plain(.tf_get(v, "x"))
+  y <- .tf_plain(.tf_get(v, "y"))
   for (end in c("x", "y")) {
     val <- .tf_get(v, end)
     if (.tf_ne_str(val) && !.tf_in_set(val, construct_ids)) {
@@ -971,7 +988,7 @@ keys(item$properties$propositions$items)))
 tf_write <- function(theory, path) {
   # NA becomes null before the boxing, so that a missing value is written as
   # null and not as a one-element array holding null.
-  theory <- .tf_box_string_arrays(.tf_na_as_null(.tf_dates_as_text(theory)))
+  theory <- .tf_text_as_utf8(.tf_box_string_arrays(.tf_na_as_null(.tf_dates_as_text(theory))))
   if (.tf_is_json(path)) {
     # Each finite double is written as text with the fewest digits that read
     # back as the same double. jsonlite's default rounds to four decimal places,
@@ -997,7 +1014,8 @@ tf_write <- function(theory, path) {
 .tf_provenance_append <- function(theory, action, detail) {
   prov <- .tf_coll(theory, "provenance")
   step <- as.character(length(prov) + 1L)
-  prov[[length(prov) + 1L]] <- list(step = step, action = action, detail = detail)
+  prov[[length(prov) + 1L]] <- list(step = step, action = action,
+                                    detail = .tf_factors_as_text(detail))
   theory$provenance <- prov
   theory
 }
@@ -1029,9 +1047,26 @@ tf_write <- function(theory, path) {
 .tf_add <- function(theory, key, item, action, detail) {
   coll <- .tf_coll(theory, key)
   .tf_coll(theory, "provenance")
-  coll[[length(coll) + 1L]] <- item
+  coll[[length(coll) + 1L]] <- .tf_factors_as_text(item)
   theory[[key]] <- coll
   .tf_provenance_append(theory, action, detail)
+}
+
+# Each factor in a builder's arguments, at any depth, as its labels, which is how
+# tf_write() writes it and tf_content_hash() reads it. Every other function reads
+# a factor as no text at all, so a theory built from a data frame with factor
+# columns had an empty graph until it was written and read back. A list keeps its
+# class, and its elements are read without it, so that a POSIXlt date-time, which
+# is a list inside, is stored as it is.
+.tf_factors_as_text <- function(v) {
+  if (is.factor(v)) return(as.character(v))
+  if (is.list(v)) {
+    cls <- oldClass(v)
+    v <- unclass(v)
+    v[] <- lapply(v, .tf_factors_as_text)
+    oldClass(v) <- cls
+  }
+  v
 }
 
 # A builder's string-array argument as the list the schema stores: its values,
@@ -1050,7 +1085,8 @@ tf_write <- function(theory, path) {
 #' The builders do not check field values. [tf_validate()] reports a value
 #' outside its enum, except that it checks the formal-model type, an evidence
 #' entry's \code{direction} and a \code{test} block's \code{sided} only with
-#' \code{full = TRUE}.
+#' \code{full = TRUE}. A factor, as a column of a data frame may be, is stored as
+#' its labels.
 #'
 #' @param id Theory id.
 #' @param title Human-readable title.
@@ -1065,13 +1101,13 @@ tf_write <- function(theory, path) {
 #' tf_theory("demo-1", "A demonstration theory")
 #' @export
 tf_theory <- function(id, title, maturity = "building", theory_form = "network") {
-  theory <- list(
+  theory <- .tf_factors_as_text(list(
     schema_version = "1.1",
     id = id,
     title = title,
     maturity = maturity,
     theory_form = theory_form
-  )
+  ))
   .tf_provenance_append(theory, "tf_theory", id)
 }
 
@@ -1348,6 +1384,6 @@ tf_add_test_outcome <- function(theory, prediction_id, passed, observed = NULL, 
 #' @export
 tf_set_formal_model <- function(theory, type, spec_ref = NULL) {
   .tf_coll(theory, "provenance")
-  theory$formal_model <- list(type = type, spec_ref = spec_ref)
+  theory$formal_model <- .tf_factors_as_text(list(type = type, spec_ref = spec_ref))
   .tf_provenance_append(theory, "tf_set_formal_model", type)
 }

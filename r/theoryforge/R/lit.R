@@ -285,7 +285,7 @@ tf_read_corpus <- function(path) {
       !(value %in% .tf_METHODS)) {
     stop("litmap requires method to be 'components' or 'simple_centres'", call. = FALSE)
   }
-  value
+  .tf_plain(value)
 }
 
 # tf_litmap()'s arguments checked in signature order, as Python lit._settings
@@ -921,6 +921,7 @@ tf_landscape <- function(theory, corpus, min_link = 2, max_token_share = 0.5,
 #' @export
 tf_lit_diagram <- function(obj, type = "keyword_cooccurrence", max_edges = NULL) {
   if (!is.null(max_edges)) max_edges <- .tf_positive_int(max_edges, "max_edges")
+  type <- .tf_plain(type)
   # A type that is not one string falls through to the refusal below, so
   # that NULL and a vector give its message.
   if (is.character(type) && length(type) == 1L &&
@@ -1089,6 +1090,7 @@ tf_fetch_corpus <- function(query, per_page = 25, mailto = NULL,
                             api_key = Sys.getenv("OPENALEX_API_KEY", ""),
                             max_records = NULL) {
   if (!.tf_ne_str(query)) stop("query must be a non-empty string", call. = FALSE)
+  query <- .tf_plain(query)
   # Reject out-of-range page sizes here rather than passing them through for
   # OpenAlex to reject, and with the same message the Python twin uses.
   if (!is.numeric(per_page) || length(per_page) != 1L || is.na(per_page) ||
@@ -1178,8 +1180,12 @@ tf_fetch_corpus <- function(query, per_page = 25, mailto = NULL,
 .tf_openalex_page <- function(params, headers, key) {
   qs <- paste(
     vapply(names(params), function(k) {
-      paste0(utils::URLencode(k, reserved = TRUE), "=",
-             utils::URLencode(as.character(params[[k]]), reserved = TRUE))
+      # Without repeated = TRUE, URLencode() returns text that already holds %
+      # and two hexadecimal digits as it is, and the server decodes it to
+      # another search. It encodes the bytes the string holds, hence enc2utf8().
+      paste0(utils::URLencode(k, reserved = TRUE, repeated = TRUE), "=",
+             utils::URLencode(enc2utf8(as.character(params[[k]])), reserved = TRUE,
+                              repeated = TRUE))
     }, character(1)),
     collapse = "&"
   )

@@ -46,10 +46,10 @@ theory it makes replaces the one in the editor. The reader takes `dag { ... }` a
 `pdag { ... }` with `->`, `<-` and `<->`, chains such as `a -> b -> c`, groups such as
 `{a b}` and quoted names. Each variable becomes a construct and each edge a proposition:
 `->` as `causes`, or as `increases` or `decreases` when that sign is chosen, and `<->` as
-`associates`. A variable marked `latent` keeps the mark, other attributes and settings
-such as `bb` are ignored, and an undirected edge or a selected variable is refused. The
-dialog shows the R or Python code that makes the same theory. A package version without
-the reader leaves the button disabled.
+`associates`. A variable marked as unobserved (`latent`, `unobserved`, `l` or `u`) keeps
+the mark, other attributes and settings such as `bb` are ignored, and an undirected edge
+or a selected variable is refused. The dialog shows the R or Python code that makes the
+same theory. A package version without the reader leaves the button disabled.
 
 ## Operations
 

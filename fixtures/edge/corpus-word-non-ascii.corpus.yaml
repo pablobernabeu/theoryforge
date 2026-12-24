@@ -1,0 +1,10 @@
+# Keywords that begin with a YAML word followed directly by a character outside
+# ASCII, a no-break space here. R read the first as null and dropped it, and read
+# the second as a boolean and refused the corpus.
+schema_version: "1.0"
+id: corpus-word-non-ascii
+records:
+  - id: w1
+    keywords: [stroop, null effect, no‑go]
+  - id: w2
+    keywords: [stroop, null effect, no‑go]

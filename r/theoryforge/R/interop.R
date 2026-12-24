@@ -9,6 +9,11 @@
 .tf_DAGITTY_SPECIAL <- strsplit('{}[]";=,<>-@', "")[[1]]
 .tf_DAGITTY_SPACE <- c(" ", "\t", "\n", "\r", "\f", "\v")
 .tf_GRAPH_TYPES <- c("dag", "pdag", "mag", "pag", "graph", "digraph")
+# The names DAGitty reads for the two marks that matter here, its short forms
+# included. The first set marks a variable as unobserved, the second as held
+# fixed by selection.
+.tf_LATENT_KEYS <- c("latent", "l", "unobserved", "u")
+.tf_SELECTED_KEYS <- c("selected", "s")
 # Ancestral graphs carry edge marks and a meaning theoryforge has no relation
 # for. A graph type is read before the text is split into tokens, so that the
 # marks themselves do not decide the message.
@@ -17,9 +22,9 @@
 .tf_dagitty_fail <- function(message) stop("read_dagitty ", message, call. = FALSE)
 
 # The tokens of `text` as a list of c(kind, value) pairs. The kinds are "name"
-# (a quoted name loses its quotation marks), "edge" (->, <-, <-> or --), "{",
-# "}", "=" and "attrs" (a bracketed attribute list, kept whole and then
-# ignored). A semicolon or a comma separates like white space.
+# (a quoted name loses its quotation marks, and \" inside it becomes "), "edge"
+# (->, <-, <-> or --), "{", "}", "=" and "attrs" (a bracketed attribute list,
+# kept whole). A semicolon or a comma separates like white space.
 .tf_dagitty_tokens <- function(text) {
   ch <- strsplit(text, "")[[1]]
   n <- length(ch)
@@ -27,11 +32,12 @@
     k <- nchar(s)
     i + k - 1L <= n && identical(paste(ch[i:(i + k - 1L)], collapse = ""), s)
   }
-  # For each position, the next quotation mark and the next character that
-  # ends a name at or after it (n + 1 when there is none), found once for the
-  # whole text.
+  # For each position, the next quotation mark that closes quoted text and the
+  # next character that ends a name at or after it (n + 1 when there is none),
+  # found once for the whole text. A mark after a backslash belongs to the text,
+  # since \" is how DAGitty writes one there.
   next_of <- function(hit) rev(cummin(rev(ifelse(hit, seq_len(n), n + 1L))))
-  next_quote <- c(next_of(ch == '"'), n + 1L)
+  next_quote <- c(next_of(ch == '"' & c(TRUE, ch[-n] != "\\")), n + 1L)
   next_stop <- c(next_of(ch %in% c(.tf_DAGITTY_SPACE, .tf_DAGITTY_SPECIAL)), n + 1L)
   find_quote <- function(from) {
     if (from > n || next_quote[[from]] > n) NA_integer_ else next_quote[[from]]
@@ -45,7 +51,8 @@
     } else if (c1 == '"') {
       end <- find_quote(i + 1L)
       if (is.na(end)) .tf_dagitty_fail("found an unclosed quotation mark")
-      out[[length(out) + 1L]] <- c("name", paste(ch[seq_len(end - i - 1L) + i], collapse = ""))
+      inside <- paste(ch[seq_len(end - i - 1L) + i], collapse = "")
+      out[[length(out) + 1L]] <- c("name", gsub('\\"', '"', inside, fixed = TRUE))
       i <- end + 1L
     } else if (c1 == "[") {
       depth <- 0L
@@ -87,31 +94,51 @@
 }
 
 # The keys of a bracketed attribute list, such as latent and pos in
-# [latent,pos="0,1"].
+# [latent,pos="0,1"]. An attribute is a key, or a key, = and a value, read as
+# DAGitty reads them. White space or a semicolon ends either as a comma does,
+# and may stand beside =. The end of quoted text ends them too, unless + joins
+# more quoted text to it, and so does a -, which only begins a word.
 .tf_attr_keys <- function(attrs) {
   ch <- strsplit(attrs, "")[[1]]
   ch <- ch[-c(1L, length(ch))]
-  keys <- character(0)
-  key <- ""
-  quoted <- FALSE
-  past_eq <- FALSE
-  for (c1 in ch) {
-    if (c1 == '"') {
-      quoted <- !quoted
-    } else if (quoted) {
-      next
-    } else if (c1 %in% c(",", ";")) {
-      keys <- c(keys, trimws(key, whitespace = "[ \t\n\r\f\v]"))
-      key <- ""
-      past_eq <- FALSE
-    } else if (c1 == "=") {
-      past_eq <- TRUE
-    } else if (!past_eq) {
-      key <- paste0(key, c1)
-    }
+  n <- length(ch)
+  # The marks that can close quoted text. One after a backslash belongs to it.
+  closing <- which(ch == '"' & c(TRUE, ch[-n] != "\\"))
+  past_space <- function(i) {
+    while (i <= n && ch[[i]] %in% c(.tf_DAGITTY_SPACE, ";")) i <- i + 1L
+    i
   }
-  keys <- c(keys, trimws(key, whitespace = "[ \t\n\r\f\v]"))
-  keys[nzchar(keys)]
+  at <- function(i, c1) i <= n && ch[[i]] == c1
+  keys <- character(0)
+  is_value <- FALSE
+  i <- past_space(1L)
+  while (i <= n) {
+    if (ch[[i]] %in% c(",", "=")) {
+      is_value <- ch[[i]] == "="
+      i <- past_space(i + 1L)
+      next
+    }
+    if (ch[[i]] == '"') {
+      word <- ""
+      repeat {
+        end <- closing[closing > i][[1L]]
+        word <- paste0(word, paste(ch[seq_len(end - i - 1L) + i], collapse = ""))
+        i <- past_space(end + 1L)
+        more <- if (at(i, "+")) past_space(i + 1L) else i
+        if (more == i || !at(more, '"')) break
+        i <- more
+      }
+    } else {
+      start <- i
+      i <- i + 1L
+      while (i <= n && !(ch[[i]] %in% c(.tf_DAGITTY_SPACE, ",", ";", "=", '"', "-"))) i <- i + 1L
+      word <- paste(ch[start:(i - 1L)], collapse = "")
+      i <- past_space(i)
+    }
+    if (nzchar(word) && !is_value) keys <- c(keys, word)
+    is_value <- FALSE
+  }
+  keys
 }
 
 # The statements of the graph: inside the braces after a graph type, or all of
@@ -154,8 +181,9 @@
 #' \code{p2} and so on in order of appearance, and a repeated edge is kept
 #' once. Bracketed attributes such as \code{[exposure]}, \code{[latent]} or
 #' \code{pos="0,1"}, and graph settings such as \code{bb="0,0,1,1"}, are read
-#' and ignored, except that a variable marked \code{[latent]} keeps the mark as
-#' \code{x_latent: true}. It stays a construct whose relations the theory
+#' and ignored, except that a variable marked as unobserved, which DAGitty reads
+#' from \code{[latent]}, \code{[unobserved]}, \code{[l]} or \code{[u]}, keeps the
+#' mark as \code{x_latent: true}. It stays a construct whose relations the theory
 #' states. [tf_entailments()] never adjusts for it, while [tf_implications()]
 #' may write a statement that holds it fixed, which needs a measure of it
 #' before data can test it. [tf_diagram()] with \code{type = "causal_dag"}
@@ -169,8 +197,9 @@
 #' The function stops when \code{relation} is not one of the three above, when
 #' the diagram holds an undirected edge (\code{--}), which theoryforge has no
 #' relation for, or is a MAG or a PAG, whose edge marks it cannot hold, when a
-#' variable is marked \code{[selected]}, when an edge lacks a variable at one
-#' end, and when a quotation mark, an attribute list or a brace is left open.
+#' variable is marked \code{[selected]} or \code{[s]}, when an edge lacks a
+#' variable at one end, and when a quotation mark, an attribute list or a brace
+#' is left open.
 #'
 #' @param text The model code, a single string.
 #' @param id,title The id and title of the theory.
@@ -211,6 +240,15 @@ tf_read_dagitty <- function(text, id = "dagitty-import",
   latent <- character(0)
   edges <- list()
 
+  # Apply the attribute keys of a variable, or of the group, to `members`.
+  mark <- function(members, keys) {
+    if (any(.tf_SELECTED_KEYS %in% keys)) {
+      .tf_dagitty_fail(paste0("cannot read a selected variable; theoryforge holds no ",
+                              "selection on a variable"))
+    }
+    if (any(.tf_LATENT_KEYS %in% keys)) latent <<- c(latent, members)
+  }
+
   # The variables of the group that starts at token k, the next token's index
   # and the keys of the attribute lists that follow it.
   group <- function(k) {
@@ -223,7 +261,10 @@ tf_read_dagitty <- function(text, id = "dagitty-import",
       while (k <= n && kind(k) != "}") {
         if (kind(k) == "name") {
           members <- c(members, value(k))
-        } else if (kind(k) != "attrs") {
+        } else if (kind(k) == "attrs") {
+          # Inside the braces, a list belongs to the variable before it.
+          mark(utils::tail(members, 1L), .tf_attr_keys(value(k)))
+        } else {
           .tf_dagitty_fail("can read only variables inside a group in braces")
         }
         k <- k + 1L
@@ -260,11 +301,7 @@ tf_read_dagitty <- function(text, id = "dagitty-import",
     k <- g$k
     if (!(k <= n && kind(k) == "edge")) {
       # A variable declared on its own carries its own attributes.
-      if ("selected" %in% g$keys) {
-        .tf_dagitty_fail(paste0("cannot read a selected variable; theoryforge holds no ",
-                                "selection on a variable"))
-      }
-      if ("latent" %in% g$keys) latent <- c(latent, left)
+      mark(left, g$keys)
     }
     while (k <= n && kind(k) == "edge") {
       op <- value(k)

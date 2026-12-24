@@ -14,6 +14,57 @@ that concern it alone.
   relative path would point at a page that does not exist there.
 -->
 
+## [Unreleased]
+
+### Fixed
+- `read_dagitty()` read only `latent` as the mark of an unobserved variable and dropped
+  the other names DAGitty reads for it, `unobserved`, `l` and `u`, without a warning. It
+  also dropped a mark that only white space separates from another attribute, as in
+  `[latent pos="0,1"]`. So `entailments()` could recommend adjusting for an unobserved
+  confounder. It now reads the attributes as DAGitty does and keeps the mark, for a
+  variable inside a group in braces too. In the same way, it refuses every variable that
+  DAGitty reads as selected, where it missed `[s]` and `[selected pos="0,1"]`.
+- `read_dagitty()` split a quoted name at each quotation mark inside it, so a construct id
+  such as `said "yes"` came back from the package's own `causal_dag` view as several
+  constructs. It now reads `\"` inside quotation marks as DAGitty writes it, and the name
+  comes back whole.
+- R's `tf_write()` to YAML never returned, stopped with `embedded nul in string` or ended
+  the R session when the theory held text marked latin1. It now writes that text as UTF-8,
+  as it already did to JSON.
+- In R, a string that carried a name or a class, as `row["type"]`, `glue()` and `I()` give
+  it, changed the severities, the checklist score, the gate, the `compile_sem()` syntax and
+  the problems `validate()` finds, and it could empty `post_data_severity()` or, with
+  `I()`, reach a JSON file as an array. It now reads and writes as the plain string.
+- R's builders stored a factor as it was, so a theory built from a data frame with factor
+  columns had no implied independencies, entailed claims or model paths until it was written
+  and read back. They now store its labels, at any depth.
+- In R, `report(format="html")` wrote the scores with the session's print options, so
+  `options(digits = 2)` gave 87 for a checklist score of 87.1. It now writes them the same
+  under every option, as Python does.
+- R's `tf_read()` and `tf_read_corpus()` read unquoted text that begins with a YAML word
+  followed directly by a character outside ASCII, such as `No–go trials` or `Noël`, as the
+  word alone, so a title became `FALSE` and a keyword was dropped. They now read the text as
+  written, as Python does. Python's `write()` now quotes such text, so that earlier versions
+  of the R package read it too.
+- In R, `fetch_corpus()` sent a query that holds `%` and two hexadecimal digits, such as
+  `50%decrease & stress`, without encoding it, so OpenAlex ran another search than the one
+  recorded. It now encodes every query, as Python does.
+- In R, the query of `fetch_corpus()` and the file name of `osf_push()` kept a name or a
+  class, as `I()` gives it, in the corpus and the request, and reached the URL as latin1
+  bytes when a session that is not UTF-8 held them so. They are now read as the plain
+  string and sent as UTF-8.
+- In Python, `embedding_redundancy()` computed the cosine in the vectors' own NumPy type, so
+  half-precision embeddings gave an infinite cosine flagged for review, and `int8` ones a
+  wrong cosine or an error. It now computes in double precision whatever the type.
+- In R, the message of `validate()` ended after 8,190 bytes, in the middle of a problem and
+  without saying that more followed. It now names every problem, as Python's does.
+
+### Documentation
+- `API_SPEC.md` now names the known cases in which R and Python read one file differently,
+  and `?tf_read` says what to quote in a file meant for both languages. R reads a block
+  scalar (`|-` or `>-`) whose whole text is a number, a boolean or a null as that value,
+  where Python keeps the text. R also reads an unquoted value `<<` as the text
+  `_yaml.merge_`, where Python refuses the file.
 
 ## [0.8.0] - 2026-11-25
 

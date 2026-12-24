@@ -153,6 +153,7 @@ tf_severity <- function(theory) {
   # that id in file order is the one tested.
   pid <- .tf_get(t, "prediction_id")
   if (!.tf_is_string(pid)) return(list())
+  pid <- .tf_plain(pid)
   pred <- NULL
   for (p in preds) {
     if (identical(.tf_str(p, "id"), pid)) {

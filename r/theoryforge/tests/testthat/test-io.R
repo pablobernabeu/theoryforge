@@ -747,7 +747,19 @@ scalar_table <- list(
   list("2.5e-324", 2^-1074), list("2.1e-322", 43 * 2^-1074), list("1.0e-400", 0),
   # read as yaml and Python read it, although as.numeric() and R's own parser
   # put it one unit in the last place away (-527.86795299999994)
-  list("-527.867953", -0x1.07ef19157abb9p+9)
+  list("-527.867953", -0x1.07ef19157abb9p+9),
+  # a word followed directly by a character outside ASCII is not that word,
+  # although yaml matches it and ignores what follows
+  list("No\u2013go trials", "No\u2013go trials"), list("No\u00ebl", "No\u00ebl"),
+  list("On\u2011line reading", "On\u2011line reading"), list("true\u2019s", "true\u2019s"),
+  list("null\u00a0effect", "null\u00a0effect"), list("~\u00e9", "~\u00e9"),
+  list(".inf\u00e9", ".inf\u00e9"), list("+.inf\u00e9", "+.inf\u00e9"),
+  list("-.Inf\u00e9", "-.Inf\u00e9"), list(".nan\u00e9", ".nan\u00e9"), list("n\u00e9", "n\u00e9"),
+  list("12\u201314", "12\u201314"),
+  list("+.inf", Inf), list("+.Inf", Inf), list("+.INF", Inf),
+  # the tag !!null makes a null of any text
+  list("!!null 12", NULL), list("!!null text", NULL), list("!!null nullable", NULL),
+  list("!!null ~x", NULL), list("!!null No\u00ebl", NULL), list("!!null '1.5'", NULL)
 )
 
 test_that("the scalar table", {
@@ -760,6 +772,50 @@ test_that("the scalar table", {
     expect_true(key %in% names(d), info = scalar_table[[i]][[1]])
     expect_identical(d[[key]], scalar_table[[i]][[2]], info = scalar_table[[i]][[1]])
   }
+})
+
+test_that("a block scalar is text, within the limit that ?tf_read states", {
+  d <- tf_read(io_file(paste0("a: |-\n  No go\nb: |\n  1984\nc: >-\n  1984\nd: |-\n  No\n",
+                              "e: |\nf: \"1984\"\n")))
+  expect_identical(d[c("a", "b", "f")], list(a = "No go", b = "1984\n", f = "1984"))
+  # The yaml package hands its handlers no style, so these are typed.
+  expect_identical(d["c"], list(c = 1984L))
+  expect_identical(d["d"], list(d = FALSE))
+  expect_null(d$e)
+})
+
+test_that("R reads these files as section 3 of API_SPEC.md states, and Python otherwise", {
+  # The Python suite pins its own reading of each of them.
+  value <- function(text) as.character(tf_read(io_file(text))$k)
+  for (text in c("k: <<\n", "k: <<\u00e9 x\n", "k: |-\n  <<\n", "k: |\n  <<\u00e9\n")) {
+    expect_identical(value(text), "_yaml.merge_", info = text)
+  }
+  expect_identical(value("k: '<<'\n"), "<<")
+  for (text in c("<<\u00e9: {a: 1}\n", "? |-\n  <<\n: {a: 1}\n")) {
+    expect_identical(tf_read(io_file(text)), list(a = 1L), info = text)
+  }
+  expect_identical(tf_read(io_file("k: 1.2.3e+4\n"))$k, NA_real_)
+  expect_identical(tf_read(io_file("k: 9007199254740993\n"))$k, 2^53)
+  d <- tf_read(io_file("100000.0: a\n0.0001: b\n-0.0: c\n3000000000: d\n1.5: e\n"))
+  expect_identical(names(d), c("1e+05", "1e-04", "0", "3e+09", "1.5"))
+  expect_identical(names(tf_read(io_file("1234567890123456.0: a\n"))), "1234567890123456")
+  for (text in c("NaN", "Infinity", "-Infinity")) {
+    expect_error(tf_read(io_file(sprintf('{"k": %s}', text), ".json")), "lexical error",
+                 info = text)
+  }
+})
+
+test_that("a key and a corpus keyword that begin with a YAML word are text", {
+  # The key was named FALSE, so the second was refused as its repeat, and the
+  # keyword read as null and was dropped.
+  d <- tf_read(io_file("No\u00ebl: 1\nNo: 2\nnull\u00a0effect: 3\nTRUE: 4\n"))
+  expect_identical(names(d), c("No\u00ebl", "FALSE", "null\u00a0effect", "TRUE"))
+  expect_identical(unname(d), list(1L, 2L, 3L, 4L))
+  corpus <- tf_read_corpus(io_file(paste0(
+    "records:\n- id: w1\n  keywords: [stroop, null\u00a0effect]\n",
+    "- id: w2\n  keywords: [stroop, null\u00a0effect]\n")))
+  expect_identical(tf_litmap(corpus)$keyword_cooccurrence,
+                   list(list(a = "null\u00a0effect", b = "stroop", count = 2L)))
 })
 
 # Serialise a theory the way the parity check compares JSON, so that a written
