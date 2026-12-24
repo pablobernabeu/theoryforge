@@ -1246,8 +1246,9 @@ NULL
 # Each string in x, at any depth, re-encoded as UTF-8 and without a class, names
 # and factor levels included. yaml reads a string's bytes as UTF-8 whatever
 # encoding R has marked, so text marked latin1 made it loop without end or stop.
-# jsonlite refuses a string of class glue, and it writes any value from I() as an
-# array, so the class that I() adds is dropped too.
+# jsonlite refuses a string whose class it has no method for, such as one from
+# noquote(), and it writes any value from I() as an array, so these classes are
+# dropped.
 .tf_text_as_utf8 <- function(x) {
   if (inherits(x, "AsIs")) oldClass(x) <- setdiff(oldClass(x), "AsIs")
   if (!is.null(names(x))) names(x) <- enc2utf8(names(x))
