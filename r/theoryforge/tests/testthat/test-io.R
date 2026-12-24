@@ -784,6 +784,26 @@ test_that("a block scalar is text, within the limit that ?tf_read states", {
   expect_null(d$e)
 })
 
+test_that("R reads these files as section 3 of API_SPEC.md states, and Python otherwise", {
+  # The Python suite pins its own reading of each of them.
+  value <- function(text) as.character(tf_read(io_file(text))$k)
+  for (text in c("k: <<\n", "k: <<\u00e9 x\n", "k: |-\n  <<\n", "k: |\n  <<\u00e9\n")) {
+    expect_identical(value(text), "_yaml.merge_", info = text)
+  }
+  expect_identical(value("k: '<<'\n"), "<<")
+  for (text in c("<<\u00e9: {a: 1}\n", "? |-\n  <<\n: {a: 1}\n")) {
+    expect_identical(tf_read(io_file(text)), list(a = 1L), info = text)
+  }
+  expect_identical(tf_read(io_file("k: 1.2.3e+4\n"))$k, NA_real_)
+  expect_identical(tf_read(io_file("k: 9007199254740993\n"))$k, 2^53)
+  d <- tf_read(io_file("100000.0: a\n0.0001: b\n-0.0: c\n3000000000: d\n1.5: e\n"))
+  expect_identical(names(d), c("1e+05", "1e-04", "0", "3e+09", "1.5"))
+  for (text in c("NaN", "Infinity", "-Infinity")) {
+    expect_error(tf_read(io_file(sprintf('{"k": %s}', text), ".json")), "lexical error",
+                 info = text)
+  }
+})
+
 test_that("a key and a corpus keyword that begin with a YAML word are text", {
   # The key was named FALSE, so the second was refused as its repeat, and the
   # keyword read as null and was dropped.

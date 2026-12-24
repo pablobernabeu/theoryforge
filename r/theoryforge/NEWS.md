@@ -56,8 +56,9 @@
 ## Documentation
 
 * `?tf_read` now says that a block scalar (`|-` or `>-`) whose whole text is a number, a
-  boolean or a null is read as that value, where the Python package keeps the text. Quote
-  such a value instead.
+  boolean or a null is read as that value, where the Python package keeps the text, and
+  that an unquoted value `<<` is read as the text `_yaml.merge_`, where Python refuses the
+  file. Quote such a value instead. The page names the other text to quote too.
 
 # theoryforge 0.8.0
 

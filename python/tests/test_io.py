@@ -1060,6 +1060,25 @@ def test_a_block_scalar_is_text(tmp_path):
     assert tf.read(path).data == {"a": "No go", "b": "1984\n", "c": "1984", "d": "No", "e": ""}
 
 
+def test_python_reads_these_files_as_section_3_states_and_r_otherwise(tmp_path):
+    # The R suite pins its own reading of each of them.
+    def read(text, name="t.theory.yaml"):
+        return tf.read(_file(tmp_path, name, text)).data
+
+    with pytest.raises(yaml.YAMLError, match="tag:yaml.org,2002:merge"):
+        read("k: <<\n")
+    for text, want in (("k: <<\u00e9 x\n", "<<\u00e9 x"), ("k: |-\n  <<\n", "<<"),
+                       ("k: |\n  <<\u00e9\n", "<<\u00e9\n"), ("k: '<<'\n", "<<"),
+                       ("k: 1.2.3e+4\n", "1.2.3e+4"), ("k: 9007199254740993\n", 2 ** 53 + 1)):
+        assert read(text) == {"k": want}
+    assert read("<<\u00e9: {a: 1}\n") == {"<<\u00e9": {"a": 1}}
+    assert read("? |-\n  <<\n: {a: 1}\n") == {"<<": {"a": 1}}
+    assert list(read("100000.0: a\n0.0001: b\n-0.0: c\n3000000000: d\n1.5: e\n")) == \
+        ["100000", "0.0001", "-0", "3000000000", "1.5"]
+    d = read('{"k": NaN, "l": Infinity, "m": -Infinity}', "t.theory.json")
+    assert math.isnan(d["k"]) and d["l"] == math.inf and d["m"] == -math.inf
+
+
 def test_written_yaml_quotes_a_word_before_a_character_outside_ascii(tmp_path):
     # theoryforge 0.8.0 and earlier in R read such a word as if nothing followed
     # it, a title 'No\u2013go trials' as FALSE, so the writer quotes the text, a key

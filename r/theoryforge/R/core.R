@@ -23,10 +23,11 @@ NULL
 #' into a named list.
 #'
 #' The file is read as the Python package's \code{theoryforge.read()} reads
-#' it. The text is UTF-8, and a byte-order mark is ignored. A file that is not
-#' valid UTF-8 stops with \code{(<path>) the file is not valid UTF-8}, and one
-#' that holds a NUL byte with \code{(<path>) the file holds a NUL byte, which
-#' theoryforge cannot read}. A YAML or JSON
+#' it, apart from the limits named below. The text is UTF-8, and a byte-order
+#' mark is ignored. A file that is not valid UTF-8 stops with
+#' \code{(<path>) the file is not valid UTF-8}, and one that holds a NUL byte
+#' with \code{(<path>) the file holds a NUL byte, which theoryforge cannot
+#' read}. A YAML or JSON
 #' sequence is always a list, even with one element, so [tf_validate()] refuses
 #' \code{maturity: [draft]}.
 #' Unquoted \code{y}, \code{Y}, \code{n} and \code{N} stay strings, as do
@@ -34,14 +35,19 @@ NULL
 #' \code{off} are logicals. Integers are decimal, octal or hexadecimal only, so
 #' \code{1:30} and \code{1_000} are strings, and so is a number written with a
 #' comma (\code{1,000}). An integer too large for an R integer is read as a
-#' double. A block scalar (\code{|} or \code{>}) is text, with one limit that
-#' the Python package does not have: the yaml package reads a block whose whole
-#' text is a number, a boolean or a null, without a line feed at its end, as
-#' that value. So \code{title: >-} over a line \code{1984} is the integer 1984
+#' double. A block scalar (\code{|} or \code{>}) is text, but when its whole
+#' text is a number, a boolean or a null, without a line feed at its end, the
+#' yaml package reads it as that value, where the Python package keeps the text.
+#' So \code{title: >-} over a line \code{1984} is the integer 1984
 #' and an empty block is \code{NULL}. Quote such a value instead
-#' (\code{title: "1984"}). In the same way, quote a value or a key that begins
-#' with \code{<<} and a character outside ASCII, which would read as a merge
-#' key. A tab is read as YAML allows it: as white space after a value, before
+#' (\code{title: "1984"}). In the same way, quote a value that is \code{<<},
+#' and a value or a key that begins with \code{<<} and a character outside
+#' ASCII. The yaml package takes these for a merge key, so such a value reads as
+#' \code{"_yaml.merge_"}. Quote also text of digits with two dots or more and a
+#' signed exponent, such as \code{1.2.3e+4}, which would read as \code{NA}. A
+#' key that is a number is named as \code{as.character()} writes it, so
+#' \code{100000.0} is \code{1e+05} here and \code{100000} in Python. A tab is
+#' read as YAML allows it: as white space after a value, before
 #' a comment and in a flow collection, and as text inside an unquoted value. A
 #' merge key (\code{<<}) lets the mapping's own keys win. A key repeated in any
 #' mapping, in YAML or JSON, stops with \code{(<path>) Duplicate map key:
