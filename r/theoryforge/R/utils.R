@@ -301,11 +301,21 @@ NULL
 # it validate. YAML 1.1 lists y, Y, n and N as booleans and PyYAML reads them as
 # text, so they stay text, while the other boolean words keep their meaning. R's
 # own missing-value forms (.na, .na.real, .na.integer, .na.character) stay text
-# too, as Python reads them.
+# too, as Python reads them. yaml matches a boolean, a null or a non-finite
+# number that a character outside ASCII follows as if nothing followed it, so it
+# reads 'No\u2013go' as FALSE, but it hands the handler the whole text, which
+# .tf_yaml_word() compares with the words.
+.tf_yaml_word <- function(words, value) function(x) if (x %in% words) value else x
+
 .tf_yaml_handlers <- list(
   seq = function(x) as.list(x),
-  "bool#yes" = function(x) if (x %in% c("y", "Y")) x else TRUE,
-  "bool#no" = function(x) if (x %in% c("n", "N")) x else FALSE,
+  "bool#yes" = .tf_yaml_word(c("yes", "Yes", "YES", "true", "True", "TRUE", "on", "On", "ON"), TRUE),
+  "bool#no" = .tf_yaml_word(c("no", "No", "NO", "false", "False", "FALSE", "off", "Off", "OFF"),
+                            FALSE),
+  "null" = .tf_yaml_word(c("", "~", "null", "Null", "NULL"), NULL),
+  "float#nan" = .tf_yaml_word(c(".nan", ".NaN", ".NAN"), NaN),
+  "float#inf" = .tf_yaml_word(c(".inf", ".Inf", ".INF", "+.inf", "+.Inf", "+.INF"), Inf),
+  "float#neginf" = .tf_yaml_word(c("-.inf", "-.Inf", "-.INF"), -Inf),
   "bool#na" = function(x) x,
   "int#na" = function(x) x,
   "float#na" = function(x) x,

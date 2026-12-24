@@ -747,7 +747,16 @@ scalar_table <- list(
   list("2.5e-324", 2^-1074), list("2.1e-322", 43 * 2^-1074), list("1.0e-400", 0),
   # read as yaml and Python read it, although as.numeric() and R's own parser
   # put it one unit in the last place away (-527.86795299999994)
-  list("-527.867953", -0x1.07ef19157abb9p+9)
+  list("-527.867953", -0x1.07ef19157abb9p+9),
+  # a word followed directly by a character outside ASCII is not that word,
+  # although yaml matches it and ignores what follows
+  list("No\u2013go trials", "No\u2013go trials"), list("No\u00ebl", "No\u00ebl"),
+  list("On\u2011line reading", "On\u2011line reading"), list("true\u2019s", "true\u2019s"),
+  list("null\u00a0effect", "null\u00a0effect"), list("~\u00e9", "~\u00e9"),
+  list(".inf\u00e9", ".inf\u00e9"), list("+.inf\u00e9", "+.inf\u00e9"),
+  list("-.Inf\u00e9", "-.Inf\u00e9"), list(".nan\u00e9", ".nan\u00e9"), list("n\u00e9", "n\u00e9"),
+  list("12\u201314", "12\u201314"),
+  list("+.inf", Inf), list("+.Inf", Inf), list("+.INF", Inf)
 )
 
 test_that("the scalar table", {
@@ -760,6 +769,19 @@ test_that("the scalar table", {
     expect_true(key %in% names(d), info = scalar_table[[i]][[1]])
     expect_identical(d[[key]], scalar_table[[i]][[2]], info = scalar_table[[i]][[1]])
   }
+})
+
+test_that("a key and a corpus keyword that begin with a YAML word are text", {
+  # The key was named FALSE, so the second was refused as its repeat, and the
+  # keyword read as null and was dropped.
+  d <- tf_read(io_file("No\u00ebl: 1\nNo: 2\nnull\u00a0effect: 3\nTRUE: 4\n"))
+  expect_identical(names(d), c("No\u00ebl", "FALSE", "null\u00a0effect", "TRUE"))
+  expect_identical(unname(d), list(1L, 2L, 3L, 4L))
+  corpus <- tf_read_corpus(io_file(paste0(
+    "records:\n- id: w1\n  keywords: [stroop, null\u00a0effect]\n",
+    "- id: w2\n  keywords: [stroop, null\u00a0effect]\n")))
+  expect_identical(tf_litmap(corpus)$keyword_cooccurrence,
+                   list(list(a = "null\u00a0effect", b = "stroop", count = 2L)))
 })
 
 # Serialise a theory the way the parity check compares JSON, so that a written

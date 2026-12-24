@@ -1,0 +1,40 @@
+{
+  "read": "ok",
+  "litmap": {
+    "n_records": 2,
+    "keywords": [
+      "no\u2011go",
+      "null\u00a0effect",
+      "stroop"
+    ],
+    "keyword_cooccurrence": [
+      {
+        "a": "no\u2011go",
+        "b": "null\u00a0effect",
+        "count": 2
+      },
+      {
+        "a": "no\u2011go",
+        "b": "stroop",
+        "count": 2
+      },
+      {
+        "a": "null\u00a0effect",
+        "b": "stroop",
+        "count": 2
+      }
+    ],
+    "themes": [
+      {
+        "id": "theme_1",
+        "keywords": [
+          "no\u2011go",
+          "null\u00a0effect",
+          "stroop"
+        ],
+        "size": 3
+      }
+    ],
+    "co_citation": []
+  }
+}

@@ -1,0 +1,29 @@
+# Edge case: unquoted text that begins with a YAML word followed directly by a
+# character outside ASCII. R's yaml package matches the word and ignores the
+# rest, so R read this title and label as FALSE, the definition as TRUE and the
+# mechanism as null, while Python read the text. The key under x_ words is read
+# as text too.
+schema_version: "1.1"
+id: edge-word-before-non-ascii
+title: No–go trials and inhibition
+maturity: building
+constructs:
+  - id: c1
+    label: Noël effect
+    definition: On‑line inhibition of a response.
+    measurement: [no‐go errors, off‑task gaze]
+    x_words: {Noël: true’s, No: +.inf, null effect: .infé}
+  - id: c2
+    label: Stopping
+    definition: Success at withholding a response.
+propositions:
+  - id: p1
+    from: c1
+    to: c2
+    relation: increases
+    mechanism: null effects aside, inhibition stops the response.
+predictions:
+  - id: h1
+    statement: Yes—stopping rises with inhibition.
+    type: directional
+    derives_from: [p1]

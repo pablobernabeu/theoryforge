@@ -987,6 +987,13 @@ SCALARS = [
     # subnormal and underflowing floats
     ("2.5e-324", 2.0 ** -1074), ("2.1e-322", 43 * 2.0 ** -1074), ("1.0e-400", 0.0),
     ("-527.867953", float.fromhex("-0x1.07ef19157abb9p+9")),
+    # a word followed directly by a character outside ASCII is not that word
+    ("No\u2013go trials", "No\u2013go trials"), ("No\u00ebl", "No\u00ebl"),
+    ("On\u2011line reading", "On\u2011line reading"), ("true\u2019s", "true\u2019s"),
+    ("null\u00a0effect", "null\u00a0effect"), ("~\u00e9", "~\u00e9"),
+    (".inf\u00e9", ".inf\u00e9"), ("+.inf\u00e9", "+.inf\u00e9"), ("-.Inf\u00e9", "-.Inf\u00e9"),
+    (".nan\u00e9", ".nan\u00e9"), ("n\u00e9", "n\u00e9"), ("12\u201314", "12\u201314"),
+    ("+.inf", math.inf), ("+.Inf", math.inf), ("+.INF", math.inf),
 ]
 
 
@@ -1040,6 +1047,28 @@ def test_written_yaml_quotes_what_r_takes_for_a_number(tmp_path):
     text = out.read_text(encoding="utf-8")
     assert "title: '1,000'" in text
     assert "note: '.'" in text
+
+
+def test_written_yaml_quotes_a_word_before_a_character_outside_ascii(tmp_path):
+    # theoryforge 0.8.0 and earlier in R read such a word as if nothing followed
+    # it, a title 'No\u2013go trials' as FALSE, so the writer quotes the text, a key
+    # included. A number is not cut short there, so it needs no quotation marks.
+    words = ["No\u2013go trials", "No\u00ebl", "yes\u2014and", "On\u2011line", "OFF\u2011task",
+             "true\u2019s", "FALSE\u00a0alarm", "null\u00a0effect", "~\u00e9", "<<\u00e9", ".nan\u00e9",
+             ".inf\u00e9", "+.Inf\u00e9", "-.INF\u00e9", ".na.real\u00e9"]
+    t = tf.new_theory("w", "W")
+    t.data["constructs"] = [{"id": "c1", "label": w, "definition": "d", "x_" + w: w, w: "v"}
+                            for w in words]
+    out = tmp_path / "w.theory.yaml"
+    t.write(out)
+    text = out.read_text(encoding="utf-8")
+    for w in words:
+        assert f"  label: '{w}'\n" in text
+        assert f"  '{w}': v\n" in text
+    assert tf.read(out).data == t.data
+    t.data["title"] = "12\u201314 trials"
+    t.write(out)
+    assert "title: 12\u201314 trials\n" in out.read_text(encoding="utf-8")
 
 
 def test_written_json_ends_with_a_newline(panic_path, tmp_path):

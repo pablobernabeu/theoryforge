@@ -39,6 +39,11 @@ that concern it alone.
 - In R, `report(format="html")` wrote the scores with the session's print options, so
   `options(digits = 2)` gave 87 for a checklist score of 87.1. It now writes them the same
   under every option, as Python does.
+- R's `tf_read()` and `tf_read_corpus()` read unquoted text that begins with a YAML word
+  followed directly by a character outside ASCII, such as `No–go trials` or `Noël`, as the
+  word alone, so a title became `FALSE` and a keyword was dropped. They now read the text as
+  written, as Python does. Python's `write()` now quotes such text, so that earlier versions
+  of the R package read it too.
 
 ## [0.8.0] - 2026-11-25
 
