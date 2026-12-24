@@ -994,6 +994,9 @@ SCALARS = [
     (".inf\u00e9", ".inf\u00e9"), ("+.inf\u00e9", "+.inf\u00e9"), ("-.Inf\u00e9", "-.Inf\u00e9"),
     (".nan\u00e9", ".nan\u00e9"), ("n\u00e9", "n\u00e9"), ("12\u201314", "12\u201314"),
     ("+.inf", math.inf), ("+.Inf", math.inf), ("+.INF", math.inf),
+    # the tag !!null makes a null of any text
+    ("!!null 12", None), ("!!null text", None), ("!!null nullable", None), ("!!null ~x", None),
+    ("!!null No\u00ebl", None), ("!!null '1.5'", None),
 ]
 
 

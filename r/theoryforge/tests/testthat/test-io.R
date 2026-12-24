@@ -756,7 +756,10 @@ scalar_table <- list(
   list(".inf\u00e9", ".inf\u00e9"), list("+.inf\u00e9", "+.inf\u00e9"),
   list("-.Inf\u00e9", "-.Inf\u00e9"), list(".nan\u00e9", ".nan\u00e9"), list("n\u00e9", "n\u00e9"),
   list("12\u201314", "12\u201314"),
-  list("+.inf", Inf), list("+.Inf", Inf), list("+.INF", Inf)
+  list("+.inf", Inf), list("+.Inf", Inf), list("+.INF", Inf),
+  # the tag !!null makes a null of any text
+  list("!!null 12", NULL), list("!!null text", NULL), list("!!null nullable", NULL),
+  list("!!null ~x", NULL), list("!!null No\u00ebl", NULL), list("!!null '1.5'", NULL)
 )
 
 test_that("the scalar table", {

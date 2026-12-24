@@ -304,15 +304,18 @@ NULL
 # too, as Python reads them. yaml matches a boolean, a null or a non-finite
 # number that a character outside ASCII follows as if nothing followed it, so it
 # reads 'No\u2013go' as FALSE, but it hands the handler the whole text, which
-# .tf_yaml_word() compares with the words.
+# .tf_yaml_word() compares with the words. The tag !!null reaches the null
+# handler too, and it makes a null of any text. yaml does not say which of the two
+# it was, so only a word that such a character follows is text there.
 .tf_yaml_word <- function(words, value) function(x) if (x %in% words) value else x
+.tf_YAML_NULL_CUT <- "^(?:~|null|Null|NULL)[\\x80-\\xFF]"
 
 .tf_yaml_handlers <- list(
   seq = function(x) as.list(x),
   "bool#yes" = .tf_yaml_word(c("yes", "Yes", "YES", "true", "True", "TRUE", "on", "On", "ON"), TRUE),
   "bool#no" = .tf_yaml_word(c("no", "No", "NO", "false", "False", "FALSE", "off", "Off", "OFF"),
                             FALSE),
-  "null" = .tf_yaml_word(c("", "~", "null", "Null", "NULL"), NULL),
+  "null" = function(x) if (grepl(.tf_YAML_NULL_CUT, x, perl = TRUE, useBytes = TRUE)) x,
   "float#nan" = .tf_yaml_word(c(".nan", ".NaN", ".NAN"), NaN),
   "float#inf" = .tf_yaml_word(c(".inf", ".Inf", ".INF", "+.inf", "+.Inf", "+.INF"), Inf),
   "float#neginf" = .tf_yaml_word(c("-.inf", "-.Inf", "-.INF"), -Inf),
