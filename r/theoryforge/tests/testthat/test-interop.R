@@ -41,7 +41,8 @@ test_that("every mark dagitty reads as unobserved keeps the variable out of adju
   # dagitty reads latent, l, unobserved and u as one mark, and its own help page
   # writes 'z [unobserved]' and 'z[u]'. z is the only confounder of x and y, so
   # no set of observed variables identifies the effect.
-  marks <- c("latent", "l", "unobserved", "u", '"latent"', "u=1", 'label="a, b",u')
+  marks <- c("latent", "l", "unobserved", "u", '"latent"', "u=1", 'label="a, b",u',
+             'label="a \\" b",u')
   for (mark in marks) {
     codes <- c(
       sprintf("dag { x -> y ; x <- z -> y ; x [exposure] y [outcome] z [%s] }", mark),
@@ -67,6 +68,20 @@ test_that("both marks of a selected variable are refused", {
                  paste("read_dagitty cannot read a selected variable; theoryforge holds no",
                        "selection on a variable"),
                  fixed = TRUE, info = code)
+  }
+})
+
+test_that("a name with quotation marks reads back from the causal_dag export", {
+  # DAGitty writes a quotation mark inside a quoted name as \", and so does the
+  # view. A backslash before any other character stands for itself.
+  for (name in c('said "yes"', '"', '5" screen', 'a\\"b', "a\\b", '"a" and "b"')) {
+    t <- tf_theory("q", "Q") |>
+      tf_add_construct(name, "A", "d") |>
+      tf_add_construct("y", "Y", "d") |>
+      tf_add_proposition("p1", name, "y", "increases")
+    back <- tf_read_dagitty(tf_diagram(t, "causal_dag"))
+    expect_identical(vapply(back$constructs, function(c) c$id, ""), c(name, "y"))
+    expect_identical(lapply(back$propositions, function(p) c(p$from, p$to)), list(c(name, "y")))
   }
 })
 

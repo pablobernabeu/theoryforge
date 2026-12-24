@@ -1103,5 +1103,98 @@
         }
       ]
     }
+  },
+  {
+    "ok": {
+      "constructs": [
+        {
+          "id": "said \"yes\"",
+          "label": "said \"yes\"",
+          "definition": ""
+        },
+        {
+          "id": "5\" screen",
+          "label": "5\" screen",
+          "definition": ""
+        },
+        {
+          "id": "a\\b",
+          "label": "a\\b",
+          "definition": ""
+        },
+        {
+          "id": "y",
+          "label": "y",
+          "definition": ""
+        },
+        {
+          "id": "a\\\\\"b",
+          "label": "a\\\\\"b",
+          "definition": ""
+        }
+      ],
+      "propositions": [
+        {
+          "id": "p1",
+          "from": "said \"yes\"",
+          "to": "5\" screen",
+          "relation": "causes"
+        },
+        {
+          "id": "p2",
+          "from": "a\\b",
+          "to": "y",
+          "relation": "causes"
+        },
+        {
+          "id": "p3",
+          "from": "a\\\\\"b",
+          "to": "y",
+          "relation": "causes"
+        }
+      ],
+      "provenance": [
+        {
+          "step": "1",
+          "action": "tf_read_dagitty",
+          "detail": "5 constructs, 3 propositions"
+        }
+      ]
+    }
+  },
+  {
+    "error": "read_dagitty found an unclosed quotation mark"
+  },
+  {
+    "ok": {
+      "constructs": [
+        {
+          "id": "x",
+          "label": "x",
+          "definition": "",
+          "x_latent": true
+        },
+        {
+          "id": "y",
+          "label": "y",
+          "definition": ""
+        }
+      ],
+      "propositions": [
+        {
+          "id": "p1",
+          "from": "x",
+          "to": "y",
+          "relation": "causes"
+        }
+      ],
+      "provenance": [
+        {
+          "step": "1",
+          "action": "tf_read_dagitty",
+          "detail": "2 constructs, 1 propositions"
+        }
+      ]
+    }
   }
 ]

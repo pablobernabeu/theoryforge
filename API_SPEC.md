@@ -1494,8 +1494,8 @@ Rundgren, A., Jordan, B., & Erdtman, S. (2020). *JSON Canonicalization Scheme (J
 **Tokens.** The text is read character by character:
 
 1. White space, `;` and `,` separate tokens.
-2. `"` opens a quoted name, which ends at the next `"` and keeps everything between, without the marks. An unclosed one raises `read_dagitty found an unclosed quotation mark`.
-3. `[` opens an attribute list, which ends at the `]` that closes it, quoted text inside counting as text. The list is one token. An unclosed one raises `read_dagitty found an unclosed attribute list`.
+2. `"` opens a quoted name, which ends at the next `"` that no backslash precedes and keeps everything between, without the marks. Inside it, `\"` stands for `"`, the one escape DAGitty reads (§5), and a backslash before any other character stands for itself. An unclosed name raises `read_dagitty found an unclosed quotation mark`.
+3. `[` opens an attribute list, which ends at the `]` that closes it, quoted text inside, which ends as a quoted name does, counting as text. The list is one token. An unclosed one raises `read_dagitty found an unclosed attribute list`.
 4. `<->`, `->`, `<-` and `--` are edges, the first that matches at the position in that order.
 5. `{`, `}` and `=` are tokens of their own.
 6. Any other `<`, `>`, `-`, `]` or `@` raises `read_dagitty cannot read '<c>' at character <k>`, `k` counting from 1.

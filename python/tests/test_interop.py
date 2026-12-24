@@ -42,7 +42,7 @@ def test_arrows_take_the_relation_asked_for_and_refuse_what_theoryforge_cannot_h
 
 
 @pytest.mark.parametrize("mark", ["latent", "l", "unobserved", "u", '"latent"', "u=1",
-                                  'label="a, b",u'])
+                                  'label="a, b",u', 'label="a \\" b",u'])
 def test_every_mark_dagitty_reads_as_unobserved_keeps_the_variable_out_of_adjustment(mark):
     # dagitty reads latent, l, unobserved and u as one mark, and its own help page
     # writes 'z [unobserved]' and 'z[u]'. z is the only confounder of x and y, so no
@@ -66,6 +66,19 @@ def test_both_marks_of_a_selected_variable_are_refused(code):
     with pytest.raises(ValueError, match="^read_dagitty cannot read a selected variable; "
                                          "theoryforge holds no selection on a variable$"):
         tf.read_dagitty(code)
+
+
+@pytest.mark.parametrize("name", ['said "yes"', '"', '5" screen', 'a\\"b', "a\\b", '"a" and "b"'])
+def test_a_name_with_quotation_marks_reads_back_from_the_causal_dag_export(name):
+    # DAGitty writes a quotation mark inside a quoted name as \", and so does the
+    # view. A backslash before any other character stands for itself.
+    t = tf.new_theory("q", "Q")
+    t.add_construct(name, "A", "d")
+    t.add_construct("y", "Y", "d")
+    t.add_proposition("p1", name, "y", "increases")
+    back = tf.read_dagitty(t.diagram("causal_dag")).data
+    assert [c["id"] for c in back["constructs"]] == [name, "y"]
+    assert [(p["from"], p["to"]) for p in back["propositions"]] == [(name, "y")]
 
 
 def test_a_variable_associated_only_with_itself_reads_as_a_construct_outside_the_graph():

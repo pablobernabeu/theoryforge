@@ -44,5 +44,8 @@
  "dag { {u [u] x} -> y; y -> {v [\"latent\",pos=\"0,1\"] w} }",
  "dag { x -> y; x -> w; w [s] }",
  "dag { x -> {y w [s]} }",
- "{[u] a} -> b"
+ "{[u] a} -> b",
+ "dag { \"said \\\"yes\\\"\" -> \"5\\\" screen\"; \"a\\b\" -> y; \"a\\\\\\\"b\" -> y }",
+ "dag { \"a\\\" -> y }",
+ "dag { x [label=\"a \\\" ] b\",latent] x -> y }"
 ]

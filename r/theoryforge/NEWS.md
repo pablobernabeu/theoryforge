@@ -9,6 +9,11 @@
   in braces too, and it refuses a variable marked `s` as it refuses one marked
   `selected`.
 
+* `tf_read_dagitty()` split a quoted name at each quotation mark inside it, so a
+  construct id such as `said "yes"` came back from the package's own `causal_dag`
+  view as several constructs. It now reads `\"` inside quotation marks as DAGitty
+  writes it, and the name comes back whole.
+
 # theoryforge 0.8.0
 
 The repository's [changelog](https://github.com/pablobernabeu/theoryforge/blob/main/CHANGELOG.md)

@@ -22,6 +22,10 @@ that concern it alone.
   `entailments()` could recommend adjusting for an unobserved confounder. It now keeps
   the mark under every name, for a variable inside a group in braces too, and it refuses
   a variable marked `s` as it refuses one marked `selected`.
+- `read_dagitty()` split a quoted name at each quotation mark inside it, so a construct id
+  such as `said "yes"` came back from the package's own `causal_dag` view as several
+  constructs. It now reads `\"` inside quotation marks as DAGitty writes it, and the name
+  comes back whole.
 
 ## [0.8.0] - 2026-11-25
 

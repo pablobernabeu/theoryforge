@@ -22,9 +22,9 @@
 .tf_dagitty_fail <- function(message) stop("read_dagitty ", message, call. = FALSE)
 
 # The tokens of `text` as a list of c(kind, value) pairs. The kinds are "name"
-# (a quoted name loses its quotation marks), "edge" (->, <-, <-> or --), "{",
-# "}", "=" and "attrs" (a bracketed attribute list, kept whole and then
-# ignored). A semicolon or a comma separates like white space.
+# (a quoted name loses its quotation marks, and \" inside it becomes "), "edge"
+# (->, <-, <-> or --), "{", "}", "=" and "attrs" (a bracketed attribute list,
+# kept whole). A semicolon or a comma separates like white space.
 .tf_dagitty_tokens <- function(text) {
   ch <- strsplit(text, "")[[1]]
   n <- length(ch)
@@ -32,11 +32,12 @@
     k <- nchar(s)
     i + k - 1L <= n && identical(paste(ch[i:(i + k - 1L)], collapse = ""), s)
   }
-  # For each position, the next quotation mark and the next character that
-  # ends a name at or after it (n + 1 when there is none), found once for the
-  # whole text.
+  # For each position, the next quotation mark that closes quoted text and the
+  # next character that ends a name at or after it (n + 1 when there is none),
+  # found once for the whole text. A mark after a backslash belongs to the text,
+  # since \" is how DAGitty writes one there.
   next_of <- function(hit) rev(cummin(rev(ifelse(hit, seq_len(n), n + 1L))))
-  next_quote <- c(next_of(ch == '"'), n + 1L)
+  next_quote <- c(next_of(ch == '"' & c(TRUE, ch[-n] != "\\")), n + 1L)
   next_stop <- c(next_of(ch %in% c(.tf_DAGITTY_SPACE, .tf_DAGITTY_SPECIAL)), n + 1L)
   find_quote <- function(from) {
     if (from > n || next_quote[[from]] > n) NA_integer_ else next_quote[[from]]
@@ -50,7 +51,8 @@
     } else if (c1 == '"') {
       end <- find_quote(i + 1L)
       if (is.na(end)) .tf_dagitty_fail("found an unclosed quotation mark")
-      out[[length(out) + 1L]] <- c("name", paste(ch[seq_len(end - i - 1L) + i], collapse = ""))
+      inside <- paste(ch[seq_len(end - i - 1L) + i], collapse = "")
+      out[[length(out) + 1L]] <- c("name", gsub('\\"', '"', inside, fixed = TRUE))
       i <- end + 1L
     } else if (c1 == "[") {
       depth <- 0L
@@ -94,14 +96,17 @@
 # The keys of a bracketed attribute list, such as latent and pos in
 # [latent,pos="0,1"].
 .tf_attr_keys <- function(attrs) {
-  ch <- strsplit(attrs, "")[[1]]
-  ch <- ch[-c(1L, length(ch))]
+  all <- strsplit(attrs, "")[[1]]
+  ch <- all[-c(1L, length(all))]
   keys <- character(0)
   key <- ""
   quoted <- FALSE
   past_eq <- FALSE
-  for (c1 in ch) {
-    if (c1 == '"') {
+  for (i in seq_along(ch)) {
+    c1 <- ch[[i]]
+    # all[[i]] is the character before c1. A mark after a backslash does not
+    # close the quoted text.
+    if (c1 == '"' && !(quoted && all[[i]] == "\\")) {
       quoted <- !quoted
     } else if (quoted) {
       # A key may be quoted too, so only a quoted value is passed over.

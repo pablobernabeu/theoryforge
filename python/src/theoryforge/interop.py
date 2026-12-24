@@ -31,13 +31,25 @@ def _fail(message: str) -> ValueError:
     return ValueError("read_dagitty " + message)
 
 
+def _closing_quote(text: str, start: int) -> int:
+    """The index of the quotation mark that closes the quoted text from ``start``, or -1.
+
+    A mark after a backslash belongs to the text, since ``\\"`` is how DAGitty
+    writes one there.
+    """
+    end = text.find('"', start)
+    while end > 0 and text[end - 1] == "\\":
+        end = text.find('"', end + 1)
+    return end
+
+
 def _tokens(text: str) -> list[tuple[str, str]]:
     """The tokens of ``text`` as ``(kind, value)`` pairs.
 
-    The kinds are ``name`` (a quoted name loses its quotation marks), ``edge``
-    (``->``, ``<-``, ``<->`` or ``--``), ``{``, ``}``, ``=`` and ``attrs`` (a
-    bracketed attribute list, kept whole and then ignored). A semicolon or a
-    comma separates like white space.
+    The kinds are ``name`` (a quoted name loses its quotation marks, and ``\\"``
+    inside it becomes ``"``), ``edge`` (``->``, ``<-``, ``<->`` or ``--``),
+    ``{``, ``}``, ``=`` and ``attrs`` (a bracketed attribute list, kept
+    whole). A semicolon or a comma separates like white space.
     """
     out: list[tuple[str, str]] = []
     i, n = 0, len(text)
@@ -46,16 +58,16 @@ def _tokens(text: str) -> list[tuple[str, str]]:
         if ch in _SPACE or ch in ";,":
             i += 1
         elif ch == '"':
-            end = text.find('"', i + 1)
+            end = _closing_quote(text, i + 1)
             if end < 0:
                 raise _fail("found an unclosed quotation mark")
-            out.append(("name", text[i + 1:end]))
+            out.append(("name", text[i + 1:end].replace('\\"', '"')))
             i = end + 1
         elif ch == "[":
             depth, j = 0, i
             while j < n:
                 if text[j] == '"':
-                    close = text.find('"', j + 1)
+                    close = _closing_quote(text, j + 1)
                     if close < 0:
                         raise _fail("found an unclosed quotation mark")
                     j = close
@@ -93,8 +105,10 @@ def _tokens(text: str) -> list[tuple[str, str]]:
 def _attr_keys(attrs: str) -> list[str]:
     """The keys of a bracketed attribute list, such as ``latent`` and ``pos`` in ``[latent,pos="0,1"]``."""
     keys, key, quoted, past_eq = [], "", False, False
-    for ch in attrs[1:-1]:
-        if ch == '"':
+    for i, ch in enumerate(attrs[1:-1]):
+        # attrs[i] is the character before ch. A mark after a backslash does not
+        # close the quoted text.
+        if ch == '"' and not (quoted and attrs[i] == "\\"):
             quoted = not quoted
         elif quoted:
             # A key may be quoted too, so only a quoted value is passed over.
