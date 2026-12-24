@@ -70,12 +70,16 @@ def embedding_redundancy(theory, embedder: Callable[[str], Sequence[float]],
     x = number(threshold)
     if x is None or not -1 <= x <= 1:
         raise ValueError("embedding_redundancy requires a threshold from -1 to 1")
+    threshold = x
     cons = items(theory, "constructs")
     vecs = [(text(field(c, "id")), list(embedder(text(field(c, "definition"))))) for c in cons]
     for cid, v in vecs:
         if not _usable(v):
             raise ValueError("embedding_redundancy requires finite, nonzero embedding vectors; "
                              f"the vector of construct {cid} is not")
+    # NumPy scalars would keep the arithmetic in their own type, in which half
+    # precision overflows and small integers wrap round.
+    vecs = [(cid, [float(x) for x in v]) for cid, v in vecs]
     rows: list[dict] = []
     for i in range(len(vecs)):
         for j in range(i + 1, len(vecs)):

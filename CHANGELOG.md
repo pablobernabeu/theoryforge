@@ -47,6 +47,9 @@ that concern it alone.
 - In R, `fetch_corpus()` sent a query that holds `%` and two hexadecimal digits, such as
   `50%decrease & stress`, without encoding it, so OpenAlex ran another search than the one
   recorded. It now encodes every query, as Python does.
+- In Python, `embedding_redundancy()` computed the cosine in the vectors' own NumPy type, so
+  half-precision embeddings gave an infinite cosine flagged for review, and `int8` ones a
+  wrong cosine or an error. It now computes in double precision whatever the type.
 
 ## [0.8.0] - 2026-11-25
 
