@@ -1248,7 +1248,8 @@ NULL
 # encoding R has marked, so text marked latin1 made it loop without end or stop.
 # jsonlite refuses a string whose class it has no method for, such as one from
 # noquote(), and it writes any value from I() as an array, so these classes are
-# dropped.
+# dropped. A list keeps its class, and its elements are read without it, since a
+# class can give `[[` a meaning of its own.
 .tf_text_as_utf8 <- function(x) {
   if (inherits(x, "AsIs")) oldClass(x) <- setdiff(oldClass(x), "AsIs")
   if (!is.null(names(x))) names(x) <- enc2utf8(names(x))
@@ -1256,8 +1257,11 @@ NULL
     levels(x) <- enc2utf8(levels(x))
   } else if (is.character(x)) {
     x <- enc2utf8(unclass(x))
-  } else if (is.list(x) && (!is.object(x) || is.data.frame(x))) {
+  } else if (is.list(x)) {
+    cls <- oldClass(x)
+    x <- unclass(x)
     for (i in seq_along(x)) if (!is.null(x[[i]])) x[[i]] <- .tf_text_as_utf8(x[[i]])
+    oldClass(x) <- cls
   }
   x
 }
