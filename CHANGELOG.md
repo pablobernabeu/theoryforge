@@ -28,7 +28,7 @@ that concern it alone.
   such as `said "yes"` came back from the package's own `causal_dag` view as several
   constructs. It now reads `\"` inside quotation marks as DAGitty writes it, and the name
   comes back whole.
-- R's `tf_write()` to YAML never returned, stopped with 'embedded nul in string' or ended
+- R's `tf_write()` to YAML never returned, stopped with `embedded nul in string` or ended
   the R session when the theory held text marked latin1. It now writes that text as UTF-8,
   as it already did to JSON.
 - In R, a string that carried a name or a class, as `row["type"]`, `glue()` and `I()` give

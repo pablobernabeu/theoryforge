@@ -16,7 +16,7 @@
   view as several constructs. It now reads `\"` inside quotation marks as DAGitty
   writes it, and the name comes back whole.
 
-* `tf_write()` to YAML never returned, stopped with 'embedded nul in string' or
+* `tf_write()` to YAML never returned, stopped with `embedded nul in string` or
   ended the R session when the theory held text marked latin1, such as
   `readLines(encoding = "latin1")` returns. It now writes that text as UTF-8, as it
   already did to JSON.
