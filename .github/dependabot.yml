@@ -9,6 +9,12 @@ updates:
       prefix: "ci"
     labels:
       - "dependencies"
+    # The r-lib actions are released together, so one pull request updates them
+    # all.
+    groups:
+      r-lib-actions:
+        patterns:
+          - "r-lib/actions/*"
 
   # Python package dependencies, declared in python/pyproject.toml.
   - package-ecosystem: "pip"
