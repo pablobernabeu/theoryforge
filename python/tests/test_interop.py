@@ -42,11 +42,15 @@ def test_arrows_take_the_relation_asked_for_and_refuse_what_theoryforge_cannot_h
 
 
 @pytest.mark.parametrize("mark", ["latent", "l", "unobserved", "u", '"latent"', "u=1",
-                                  'label="a, b",u', 'label="a \\" b",u'])
+                                  'label="a, b",u', 'label="a \\" b",u',
+                                  'latent pos="0,1"', "exposure latent", "exposure\tu",
+                                  'pos="0,1" u', 'latent\npos="0,1"', 'pos = "0,1" l',
+                                  'pos="0,1"unobserved', '"lat" + "ent"'])
 def test_every_mark_dagitty_reads_as_unobserved_keeps_the_variable_out_of_adjustment(mark):
     # dagitty reads latent, l, unobserved and u as one mark, and its own help page
-    # writes 'z [unobserved]' and 'z[u]'. z is the only confounder of x and y, so no
-    # set of observed variables identifies the effect.
+    # writes 'z [unobserved]' and 'z[u]'. White space separates attributes as a comma
+    # does. z is the only confounder of x and y, so no set of observed variables
+    # identifies the effect.
     for code in (f"dag {{ x -> y ; x <- z -> y ; x [exposure] y [outcome] z [{mark}] }}",
                  f"dag {{ x -> y ; {{z [{mark}]}} -> {{x y}} }}"):
         t = tf.read_dagitty(code)
@@ -61,11 +65,21 @@ def test_every_mark_dagitty_reads_as_unobserved_keeps_the_variable_out_of_adjust
 
 @pytest.mark.parametrize("code", ["dag { x -> y; x -> w; w [selected] }",
                                   "dag { x -> y; x -> w; w [s] }",
-                                  "dag { x -> {y w [s]} }"])
+                                  "dag { x -> {y w [s]} }",
+                                  'dag { x -> y; x -> w; w [selected pos="0,1"] }',
+                                  "dag { x -> y; x -> w; w [exposure s] }"])
 def test_both_marks_of_a_selected_variable_are_refused(code):
     with pytest.raises(ValueError, match="^read_dagitty cannot read a selected variable; "
                                          "theoryforge holds no selection on a variable$"):
         tf.read_dagitty(code)
+
+
+@pytest.mark.parametrize("value", ["label=latent", "label = u", 'label="u l, s"', 'label="a" + "u"',
+                                   "beta=\nl", "latent2 s2"])
+def test_the_value_of_an_attribute_marks_nothing(value):
+    # dagitty joins quoted texts with a plus sign, so 'label="a" + "u"' is one label.
+    t = tf.read_dagitty(f"dag {{ x -> y ; x [{value}] y [{value}, exposure] }}")
+    assert [c.get("x_latent") for c in t.data["constructs"]] == [None, None]
 
 
 @pytest.mark.parametrize("name", ['said "yes"', '"', '5" screen', 'a\\"b', "a\\b", '"a" and "b"'])

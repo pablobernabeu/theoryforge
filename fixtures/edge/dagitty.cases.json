@@ -47,5 +47,8 @@
  "{[u] a} -> b",
  "dag { \"said \\\"yes\\\"\" -> \"5\\\" screen\"; \"a\\b\" -> y; \"a\\\\\\\"b\" -> y }",
  "dag { \"a\\\" -> y }",
- "dag { x [label=\"a \\\" ] b\",latent] x -> y }"
+ "dag { x [label=\"a \\\" ] b\",latent] x -> y }",
+ "dag { x -> y; u [latent pos=\"0,1\"] v [exposure\nu] w [pos = \"0,1\"l] {z [\"lat\" + \"ent\"; e]} -> y }",
+ "dag { x -> y; x [label = latent] y [label=\"a\" + \"u\" beta=\"s\"] w [l-0.5] v [x=;u -l] }",
+ "dag { x -> y; x -> w; w [selected pos=\"0,1\"] }"
 ]

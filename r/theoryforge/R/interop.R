@@ -94,35 +94,51 @@
 }
 
 # The keys of a bracketed attribute list, such as latent and pos in
-# [latent,pos="0,1"].
+# [latent,pos="0,1"]. An attribute is a key, or a key, = and a value, read as
+# DAGitty reads them. White space or a semicolon ends either as a comma does,
+# and may stand beside =. The end of quoted text ends them too, unless + joins
+# more quoted text to it, and so does a -, which only begins a word.
 .tf_attr_keys <- function(attrs) {
-  all <- strsplit(attrs, "")[[1]]
-  ch <- all[-c(1L, length(all))]
-  keys <- character(0)
-  key <- ""
-  quoted <- FALSE
-  past_eq <- FALSE
-  for (i in seq_along(ch)) {
-    c1 <- ch[[i]]
-    # all[[i]] is the character before c1. A mark after a backslash does not
-    # close the quoted text.
-    if (c1 == '"' && !(quoted && all[[i]] == "\\")) {
-      quoted <- !quoted
-    } else if (quoted) {
-      # A key may be quoted too, so only a quoted value is passed over.
-      if (!past_eq) key <- paste0(key, c1)
-    } else if (c1 %in% c(",", ";")) {
-      keys <- c(keys, trimws(key, whitespace = "[ \t\n\r\f\v]"))
-      key <- ""
-      past_eq <- FALSE
-    } else if (c1 == "=") {
-      past_eq <- TRUE
-    } else if (!past_eq) {
-      key <- paste0(key, c1)
-    }
+  ch <- strsplit(attrs, "")[[1]]
+  ch <- ch[-c(1L, length(ch))]
+  n <- length(ch)
+  # The marks that can close quoted text. One after a backslash belongs to it.
+  closing <- which(ch == '"' & c(TRUE, ch[-n] != "\\"))
+  past_space <- function(i) {
+    while (i <= n && ch[[i]] %in% c(.tf_DAGITTY_SPACE, ";")) i <- i + 1L
+    i
   }
-  keys <- c(keys, trimws(key, whitespace = "[ \t\n\r\f\v]"))
-  keys[nzchar(keys)]
+  at <- function(i, c1) i <= n && ch[[i]] == c1
+  keys <- character(0)
+  is_value <- FALSE
+  i <- past_space(1L)
+  while (i <= n) {
+    if (ch[[i]] %in% c(",", "=")) {
+      is_value <- ch[[i]] == "="
+      i <- past_space(i + 1L)
+      next
+    }
+    if (ch[[i]] == '"') {
+      word <- ""
+      repeat {
+        end <- closing[closing > i][[1L]]
+        word <- paste0(word, paste(ch[seq_len(end - i - 1L) + i], collapse = ""))
+        i <- past_space(end + 1L)
+        more <- if (at(i, "+")) past_space(i + 1L) else i
+        if (more == i || !at(more, '"')) break
+        i <- more
+      }
+    } else {
+      start <- i
+      i <- i + 1L
+      while (i <= n && !(ch[[i]] %in% c(.tf_DAGITTY_SPACE, ",", ";", "=", '"', "-"))) i <- i + 1L
+      word <- paste(ch[start:(i - 1L)], collapse = "")
+      i <- past_space(i)
+    }
+    if (nzchar(word) && !is_value) keys <- c(keys, word)
+    is_value <- FALSE
+  }
+  keys
 }
 
 # The statements of the graph: inside the braces after a graph type, or all of

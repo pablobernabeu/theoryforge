@@ -103,26 +103,48 @@ def _tokens(text: str) -> list[tuple[str, str]]:
 
 
 def _attr_keys(attrs: str) -> list[str]:
-    """The keys of a bracketed attribute list, such as ``latent`` and ``pos`` in ``[latent,pos="0,1"]``."""
-    keys, key, quoted, past_eq = [], "", False, False
-    for i, ch in enumerate(attrs[1:-1]):
-        # attrs[i] is the character before ch. A mark after a backslash does not
-        # close the quoted text.
-        if ch == '"' and not (quoted and attrs[i] == "\\"):
-            quoted = not quoted
-        elif quoted:
-            # A key may be quoted too, so only a quoted value is passed over.
-            if not past_eq:
-                key += ch
-        elif ch in ",;":
-            keys.append(key.strip(" \t\n\r\f\v"))
-            key, past_eq = "", False
-        elif ch == "=":
-            past_eq = True
-        elif not past_eq:
-            key += ch
-    keys.append(key.strip(" \t\n\r\f\v"))
-    return [k for k in keys if k]
+    """The keys of a bracketed attribute list, such as ``latent`` and ``pos`` in ``[latent,pos="0,1"]``.
+
+    An attribute is a key, or a key, ``=`` and a value, read as DAGitty reads
+    them. White space or a semicolon ends either as a comma does, and may stand
+    beside ``=``. The end of quoted text ends them too, unless ``+`` joins more
+    quoted text to it, and so does a ``-``, which only begins a word.
+    """
+    text = attrs[1:-1]
+
+    def past_space(i: int) -> int:
+        while i < len(text) and (text[i] in _SPACE or text[i] == ";"):
+            i += 1
+        return i
+
+    keys, is_value = [], False
+    i = past_space(0)
+    while i < len(text):
+        if text[i] in ",=":
+            is_value = text[i] == "="
+            i = past_space(i + 1)
+            continue
+        if text[i] == '"':
+            word = ""
+            while True:
+                end = _closing_quote(text, i + 1)
+                word += text[i + 1:end]
+                i = past_space(end + 1)
+                more = past_space(i + 1) if text.startswith("+", i) else i
+                if more == i or not text.startswith('"', more):
+                    break
+                i = more
+        else:
+            start = i
+            i += 1
+            while i < len(text) and text[i] not in _SPACE and text[i] not in ',;="-':
+                i += 1
+            word = text[start:i]
+            i = past_space(i)
+        if word and not is_value:
+            keys.append(word)
+        is_value = False
+    return keys
 
 
 def _body(tokens: list[tuple[str, str]]) -> list[tuple[str, str]]:

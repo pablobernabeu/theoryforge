@@ -18,10 +18,12 @@ that concern it alone.
 
 ### Fixed
 - `read_dagitty()` read only `latent` as the mark of an unobserved variable and dropped
-  the other names DAGitty reads for it, `unobserved`, `l` and `u`, without a warning, so
-  `entailments()` could recommend adjusting for an unobserved confounder. It now keeps
-  the mark under every name, for a variable inside a group in braces too, and it refuses
-  a variable marked `s` as it refuses one marked `selected`.
+  the other names DAGitty reads for it, `unobserved`, `l` and `u`, without a warning. It
+  also dropped a mark that only white space separates from another attribute, as in
+  `[latent pos="0,1"]`. So `entailments()` could recommend adjusting for an unobserved
+  confounder. It now reads the attributes as DAGitty does and keeps the mark, for a
+  variable inside a group in braces too. In the same way, it refuses every variable that
+  DAGitty reads as selected, where it missed `[s]` and `[selected pos="0,1"]`.
 - `read_dagitty()` split a quoted name at each quotation mark inside it, so a construct id
   such as `said "yes"` came back from the package's own `causal_dag` view as several
   constructs. It now reads `\"` inside quotation marks as DAGitty writes it, and the name

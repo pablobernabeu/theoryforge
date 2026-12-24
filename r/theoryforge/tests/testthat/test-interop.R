@@ -39,10 +39,13 @@ test_that("arrows take the relation asked for and refuse what theoryforge cannot
 
 test_that("every mark dagitty reads as unobserved keeps the variable out of adjustment", {
   # dagitty reads latent, l, unobserved and u as one mark, and its own help page
-  # writes 'z [unobserved]' and 'z[u]'. z is the only confounder of x and y, so
-  # no set of observed variables identifies the effect.
+  # writes 'z [unobserved]' and 'z[u]'. White space separates attributes as a
+  # comma does. z is the only confounder of x and y, so no set of observed
+  # variables identifies the effect.
   marks <- c("latent", "l", "unobserved", "u", '"latent"', "u=1", 'label="a, b",u',
-             'label="a \\" b",u')
+             'label="a \\" b",u', 'latent pos="0,1"', "exposure latent", "exposure\tu",
+             'pos="0,1" u', 'latent\npos="0,1"', 'pos = "0,1" l', 'pos="0,1"unobserved',
+             '"lat" + "ent"')
   for (mark in marks) {
     codes <- c(
       sprintf("dag { x -> y ; x <- z -> y ; x [exposure] y [outcome] z [%s] }", mark),
@@ -63,11 +66,21 @@ test_that("every mark dagitty reads as unobserved keeps the variable out of adju
 
 test_that("both marks of a selected variable are refused", {
   for (code in c("dag { x -> y; x -> w; w [selected] }", "dag { x -> y; x -> w; w [s] }",
-                 "dag { x -> {y w [s]} }")) {
+                 "dag { x -> {y w [s]} }", 'dag { x -> y; x -> w; w [selected pos="0,1"] }',
+                 "dag { x -> y; x -> w; w [exposure s] }")) {
     expect_error(tf_read_dagitty(code),
                  paste("read_dagitty cannot read a selected variable; theoryforge holds no",
                        "selection on a variable"),
                  fixed = TRUE, info = code)
+  }
+})
+
+test_that("the value of an attribute marks nothing", {
+  # dagitty joins quoted texts with a plus sign, so 'label="a" + "u"' is one label.
+  for (value in c("label=latent", "label = u", 'label="u l, s"', 'label="a" + "u"', "beta=\nl",
+                  "latent2 s2")) {
+    t <- tf_read_dagitty(sprintf("dag { x -> y ; x [%s] y [%s, exposure] }", value, value))
+    expect_identical(lapply(t$constructs, function(c) c$x_latent), list(NULL, NULL), info = value)
   }
 })
 

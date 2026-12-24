@@ -1196,5 +1196,111 @@
         }
       ]
     }
+  },
+  {
+    "ok": {
+      "constructs": [
+        {
+          "id": "x",
+          "label": "x",
+          "definition": ""
+        },
+        {
+          "id": "y",
+          "label": "y",
+          "definition": ""
+        },
+        {
+          "id": "u",
+          "label": "u",
+          "definition": "",
+          "x_latent": true
+        },
+        {
+          "id": "v",
+          "label": "v",
+          "definition": "",
+          "x_latent": true
+        },
+        {
+          "id": "w",
+          "label": "w",
+          "definition": "",
+          "x_latent": true
+        },
+        {
+          "id": "z",
+          "label": "z",
+          "definition": "",
+          "x_latent": true
+        }
+      ],
+      "propositions": [
+        {
+          "id": "p1",
+          "from": "x",
+          "to": "y",
+          "relation": "causes"
+        },
+        {
+          "id": "p2",
+          "from": "z",
+          "to": "y",
+          "relation": "causes"
+        }
+      ],
+      "provenance": [
+        {
+          "step": "1",
+          "action": "tf_read_dagitty",
+          "detail": "6 constructs, 2 propositions"
+        }
+      ]
+    }
+  },
+  {
+    "ok": {
+      "constructs": [
+        {
+          "id": "x",
+          "label": "x",
+          "definition": ""
+        },
+        {
+          "id": "y",
+          "label": "y",
+          "definition": ""
+        },
+        {
+          "id": "w",
+          "label": "w",
+          "definition": "",
+          "x_latent": true
+        },
+        {
+          "id": "v",
+          "label": "v",
+          "definition": ""
+        }
+      ],
+      "propositions": [
+        {
+          "id": "p1",
+          "from": "x",
+          "to": "y",
+          "relation": "causes"
+        }
+      ],
+      "provenance": [
+        {
+          "step": "1",
+          "action": "tf_read_dagitty",
+          "detail": "4 constructs, 1 propositions"
+        }
+      ]
+    }
+  },
+  {
+    "error": "read_dagitty cannot read a selected variable; theoryforge holds no selection on a variable"
   }
 ]
