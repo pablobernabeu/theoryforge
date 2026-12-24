@@ -88,6 +88,33 @@ test_that("tf_write round-trips accented text through UTF-8", {
   expect_identical(tf_read(y)$title, accented)
 })
 
+test_that("tf_write writes text marked latin1 as UTF-8 in both formats", {
+  # yaml::as.yaml() reads a string's bytes as UTF-8 whatever R has marked, so
+  # text marked latin1, as readLines(encoding = "latin1") gives it, made it loop
+  # without end or stop with "embedded nul in string".
+  l1 <- function(x) iconv(x, "UTF-8", "latin1")
+  build <- function(f) {
+    t <- tf_theory("demo-latin1", f("Caf\u00e9")) |>
+      tf_add_construct("c1", f("\u00c9veil"), f("El ni\u00f1o"),
+                       measurement = f(c("M\u00fcller-Lyer", "\u00dcber alles")))
+    t$constructs[[1]]$x_source <- factor(f("Pe\u00f1a"))
+    t$constructs[[1]][[f("x_cl\u00e9")]] <- f("d\u00e9j\u00e0")
+    t$constructs[[1]]["x_none"] <- list(NULL)
+    t
+  }
+  marked <- build(l1)
+  expect_identical(Encoding(marked$title), "latin1")
+  for (ext in c(".yaml", ".json")) {
+    paths <- c(tempfile(fileext = ext), tempfile(fileext = ext))
+    tf_write(marked, paths[[1L]])
+    tf_write(build(enc2utf8), paths[[2L]])
+    expect_identical(tf_read_golden(paths[[1L]]), tf_read_golden(paths[[2L]]), info = ext)
+    back <- tf_read(paths[[1L]])
+    expect_identical(back$title, "Caf\u00e9", info = ext)
+    expect_identical(tf_content_hash(back), tf_content_hash(marked), info = ext)
+  }
+})
+
 test_that("packaged examples are reachable and match the repository copies", {
   # The Python twin ships the same files and reaches them with example_path();
   # scripts/gen_golden.py writes both copies, and CI fails on any difference.

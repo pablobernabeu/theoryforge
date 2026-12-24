@@ -1228,6 +1228,21 @@ NULL
   x
 }
 
+# Each string in x, at any depth, re-encoded as UTF-8, names and factor levels
+# included. yaml reads a string's bytes as UTF-8 whatever encoding R has marked,
+# so text marked latin1 made it loop without end or stop.
+.tf_text_as_utf8 <- function(x) {
+  if (!is.null(names(x))) names(x) <- enc2utf8(names(x))
+  if (is.factor(x)) {
+    levels(x) <- enc2utf8(levels(x))
+  } else if (is.character(x)) {
+    x <- enc2utf8(x)
+  } else if (is.list(x) && (!is.object(x) || is.data.frame(x))) {
+    for (i in seq_along(x)) if (!is.null(x[[i]])) x[[i]] <- .tf_text_as_utf8(x[[i]])
+  }
+  x
+}
+
 # Each double in x, at any depth, as JSON text with the fewest significant
 # digits that read back as the same double, for jsonlite::toJSON() with
 # json_verbatim = TRUE. A number stands alone, a vector of two or more becomes

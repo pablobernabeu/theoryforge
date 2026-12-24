@@ -971,7 +971,7 @@ keys(item$properties$propositions$items)))
 tf_write <- function(theory, path) {
   # NA becomes null before the boxing, so that a missing value is written as
   # null and not as a one-element array holding null.
-  theory <- .tf_box_string_arrays(.tf_na_as_null(.tf_dates_as_text(theory)))
+  theory <- .tf_text_as_utf8(.tf_box_string_arrays(.tf_na_as_null(.tf_dates_as_text(theory))))
   if (.tf_is_json(path)) {
     # Each finite double is written as text with the fewest digits that read
     # back as the same double. jsonlite's default rounds to four decimal places,
