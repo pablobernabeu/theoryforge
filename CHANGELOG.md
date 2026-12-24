@@ -53,6 +53,11 @@ that concern it alone.
 - In R, the message of `validate()` ended after 8,190 bytes, in the middle of a problem and
   without saying that more followed. It now names every problem, as Python's does.
 
+### Documentation
+- `API_SPEC.md` and `?tf_read` now say that R reads a block scalar (`|-` or `>-`) whose
+  whole text is a number, a boolean or a null as that value, where Python keeps the text.
+  Such a value has to be quoted in a file meant for both languages.
+
 ## [0.8.0] - 2026-11-25
 
 ### Added

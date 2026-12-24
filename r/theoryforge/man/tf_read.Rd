@@ -36,7 +36,14 @@ dates, while \code{yes}, \code{no}, \code{true}, \code{false}, \code{on} and
 \code{off} are logicals. Integers are decimal, octal or hexadecimal only, so
 \code{1:30} and \code{1_000} are strings, and so is a number written with a
 comma (\code{1,000}). An integer too large for an R integer is read as a
-double. A tab is read as YAML allows it: as white space after a value, before
+double. A block scalar (\code{|} or \code{>}) is text, with one limit that
+the Python package does not have: the yaml package reads a block whose whole
+text is a number, a boolean or a null, without a line feed at its end, as
+that value. So \code{title: >-} over a line \code{1984} is the integer 1984
+and an empty block is \code{NULL}. Quote such a value instead
+(\code{title: "1984"}). In the same way, quote a value or a key that begins
+with \code{<<} and a character outside ASCII, which would read as a merge
+key. A tab is read as YAML allows it: as white space after a value, before
 a comment and in a flow collection, and as text inside an unquoted value. A
 merge key (\code{<<}) lets the mapping's own keys win. A key repeated in any
 mapping, in YAML or JSON, stops with \code{(<path>) Duplicate map key:

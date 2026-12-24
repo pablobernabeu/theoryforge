@@ -771,6 +771,16 @@ test_that("the scalar table", {
   }
 })
 
+test_that("a block scalar is text, within the limit that ?tf_read states", {
+  d <- tf_read(io_file(paste0("a: |-\n  No go\nb: |\n  1984\nc: >-\n  1984\nd: |-\n  No\n",
+                              "e: |\nf: \"1984\"\n")))
+  expect_identical(d[c("a", "b", "f")], list(a = "No go", b = "1984\n", f = "1984"))
+  # The yaml package hands its handlers no style, so these are typed.
+  expect_identical(d["c"], list(c = 1984L))
+  expect_identical(d["d"], list(d = FALSE))
+  expect_null(d$e)
+})
+
 test_that("a key and a corpus keyword that begin with a YAML word are text", {
   # The key was named FALSE, so the second was refused as its repeat, and the
   # keyword read as null and was dropped.

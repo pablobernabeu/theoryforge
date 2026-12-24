@@ -46,6 +46,12 @@
   without saying that more followed. It now names every problem. R prints at most
   `getOption("warning.length")` bytes of an error, and `conditionMessage()` returns it whole.
 
+## Documentation
+
+* `?tf_read` now says that a block scalar (`|-` or `>-`) whose whole text is a number, a
+  boolean or a null is read as that value, where the Python package keeps the text. Quote
+  such a value instead.
+
 # theoryforge 0.8.0
 
 The repository's [changelog](https://github.com/pablobernabeu/theoryforge/blob/main/CHANGELOG.md)

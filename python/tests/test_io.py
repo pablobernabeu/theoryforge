@@ -1049,6 +1049,14 @@ def test_written_yaml_quotes_what_r_takes_for_a_number(tmp_path):
     assert "note: '.'" in text
 
 
+def test_a_block_scalar_is_text(tmp_path):
+    # R reads c, d and e as 1984, FALSE and NULL, a limit section 3 states.
+    path = tmp_path / "t.theory.yaml"
+    path.write_text("a: |-\n  No go\nb: |\n  1984\nc: >-\n  1984\nd: |-\n  No\ne: |\n",
+                    encoding="utf-8")
+    assert tf.read(path).data == {"a": "No go", "b": "1984\n", "c": "1984", "d": "No", "e": ""}
+
+
 def test_written_yaml_quotes_a_word_before_a_character_outside_ascii(tmp_path):
     # theoryforge 0.8.0 and earlier in R read such a word as if nothing followed
     # it, a title 'No\u2013go trials' as FALSE, so the writer quotes the text, a key
