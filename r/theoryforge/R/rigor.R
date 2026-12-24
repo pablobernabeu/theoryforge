@@ -560,6 +560,7 @@ tf_check <- function(theory, cycles = "refuse") {
 #' @export
 tf_report <- function(theory, format = "json") {
   rep <- tf_check(theory)
+  format <- .tf_plain(format)
   if (identical(format, "json")) {
     json <- jsonlite::toJSON(rep, auto_unbox = TRUE, pretty = 2, digits = NA,
                              null = "null")

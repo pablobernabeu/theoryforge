@@ -437,3 +437,124 @@ test_that("the accessors follow the contract", {
     expect_null(.tf_enum(v, .tf_PRED_TYPE))
   }
 })
+
+# `x` with f() applied to every single string, at any depth.
+lr_dress <- function(x, f) {
+  if (is.list(x)) {
+    for (i in seq_along(x)) if (!is.null(x[[i]])) x[[i]] <- lr_dress(x[[i]], f)
+    return(x)
+  }
+  if (is.character(x) && length(x) == 1L) f(x) else x
+}
+
+# A string as row["type"] gives it, with a name, and as glue::glue() and I()
+# give it, with a class.
+lr_dresses <- list(
+  named = function(v) c(field = v),
+  glue = function(v) structure(v, class = c("glue", "character")),
+  asis = function(v) I(v)
+)
+
+test_that("a string with a name or a class reads as the plain string", {
+  # identical() counts a name or a class as a difference, so such strings changed
+  # the severities, the score, the gate and the model syntax, while
+  # tf_validate(full = TRUE) passed and the content hash was unchanged. The
+  # reports are compared as text and the records as they are.
+  prior <- tf_read(tf_example_path("panic-network.theory.yaml"))
+  outputs <- function(t) {
+    file <- tempfile(fileext = ".json")
+    on.exit(unlink(file))
+    tf_write(t, file)
+    list(
+      written = tf_read_golden(file),
+      report = tf_report(t),
+      severity = tf_severity(t),
+      post_data = tf_post_data_severity(t),
+      preregistration = tf_preregister(t),
+      sem = tf_compile_sem(t),
+      entailments = tf_entailments(t, cycles = "sigma"),
+      amendment = tf_appraise_amendment(prior, t),
+      severity_view = tf_diagram(t, "severity"),
+      rival = tryCatch(tf_discriminate(t, t$alternatives[[1L]]$id), error = conditionMessage)
+    )
+  }
+  for (name in c("modality-switching.theory.yaml", "panic-network-2026-v2.theory.yaml")) {
+    theory <- tf_read(tf_example_path(name))
+    plain <- outputs(theory)
+    for (dress in names(lr_dresses)) {
+      dressed <- lr_dress(theory, lr_dresses[[dress]])
+      expect_true(tf_validate(dressed, full = TRUE))
+      out <- outputs(dressed)
+      for (field in names(plain)) {
+        expect_identical(out[[field]], plain[[field]], info = paste(name, dress, field))
+      }
+    }
+  }
+})
+
+test_that("tf_write writes a value from I() as the value, not as an array", {
+  # jsonlite writes a value of class AsIs as a one-element array, which reads
+  # back as a sequence.
+  build <- function(f) {
+    tf_theory(f("d"), f("D")) |>
+      tf_add_prediction("h1", "s", f("directional"), severity = f(0.4)) |>
+      tf_add_test_outcome("h1", f(TRUE), estimate = f(1), se = f(2))
+  }
+  for (ext in c(".yaml", ".json")) {
+    paths <- c(tempfile(fileext = ext), tempfile(fileext = ext))
+    tf_write(build(identity), paths[[1L]])
+    tf_write(build(I), paths[[2L]])
+    expect_identical(tf_read_golden(paths[[2L]]), tf_read_golden(paths[[1L]]), info = ext)
+  }
+})
+
+test_that("the draft gate and full validation read a string with a name or a class", {
+  bare <- tf_theory("d", "D")
+  drafted <- function(f) tf_check(tf_theory("d", "D", maturity = f("draft")))$gate
+  problems <- function(theory) tryCatch(tf_validate(theory, full = TRUE), error = conditionMessage)
+  hashed <- function(f) {
+    t <- bare
+    t$version <- list(id = "v1")
+    t$version$content_hash <- f(tf_content_hash(t))
+    t
+  }
+  claimed <- function(f, kind, x, y, sign, given = NULL) {
+    tf_theory("d", "D") |>
+      tf_add_construct("a", "A", "First.") |>
+      tf_add_construct("b", "B", "Second.") |>
+      tf_add_construct("c", "C", "Third.") |>
+      tf_add_prediction("h1", "s", f("directional"), bounds = list(lower = 1, upper = 2),
+                        claim = list(kind = f(kind), x = f(x), y = f(y), sign = f(sign),
+                                     given = given))
+  }
+  expect_true(tf_validate(hashed(identity), full = TRUE))
+  for (dress in names(lr_dresses)) {
+    f <- lr_dresses[[dress]]
+    expect_identical(drafted(f), "advisory", info = dress)
+    expect_true(problems(hashed(f)), info = dress)
+    for (args in list(list("association", "a", "a", "positive"),
+                      list("effect", "a", "b", "positive", "c"),
+                      list("association", "a", "b", "positive", "c"),
+                      list("effect", "a", "b", "nonzero"))) {
+      plain <- problems(do.call(claimed, c(list(identity), args)))
+      expect_match(plain, "^invalid theory object: ")
+      expect_identical(problems(do.call(claimed, c(list(f), args))), plain, info = dress)
+    }
+  }
+})
+
+test_that("an argument with a name or a class reads as the plain string", {
+  corpus <- tf_read_corpus(tf_example_path("panic-corpus.yaml"))
+  theory <- tf_read(tf_example_path("panic-network.theory.yaml"))
+  map <- tf_litmap(corpus, method = "simple_centres")
+  for (dress in names(lr_dresses)) {
+    f <- lr_dresses[[dress]]
+    expect_identical(tf_litmap(corpus, method = f("simple_centres")), map, info = dress)
+    expect_identical(tf_landscape(theory, corpus, method = f("simple_centres")),
+                     tf_landscape(theory, corpus, method = "simple_centres"), info = dress)
+    expect_identical(tf_diagram(theory, f("venn")), tf_diagram(theory, "venn"), info = dress)
+    expect_identical(tf_report(theory, f("html")), tf_report(theory, "html"), info = dress)
+    expect_identical(tf_lit_diagram(map, f("co_citation")), tf_lit_diagram(map, "co_citation"),
+                     info = dress)
+  }
+})

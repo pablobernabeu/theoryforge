@@ -1007,6 +1007,7 @@ tf_equivalent_models <- function(theory) {
 tf_discriminate <- function(theory, rival, cycles = "refuse") {
   .tf_check_cycles(cycles, "discriminate")
   T <- theory
+  rival <- .tf_plain(rival)
   focal <- .tf_prepare_graph(.tf_causal_graph(T, "discriminate"), cycles, .tf_list(T, "propositions"))
   if (is.character(rival) && length(rival) == 1L && !is.na(rival)) {
     alt <- NULL

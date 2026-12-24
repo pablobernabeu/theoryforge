@@ -16,6 +16,11 @@ NULL
   is.character(v) && length(v) == 1L && !is.na(v)
 }
 
+# A string without its names, its class or any other attribute, each of which
+# identical() counts as a difference: row["type"] carries a name, and a string
+# from glue() or I() a class. Any other value is returned as it is.
+.tf_plain <- function(v) if (is.character(v)) as.character(v) else v
+
 # Whether validation reads a value as absent: NULL, as a missing key or a YAML
 # null reads, or a single NA that is not NaN, which tf_write() writes as null.
 .tf_absent <- function(v) {
@@ -67,8 +72,8 @@ NULL
   if (is.null(v)) default else v
 }
 
-# A value read as text. A string is returned as it is, and a sequence whose
-# first element is a string gives that element. Anything else reads as "": a
+# A value read as text. A string is returned without its attributes, and a
+# sequence whose first element is a string gives that element. Anything else reads as "": a
 # missing value, a number and a logical included, because R holds `1.0` as the
 # number 1 and `Yes` as TRUE, and no reading of either gives back what the file
 # says. Refusing such a value is tf_validate()'s job.
@@ -79,7 +84,7 @@ NULL
     if (is.list(v)) return("")
   }
   if (!is.character(v) || length(v) == 0L || is.na(v[[1L]])) return("")
-  v[[1L]]
+  .tf_plain(v[[1L]])
 }
 
 # A text field of an entry (mirrors Python's text(field(d, key))).
@@ -92,7 +97,7 @@ NULL
 # an evidence entry's direction and a test block's sided, so a value outside the
 # enum, a sequence included, takes part in no verdict and prints as nothing.
 .tf_enum <- function(v, allowed) {
-  if (is.character(v) && length(v) == 1L && !is.na(v) && v %in% allowed) v else NULL
+  if (is.character(v) && length(v) == 1L && !is.na(v) && v %in% allowed) .tf_plain(v) else NULL
 }
 
 # An enum field of an entry as text: its value, or "" when it is absent.
@@ -112,7 +117,7 @@ NULL
     keep <- vapply(v, .tf_ne_str, logical(1))
     return(as.character(unlist(v[keep], use.names = FALSE)))
   }
-  if (is.character(v)) return(unname(v[!is.na(v) & nzchar(.tf_trim(v))]))
+  if (is.character(v)) return(.tf_plain(v[!is.na(v) & nzchar(.tf_trim(v))]))
   character(0)
 }
 
@@ -1228,15 +1233,18 @@ NULL
   x
 }
 
-# Each string in x, at any depth, re-encoded as UTF-8, names and factor levels
-# included. yaml reads a string's bytes as UTF-8 whatever encoding R has marked,
-# so text marked latin1 made it loop without end or stop.
+# Each string in x, at any depth, re-encoded as UTF-8 and without a class, names
+# and factor levels included. yaml reads a string's bytes as UTF-8 whatever
+# encoding R has marked, so text marked latin1 made it loop without end or stop.
+# jsonlite refuses a string of class glue, and it writes any value from I() as an
+# array, so the class that I() adds is dropped too.
 .tf_text_as_utf8 <- function(x) {
+  if (inherits(x, "AsIs")) oldClass(x) <- setdiff(oldClass(x), "AsIs")
   if (!is.null(names(x))) names(x) <- enc2utf8(names(x))
   if (is.factor(x)) {
     levels(x) <- enc2utf8(levels(x))
   } else if (is.character(x)) {
-    x <- enc2utf8(x)
+    x <- enc2utf8(unclass(x))
   } else if (is.list(x) && (!is.object(x) || is.data.frame(x))) {
     for (i in seq_along(x)) if (!is.null(x[[i]])) x[[i]] <- .tf_text_as_utf8(x[[i]])
   }

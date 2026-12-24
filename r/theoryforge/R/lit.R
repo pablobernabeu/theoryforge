@@ -285,7 +285,7 @@ tf_read_corpus <- function(path) {
       !(value %in% .tf_METHODS)) {
     stop("litmap requires method to be 'components' or 'simple_centres'", call. = FALSE)
   }
-  value
+  .tf_plain(value)
 }
 
 # tf_litmap()'s arguments checked in signature order, as Python lit._settings
@@ -921,6 +921,7 @@ tf_landscape <- function(theory, corpus, min_link = 2, max_token_share = 0.5,
 #' @export
 tf_lit_diagram <- function(obj, type = "keyword_cooccurrence", max_edges = NULL) {
   if (!is.null(max_edges)) max_edges <- .tf_positive_int(max_edges, "max_edges")
+  type <- .tf_plain(type)
   # A type that is not one string falls through to the refusal below, so
   # that NULL and a vector give its message.
   if (is.character(type) && length(type) == 1L &&

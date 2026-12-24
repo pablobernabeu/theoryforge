@@ -29,6 +29,10 @@ that concern it alone.
 - R's `tf_write()` to YAML never returned, stopped with 'embedded nul in string' or ended
   the R session when the theory held text marked latin1. It now writes that text as UTF-8,
   as it already did to JSON.
+- In R, a string that carried a name or a class, as `row["type"]`, `glue()` and `I()` give
+  it, changed the severities, the checklist score, the gate, the `compile_sem()` syntax and
+  the problems `validate()` finds, and it could empty `post_data_severity()` or, with
+  `I()`, reach a JSON file as an array. It now reads and writes as the plain string.
 
 ## [0.8.0] - 2026-11-25
 

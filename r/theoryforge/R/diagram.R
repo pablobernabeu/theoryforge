@@ -691,6 +691,7 @@ tf_diagram <- function(theory, type = "nomological_net", engine = NULL) {
             "in the next minor release", call. = FALSE)
   }
   T <- theory
+  type <- .tf_plain(type)
   if (identical(type, "nomological_net")) {
     return(.tf_nomological_net(T))
   }

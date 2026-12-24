@@ -405,7 +405,7 @@ tf_validate <- function(theory, full = FALSE) {
           .tf_optional_text(.tf_get(ver, "content_hash"), "version content_hash",
                             nullable = TRUE))
       recorded <- .tf_get(ver, "content_hash")
-      if (.tf_ne_str(recorded) && !identical(recorded, tf_content_hash(d))) {
+      if (.tf_ne_str(recorded) && !identical(.tf_plain(recorded), tf_content_hash(d))) {
         add("version content_hash does not match the theory's content")
       }
     }
@@ -532,7 +532,7 @@ tf_validate <- function(theory, full = FALSE) {
     # statement.
     for (i in seq_along(preds)) {
       ty <- .tf_get(preds[[i]], "type")
-      ty <- if (.tf_is_string(ty)) ty else ""
+      ty <- if (.tf_is_string(ty)) .tf_plain(ty) else ""
       claim <- .tf_get(preds[[i]], "claim")
       sign <- if (.tf_is_mapping(claim)) .tf_get(claim, "sign") else NULL
       sign <- if (.tf_is_string(sign)) sign else ""
@@ -876,16 +876,16 @@ keys(item$properties$propositions$items)))
     }
   }
   out <- c(out, .tf_required_fields(v, name, c("kind", "x", "y", "sign")))
-  kind <- .tf_get(v, "kind")
-  sign <- .tf_get(v, "sign")
+  kind <- .tf_plain(.tf_get(v, "kind"))
+  sign <- .tf_plain(.tf_get(v, "sign"))
   if (.tf_ne_str(kind) && !(kind %in% .tf_CLAIM_KINDS)) {
     out <- c(out, sprintf("%s kind '%s' not allowed", name, kind))
   }
   if (.tf_ne_str(sign) && !(sign %in% .tf_CLAIM_SIGNS)) {
     out <- c(out, sprintf("%s sign '%s' not allowed", name, sign))
   }
-  x <- .tf_get(v, "x")
-  y <- .tf_get(v, "y")
+  x <- .tf_plain(.tf_get(v, "x"))
+  y <- .tf_plain(.tf_get(v, "y"))
   for (end in c("x", "y")) {
     val <- .tf_get(v, end)
     if (.tf_ne_str(val) && !.tf_in_set(val, construct_ids)) {
