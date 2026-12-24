@@ -104,6 +104,14 @@ test_that("a factor is stored as its label, at any depth", {
   when <- as.POSIXlt("2026-11-23 10:00:00", tz = "UTC")
   t <- tf_add_test_outcome(t, "h1", TRUE, date = when)
   expect_identical(t$test_outcomes[[2L]]$date, when)
+  # A list with a class of its own keeps the class, and its factors are labels too.
+  claim <- function(f) {
+    structure(list(kind = f("effect"), x = f("a"), y = f("c"), sign = f("positive"), x_when = when,
+                   x_none = NULL), class = "my_claim")
+  }
+  add <- function(f) tf_add_prediction(t, "h2", "a raises c.", "directional", claim = claim(f))
+  expect_identical(add(factor), add(identity))
+  expect_identical(tf_entailments(add(factor))$claims[[2L]]$verdict, "entailed")
 })
 
 # The R builders have always taken a single string and a template with null

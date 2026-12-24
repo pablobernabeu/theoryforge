@@ -1053,11 +1053,17 @@ tf_write <- function(theory, path) {
 # Each factor in a builder's arguments, at any depth, as its labels, which is how
 # tf_write() writes it and tf_content_hash() reads it. Every other function reads
 # a factor as no text at all, so a theory built from a data frame with factor
-# columns had an empty graph until it was written and read back. A list with a
-# class of its own, such as a POSIXlt date-time, is kept as it is.
+# columns had an empty graph until it was written and read back. A list keeps its
+# class, and its elements are read without it, so that a POSIXlt date-time, which
+# is a list inside, is stored as it is.
 .tf_factors_as_text <- function(v) {
   if (is.factor(v)) return(as.character(v))
-  if (is.list(v) && (!is.object(v) || is.data.frame(v))) v[] <- lapply(v, .tf_factors_as_text)
+  if (is.list(v)) {
+    cls <- oldClass(v)
+    v <- unclass(v)
+    v[] <- lapply(v, .tf_factors_as_text)
+    oldClass(v) <- cls
+  }
   v
 }
 
