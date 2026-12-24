@@ -47,6 +47,10 @@ that concern it alone.
 - In R, `fetch_corpus()` sent a query that holds `%` and two hexadecimal digits, such as
   `50%decrease & stress`, without encoding it, so OpenAlex ran another search than the one
   recorded. It now encodes every query, as Python does.
+- In R, the query of `fetch_corpus()` and the file name of `osf_push()` kept a name or a
+  class, as `I()` gives it, in the corpus and the request, and reached the URL as latin1
+  bytes when a session that is not UTF-8 held them so. They are now read as the plain
+  string and sent as UTF-8.
 - In Python, `embedding_redundancy()` computed the cosine in the vectors' own NumPy type, so
   half-precision embeddings gave an infinite cosine flagged for review, and `int8` ones a
   wrong cosine or an error. It now computes in double precision whatever the type.

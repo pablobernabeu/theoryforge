@@ -39,6 +39,19 @@ test_that("tf_osf_push honours a custom filename", {
   expect_match(res$request$url, "name=custom.md", fixed = TRUE)
 })
 
+test_that("a filename with a name, a class or a latin1 mark is the plain string", {
+  # The request kept the name or the class, and in a session that is not UTF-8
+  # the URL carried latin1 bytes.
+  theory <- tf_read(tf_example_path("panic-network.theory.yaml"))
+  name <- "caf\u00e9.md"
+  plain <- tf_osf_push(theory, node = "abc12", filename = name)
+  expect_match(plain$request$url, "&name=caf%C3%A9.md", fixed = TRUE)
+  for (given in list(c(f = name), I(name), structure(name, class = "glue"),
+                     iconv(name, "UTF-8", "latin1"))) {
+    expect_identical(tf_osf_push(theory, node = "abc12", filename = given), plain)
+  }
+})
+
 test_that("tf_osf_push percent-encodes the filename in the upload URL", {
   # Mirrors the Python osf_push test so the dry-run request dicts stay
   # parity-identical for filenames with reserved characters.

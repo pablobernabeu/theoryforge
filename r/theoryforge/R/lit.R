@@ -1090,6 +1090,7 @@ tf_fetch_corpus <- function(query, per_page = 25, mailto = NULL,
                             api_key = Sys.getenv("OPENALEX_API_KEY", ""),
                             max_records = NULL) {
   if (!.tf_ne_str(query)) stop("query must be a non-empty string", call. = FALSE)
+  query <- .tf_plain(query)
   # Reject out-of-range page sizes here rather than passing them through for
   # OpenAlex to reject, and with the same message the Python twin uses.
   if (!is.numeric(per_page) || length(per_page) != 1L || is.na(per_page) ||
@@ -1181,9 +1182,10 @@ tf_fetch_corpus <- function(query, per_page = 25, mailto = NULL,
     vapply(names(params), function(k) {
       # Without repeated = TRUE, URLencode() returns text that already holds %
       # and two hexadecimal digits as it is, and the server decodes it to
-      # another search.
+      # another search. It encodes the bytes the string holds, hence enc2utf8().
       paste0(utils::URLencode(k, reserved = TRUE, repeated = TRUE), "=",
-             utils::URLencode(as.character(params[[k]]), reserved = TRUE, repeated = TRUE))
+             utils::URLencode(enc2utf8(as.character(params[[k]])), reserved = TRUE,
+                              repeated = TRUE))
     }, character(1)),
     collapse = "&"
   )

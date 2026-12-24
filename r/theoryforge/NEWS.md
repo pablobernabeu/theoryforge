@@ -42,6 +42,11 @@
   `50%decrease & stress`, without encoding it, so OpenAlex ran another search than
   the one recorded. It now encodes every query.
 
+* The query of `tf_fetch_corpus()` and the file name of `tf_osf_push()` kept a name or a
+  class, as `I()` gives it, in the corpus and the request, and reached the URL as latin1
+  bytes when a session that is not UTF-8 held them so. They are now read as the plain
+  string and sent as UTF-8.
+
 * The message of `tf_validate()` ended after 8,190 bytes, in the middle of a problem and
   without saying that more followed. It now names every problem. R prints at most
   `getOption("warning.length")` bytes of an error, and `conditionMessage()` returns it whole.

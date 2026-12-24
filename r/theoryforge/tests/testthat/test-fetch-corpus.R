@@ -239,6 +239,19 @@ test_that("a query that holds a percent sign is sent as given", {
   }
 })
 
+test_that("a query with a name, a class or a latin1 mark is the plain string", {
+  # The corpus kept the name or the class, and I() then wrote the query to JSON
+  # as an array. In a session that is not UTF-8, URLencode() sent latin1 bytes.
+  fake <- fake_openalex(function(url, headers) list(status = 200L, body = '{"results": []}'))
+  local_mocked_bindings(.tf_http = fake$http)
+  query <- "caf\u00e9 noise"
+  for (given in list(c(q = query), I(query), structure(query, class = "glue"),
+                     iconv(query, "UTF-8", "latin1"))) {
+    expect_identical(tf_fetch_corpus(given, api_key = "")$source$query, query)
+  }
+  for (s in fake$sent) expect_match(s$url, "?search=caf%C3%A9%20noise&", fixed = TRUE)
+})
+
 test_that("a response without a results list is refused and an empty one is a corpus", {
   for (body in list('{"meta": {"count": 0}, "error": "weird"}', '{"results": {}}',
                     '{"results": null}', '{"results": "W1"}', "[]",
