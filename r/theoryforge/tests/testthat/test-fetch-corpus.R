@@ -221,6 +221,24 @@ test_that("tf_fetch_corpus stops when OpenAlex refuses a request", {
                    "OpenAlex request failed with HTTP 500")
 })
 
+test_that("a query that holds a percent sign is sent as given", {
+  # URLencode() returns text that already holds % and two hexadecimal digits as
+  # it is unless repeated = TRUE, so another search was run.
+  for (query in c("50%decrease & stress", "25%ABV beer", "a%20b&c=d", "100%25",
+                  "caf\u00e9 & 5% change")) {
+    fake <- fake_openalex(function(url, headers) list(status = 200L, body = '{"results": []}'))
+    local_mocked_bindings(.tf_http = fake$http)
+    corpus <- tf_fetch_corpus(query, api_key = "")
+    url <- fake$sent[[1L]]$url
+    sent <- query_param(url, "search")
+    Encoding(sent) <- "UTF-8"
+    expect_identical(sent, query)
+    expect_identical(query_param(url, "per-page"), "25")
+    expect_false(grepl("[^!-~]", url, useBytes = TRUE))
+    expect_identical(corpus$source$query, query)
+  }
+})
+
 test_that("a response without a results list is refused and an empty one is a corpus", {
   for (body in list('{"meta": {"count": 0}, "error": "weird"}', '{"results": {}}',
                     '{"results": null}', '{"results": "W1"}', "[]",

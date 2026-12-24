@@ -1179,8 +1179,11 @@ tf_fetch_corpus <- function(query, per_page = 25, mailto = NULL,
 .tf_openalex_page <- function(params, headers, key) {
   qs <- paste(
     vapply(names(params), function(k) {
-      paste0(utils::URLencode(k, reserved = TRUE), "=",
-             utils::URLencode(as.character(params[[k]]), reserved = TRUE))
+      # Without repeated = TRUE, URLencode() returns text that already holds %
+      # and two hexadecimal digits as it is, and the server decodes it to
+      # another search.
+      paste0(utils::URLencode(k, reserved = TRUE, repeated = TRUE), "=",
+             utils::URLencode(as.character(params[[k]]), reserved = TRUE, repeated = TRUE))
     }, character(1)),
     collapse = "&"
   )

@@ -38,6 +38,10 @@
   the word alone, so a title became `FALSE` and a keyword was dropped. They now read
   the text as written, as the Python package does.
 
+* `tf_fetch_corpus()` sent a query that holds `%` and two hexadecimal digits, such as
+  `50%decrease & stress`, without encoding it, so OpenAlex ran another search than
+  the one recorded. It now encodes every query.
+
 # theoryforge 0.8.0
 
 The repository's [changelog](https://github.com/pablobernabeu/theoryforge/blob/main/CHANGELOG.md)

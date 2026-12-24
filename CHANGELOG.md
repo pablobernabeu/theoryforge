@@ -44,6 +44,9 @@ that concern it alone.
   word alone, so a title became `FALSE` and a keyword was dropped. They now read the text as
   written, as Python does. Python's `write()` now quotes such text, so that earlier versions
   of the R package read it too.
+- In R, `fetch_corpus()` sent a query that holds `%` and two hexadecimal digits, such as
+  `50%decrease & stress`, without encoding it, so OpenAlex ran another search than the one
+  recorded. It now encodes every query, as Python does.
 
 ## [0.8.0] - 2026-11-25
 
