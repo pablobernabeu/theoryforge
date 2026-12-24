@@ -159,7 +159,9 @@ tf_read <- function(path) {
 tf_validate <- function(theory, full = FALSE) {
   errors <- .tf_validation_problems(theory, full)
   if (length(errors) > 0L) {
-    stop("invalid theory object: ", paste(errors, collapse = "; "), call. = FALSE)
+    # stop() cuts a text of its own at 8190 bytes, and a condition keeps it whole.
+    stop(simpleError(paste0("invalid theory object: ", paste(errors, collapse = "; ")),
+                     call = NULL))
   }
   invisible(TRUE)
 }

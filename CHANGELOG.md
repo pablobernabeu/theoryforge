@@ -50,6 +50,8 @@ that concern it alone.
 - In Python, `embedding_redundancy()` computed the cosine in the vectors' own NumPy type, so
   half-precision embeddings gave an infinite cosine flagged for review, and `int8` ones a
   wrong cosine or an error. It now computes in double precision whatever the type.
+- In R, the message of `validate()` ended after 8,190 bytes, in the middle of a problem and
+  without saying that more followed. It now names every problem, as Python's does.
 
 ## [0.8.0] - 2026-11-25
 

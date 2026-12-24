@@ -42,6 +42,10 @@
   `50%decrease & stress`, without encoding it, so OpenAlex ran another search than
   the one recorded. It now encodes every query.
 
+* The message of `tf_validate()` ended after 8,190 bytes, in the middle of a problem and
+  without saying that more followed. It now names every problem. R prints at most
+  `getOption("warning.length")` bytes of an error, and `conditionMessage()` returns it whole.
+
 # theoryforge 0.8.0
 
 The repository's [changelog](https://github.com/pablobernabeu/theoryforge/blob/main/CHANGELOG.md)
