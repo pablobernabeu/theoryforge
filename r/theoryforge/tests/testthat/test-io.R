@@ -798,6 +798,7 @@ test_that("R reads these files as section 3 of API_SPEC.md states, and Python ot
   expect_identical(tf_read(io_file("k: 9007199254740993\n"))$k, 2^53)
   d <- tf_read(io_file("100000.0: a\n0.0001: b\n-0.0: c\n3000000000: d\n1.5: e\n"))
   expect_identical(names(d), c("1e+05", "1e-04", "0", "3e+09", "1.5"))
+  expect_identical(names(tf_read(io_file("1234567890123456.0: a\n"))), "1234567890123456")
   for (text in c("NaN", "Infinity", "-Infinity")) {
     expect_error(tf_read(io_file(sprintf('{"k": %s}', text), ".json")), "lexical error",
                  info = text)

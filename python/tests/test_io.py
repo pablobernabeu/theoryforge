@@ -1075,6 +1075,7 @@ def test_python_reads_these_files_as_section_3_states_and_r_otherwise(tmp_path):
     assert read("? |-\n  <<\n: {a: 1}\n") == {"<<": {"a": 1}}
     assert list(read("100000.0: a\n0.0001: b\n-0.0: c\n3000000000: d\n1.5: e\n")) == \
         ["100000", "0.0001", "-0", "3000000000", "1.5"]
+    assert list(read("1234567890123456.0: a\n")) == ["1.23456789012346e+15"]
     d = read('{"k": NaN, "l": Infinity, "m": -Infinity}', "t.theory.json")
     assert math.isnan(d["k"]) and d["l"] == math.inf and d["m"] == -math.inf
 

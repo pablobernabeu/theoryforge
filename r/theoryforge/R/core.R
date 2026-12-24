@@ -23,8 +23,9 @@ NULL
 #' into a named list.
 #'
 #' The file is read as the Python package's \code{theoryforge.read()} reads
-#' it, apart from the limits named below. The text is UTF-8, and a byte-order
-#' mark is ignored. A file that is not valid UTF-8 stops with
+#' it, apart from a few rare values, the main ones of which are named below. The
+#' text is UTF-8, and a byte-order mark is ignored. A file that is not valid
+#' UTF-8 stops with
 #' \code{(<path>) the file is not valid UTF-8}, and one that holds a NUL byte
 #' with \code{(<path>) the file holds a NUL byte, which theoryforge cannot
 #' read}. A YAML or JSON
@@ -35,7 +36,8 @@ NULL
 #' \code{off} are logicals. Integers are decimal, octal or hexadecimal only, so
 #' \code{1:30} and \code{1_000} are strings, and so is a number written with a
 #' comma (\code{1,000}). An integer too large for an R integer is read as a
-#' double. A block scalar (\code{|} or \code{>}) is text, but when its whole
+#' double, which beyond 2^53 is the nearest one, where Python keeps every digit.
+#' A block scalar (\code{|} or \code{>}) is text, but when its whole
 #' text is a number, a boolean or a null, without a line feed at its end, the
 #' yaml package reads it as that value, where the Python package keeps the text.
 #' So \code{title: >-} over a line \code{1984} is the integer 1984
