@@ -16,6 +16,11 @@ _ARROW_RELATIONS = ("causes", "increases", "decreases")
 _SPECIAL = set('{}[]";=,<>-@')
 _SPACE = set(" \t\n\r\f\v")
 _GRAPH_TYPES = ("dag", "pdag", "mag", "pag", "graph", "digraph")
+# The names DAGitty reads for the two marks that matter here, its short forms
+# included. The first set marks a variable as unobserved, the second as held
+# fixed by selection.
+_LATENT = {"latent", "l", "unobserved", "u"}
+_SELECTED = {"selected", "s"}
 # Ancestral graphs carry edge marks and a meaning theoryforge has no relation
 # for. A graph type is read before the text is split into tokens, so that the
 # marks themselves do not decide the message.
@@ -92,7 +97,9 @@ def _attr_keys(attrs: str) -> list[str]:
         if ch == '"':
             quoted = not quoted
         elif quoted:
-            continue
+            # A key may be quoted too, so only a quoted value is passed over.
+            if not past_eq:
+                key += ch
         elif ch in ",;":
             keys.append(key.strip(" \t\n\r\f\v"))
             key, past_eq = "", False
@@ -145,10 +152,11 @@ def read_dagitty(text: str, id: str = "dagitty-import",
     appearance, and a repeated edge is kept once. Bracketed attributes such
     as ``[exposure]``, ``[latent]`` or ``pos="0,1"``, and graph settings such
     as ``bb="0,0,1,1"``, are read and ignored, except that a variable marked
-    ``[latent]`` keeps the mark as ``x_latent: true``. It stays a construct
-    whose relations the theory states. ``entailments()`` never adjusts for
-    it, while ``implications()`` may write a statement that holds it fixed,
-    which needs a measure of it before data can test it.
+    as unobserved, which DAGitty reads from ``[latent]``, ``[unobserved]``,
+    ``[l]`` or ``[u]``, keeps the mark as ``x_latent: true``. It stays a
+    construct whose relations the theory states. ``entailments()`` never
+    adjusts for it, while ``implications()`` may write a statement that holds
+    it fixed, which needs a measure of it before data can test it.
     ``diagram("causal_dag")`` writes the mark back.
 
     The theory is at ``draft`` maturity and records the import in its
@@ -167,8 +175,9 @@ def read_dagitty(text: str, id: str = "dagitty-import",
             ``decreases``, when the diagram holds an undirected edge (``--``),
             which theoryforge has no relation for, or is a MAG or a PAG, whose
             edge marks it cannot hold, when a variable is marked
-            ``[selected]``, when an edge lacks a variable at one end, and when
-            a quotation mark, an attribute list or a brace is left open.
+            ``[selected]`` or ``[s]``, when an edge lacks a variable at one
+            end, and when a quotation mark, an attribute list or a brace is
+            left open.
     """
     if not isinstance(relation, str) or relation not in _ARROW_RELATIONS:
         raise _fail("requires relation to be one of " + ", ".join(_ARROW_RELATIONS))
@@ -192,6 +201,14 @@ def read_dagitty(text: str, id: str = "dagitty-import",
             named.add(name)
             names.append(name)
 
+    def mark(members: list[str], keys: list[str]) -> None:
+        """Apply the attribute keys of a variable, or of the group, to ``members``."""
+        if not _SELECTED.isdisjoint(keys):
+            raise _fail("cannot read a selected variable; theoryforge holds no selection "
+                        "on a variable")
+        if not _LATENT.isdisjoint(keys):
+            latent.update(members)
+
     def group(k: int) -> tuple[list[str], int, list[str]]:
         """The variables of the group that starts at token ``k``, the next token's
         index and the keys of the attribute lists that follow it."""
@@ -204,7 +221,10 @@ def read_dagitty(text: str, id: str = "dagitty-import",
             while k < len(tokens) and tokens[k][0] != "}":
                 if tokens[k][0] == "name":
                     members.append(tokens[k][1])
-                elif tokens[k][0] != "attrs":
+                elif tokens[k][0] == "attrs":
+                    # Inside the braces, a list belongs to the variable before it.
+                    mark(members[-1:], _attr_keys(tokens[k][1]))
+                else:
                     raise _fail("can read only variables inside a group in braces")
                 k += 1
             if k >= len(tokens):
@@ -237,11 +257,7 @@ def read_dagitty(text: str, id: str = "dagitty-import",
         left, k, keys = group(k)
         if not (k < len(tokens) and tokens[k][0] == "edge"):
             # A variable declared on its own carries its own attributes.
-            if "selected" in keys:
-                raise _fail("cannot read a selected variable; theoryforge holds no selection "
-                            "on a variable")
-            if "latent" in keys:
-                latent.update(left)
+            mark(left, keys)
         while k < len(tokens) and tokens[k][0] == "edge":
             op = tokens[k][1]
             if op == "--":

@@ -14,6 +14,14 @@ that concern it alone.
   relative path would point at a page that does not exist there.
 -->
 
+## [Unreleased]
+
+### Fixed
+- `read_dagitty()` read only `latent` as the mark of an unobserved variable and dropped
+  the other names DAGitty reads for it, `unobserved`, `l` and `u`, without a warning, so
+  `entailments()` could recommend adjusting for an unobserved confounder. It now keeps
+  the mark under every name, for a variable inside a group in braces too, and it refuses
+  a variable marked `s` as it refuses one marked `selected`.
 
 ## [0.8.0] - 2026-11-25
 

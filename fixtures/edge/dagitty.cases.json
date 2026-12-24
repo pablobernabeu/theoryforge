@@ -38,5 +38,11 @@
  "dag { u [latent] x [exposure, pos=\"0,1\"] u -> x -> y; u -> y }",
  "x [selected] x -> y",
  "x [ latent ; pos=\"1,2\" ]",
- "a -> b [latent]"
+ "a -> b [latent]",
+ "dag { x -> y ; x <- z -> y ; x [exposure] y [outcome] z [unobserved] }",
+ "dag { u -> x; u [u] v [l] w [L] }",
+ "dag { {u [u] x} -> y; y -> {v [\"latent\",pos=\"0,1\"] w} }",
+ "dag { x -> y; x -> w; w [s] }",
+ "dag { x -> {y w [s]} }",
+ "{[u] a} -> b"
 ]

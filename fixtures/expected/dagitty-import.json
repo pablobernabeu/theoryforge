@@ -908,5 +908,200 @@
         }
       ]
     }
+  },
+  {
+    "ok": {
+      "constructs": [
+        {
+          "id": "x",
+          "label": "x",
+          "definition": ""
+        },
+        {
+          "id": "y",
+          "label": "y",
+          "definition": ""
+        },
+        {
+          "id": "z",
+          "label": "z",
+          "definition": "",
+          "x_latent": true
+        }
+      ],
+      "propositions": [
+        {
+          "id": "p1",
+          "from": "x",
+          "to": "y",
+          "relation": "causes"
+        },
+        {
+          "id": "p2",
+          "from": "z",
+          "to": "x",
+          "relation": "causes"
+        },
+        {
+          "id": "p3",
+          "from": "z",
+          "to": "y",
+          "relation": "causes"
+        }
+      ],
+      "provenance": [
+        {
+          "step": "1",
+          "action": "tf_read_dagitty",
+          "detail": "3 constructs, 3 propositions"
+        }
+      ]
+    }
+  },
+  {
+    "ok": {
+      "constructs": [
+        {
+          "id": "u",
+          "label": "u",
+          "definition": "",
+          "x_latent": true
+        },
+        {
+          "id": "x",
+          "label": "x",
+          "definition": ""
+        },
+        {
+          "id": "v",
+          "label": "v",
+          "definition": "",
+          "x_latent": true
+        },
+        {
+          "id": "w",
+          "label": "w",
+          "definition": ""
+        }
+      ],
+      "propositions": [
+        {
+          "id": "p1",
+          "from": "u",
+          "to": "x",
+          "relation": "causes"
+        }
+      ],
+      "provenance": [
+        {
+          "step": "1",
+          "action": "tf_read_dagitty",
+          "detail": "4 constructs, 1 propositions"
+        }
+      ]
+    }
+  },
+  {
+    "ok": {
+      "constructs": [
+        {
+          "id": "u",
+          "label": "u",
+          "definition": "",
+          "x_latent": true
+        },
+        {
+          "id": "x",
+          "label": "x",
+          "definition": ""
+        },
+        {
+          "id": "y",
+          "label": "y",
+          "definition": ""
+        },
+        {
+          "id": "v",
+          "label": "v",
+          "definition": "",
+          "x_latent": true
+        },
+        {
+          "id": "w",
+          "label": "w",
+          "definition": ""
+        }
+      ],
+      "propositions": [
+        {
+          "id": "p1",
+          "from": "u",
+          "to": "y",
+          "relation": "causes"
+        },
+        {
+          "id": "p2",
+          "from": "x",
+          "to": "y",
+          "relation": "causes"
+        },
+        {
+          "id": "p3",
+          "from": "y",
+          "to": "v",
+          "relation": "causes"
+        },
+        {
+          "id": "p4",
+          "from": "y",
+          "to": "w",
+          "relation": "causes"
+        }
+      ],
+      "provenance": [
+        {
+          "step": "1",
+          "action": "tf_read_dagitty",
+          "detail": "5 constructs, 4 propositions"
+        }
+      ]
+    }
+  },
+  {
+    "error": "read_dagitty cannot read a selected variable; theoryforge holds no selection on a variable"
+  },
+  {
+    "error": "read_dagitty cannot read a selected variable; theoryforge holds no selection on a variable"
+  },
+  {
+    "ok": {
+      "constructs": [
+        {
+          "id": "a",
+          "label": "a",
+          "definition": ""
+        },
+        {
+          "id": "b",
+          "label": "b",
+          "definition": ""
+        }
+      ],
+      "propositions": [
+        {
+          "id": "p1",
+          "from": "a",
+          "to": "b",
+          "relation": "causes"
+        }
+      ],
+      "provenance": [
+        {
+          "step": "1",
+          "action": "tf_read_dagitty",
+          "detail": "2 constructs, 1 propositions"
+        }
+      ]
+    }
   }
 ]

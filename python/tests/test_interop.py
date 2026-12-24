@@ -41,6 +41,33 @@ def test_arrows_take_the_relation_asked_for_and_refuse_what_theoryforge_cannot_h
         tf.read_dagitty("x -- y")
 
 
+@pytest.mark.parametrize("mark", ["latent", "l", "unobserved", "u", '"latent"', "u=1",
+                                  'label="a, b",u'])
+def test_every_mark_dagitty_reads_as_unobserved_keeps_the_variable_out_of_adjustment(mark):
+    # dagitty reads latent, l, unobserved and u as one mark, and its own help page
+    # writes 'z [unobserved]' and 'z[u]'. z is the only confounder of x and y, so no
+    # set of observed variables identifies the effect.
+    for code in (f"dag {{ x -> y ; x <- z -> y ; x [exposure] y [outcome] z [{mark}] }}",
+                 f"dag {{ x -> y ; {{z [{mark}]}} -> {{x y}} }}"):
+        t = tf.read_dagitty(code)
+        assert {c["id"]: c.get("x_latent") for c in t.data["constructs"]} == \
+            {"x": None, "y": None, "z": True}
+        t.add_prediction("h1", "x affects y", "existence",
+                         claim={"kind": "effect", "x": "x", "y": "y", "sign": "nonzero"})
+        claim = tf.entailments(t)["claims"][0]
+        assert claim["identified"] is False
+        assert claim["adjustment"] is None
+
+
+@pytest.mark.parametrize("code", ["dag { x -> y; x -> w; w [selected] }",
+                                  "dag { x -> y; x -> w; w [s] }",
+                                  "dag { x -> {y w [s]} }"])
+def test_both_marks_of_a_selected_variable_are_refused(code):
+    with pytest.raises(ValueError, match="^read_dagitty cannot read a selected variable; "
+                                         "theoryforge holds no selection on a variable$"):
+        tf.read_dagitty(code)
+
+
 def test_a_variable_associated_only_with_itself_reads_as_a_construct_outside_the_graph():
     # DAGitty writes z <-> z without complaint. The association adds nothing, so
     # z is no vertex, as in the R suite.

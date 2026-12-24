@@ -1,3 +1,14 @@
+# theoryforge (development version)
+
+## Fixed
+
+* `tf_read_dagitty()` read only `latent` as the mark of an unobserved variable and
+  dropped the other names DAGitty reads for it, `unobserved`, `l` and `u`, without a
+  warning, so `tf_entailments()` could recommend adjusting for an unobserved
+  confounder. It now keeps the mark under every name, for a variable inside a group
+  in braces too, and it refuses a variable marked `s` as it refuses one marked
+  `selected`.
+
 # theoryforge 0.8.0
 
 The repository's [changelog](https://github.com/pablobernabeu/theoryforge/blob/main/CHANGELOG.md)
