@@ -240,3 +240,19 @@ test_that("tf_report html escapes the id and every cell it interpolates", {
   expect_false(grepl("a<b&c", html, fixed = TRUE))
   expect_false(grepl("&(?!amp;|lt;|gt;|middot;)", html, perl = TRUE))
 })
+
+test_that("the HTML report writes its scores alike whatever the print options", {
+  # The scores went through format(), which follows digits, OutDec and scipen,
+  # so options(digits = 2) turned the score of 87.1 into 87.
+  theory <- tf_read(tf_fixture_path("modality-switching.theory.yaml"))
+  under <- function(...) {
+    old <- options(...)
+    on.exit(options(old))
+    tf_report(theory, "html")
+  }
+  plain <- tf_report(theory, "html")
+  expect_match(plain, "<p>Checklist score: 87.1 (83.5 to 89.2 with equal weights", fixed = TRUE)
+  expect_identical(under(digits = 2), plain)
+  expect_identical(under(OutDec = ","), plain)
+  expect_identical(under(scipen = -5), plain)
+})

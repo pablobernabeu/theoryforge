@@ -36,6 +36,9 @@ that concern it alone.
 - R's builders stored a factor as it was, so a theory built from a data frame with factor
   columns had no implied independencies, entailed claims or model paths until it was written
   and read back. They now store its labels, at any depth.
+- In R, `report(format="html")` wrote the scores with the session's print options, so
+  `options(digits = 2)` gave 87 for a checklist score of 87.1. It now writes them the same
+  under every option, as Python does.
 
 ## [0.8.0] - 2026-11-25
 

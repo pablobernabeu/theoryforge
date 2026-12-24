@@ -29,6 +29,10 @@
   factor columns had no implied independencies, entailed claims or model paths until
   it was written and read back. They now store its labels, at any depth.
 
+* `tf_report(format = "html")` wrote the scores with the session's print options, so
+  `options(digits = 2)` gave 87 for a checklist score of 87.1. It now writes them the
+  same under every option.
+
 # theoryforge 0.8.0
 
 The repository's [changelog](https://github.com/pablobernabeu/theoryforge/blob/main/CHANGELOG.md)
