@@ -1,5 +1,8 @@
 ---
 title: "Get started with theoryforge"
+description: >
+  A theory read from a file, validated, scored against the checklist and built
+  from scratch, with checks for redundant constructs.
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Get started with theoryforge}

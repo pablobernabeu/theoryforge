@@ -1,5 +1,8 @@
 ---
 title: "Methodological foundations"
+description: >
+  The sources behind each check, the items of the checklist and the computation
+  of the score.
 ---
 
 ```{r setup, include = FALSE}
@@ -66,7 +69,7 @@ if (f1(min(panic_last)) != f1(panic_end)) {
 panic_time <- panic_run$steps * panic_run$dt
 ```
 
-## Why theoryforge
+## Rationale
 
 Psychology and the social sciences accumulate findings far faster than they build theories that explain them. Constructs proliferate and overlap (the jingle-jangle problem), and predictions stay vague and directional where they ought to commit. Auxiliary assumptions accrete to protect a theory from the tests it should face, and a revision is rarely judged by whether it adds testable content or only deflects refutation. These problems have been described as psychology's theory crisis (Eronen & Bringmann, 2021). Eronen and Bringmann trace that crisis to three difficulties: the lack of robust phenomena that constrain theories, problems with the validity of psychological constructs and obstacles to discovering causal relations between psychological variables, and they add that formalising a theory solves none of them. theoryforge addresses how a theory is specified. It does not show that the phenomena a theory explains are robust, that its constructs are valid or that the causal effects it posits can be identified.
 
@@ -175,7 +178,7 @@ cat("| Check | Criterion | Weight | Supporting work |", "|---|---|---|---|", row
 cat("\n")
 ```
 
-## How the checklist score is computed
+## Computation of the checklist score
 
 Each item returns a status, `pass`, `warn` or `fail`, and a score between 0 and 1. An item that checks whether something is present scores 1 or 0, and one that measures a share, such as the share of constructs with a definition, a measurement and boundary conditions, scores that share. Some items pass with a score below 1: predictive precision and prediction severity at the thresholds given below, and diagnosticity once a single prediction qualifies. An item with nothing to assess has the status `n/a` and no score. That is the case for construct non-redundancy when the theory has fewer than two constructs, for the derivation chain when it has no predictions and for parsimony when no auxiliary assumption is declared as added for an anomaly.
 
@@ -189,7 +192,7 @@ The gate is not compensatory. The two items marked as blockers in the table, fal
 
 Predictive precision, prediction severity and diagnosticity are shares or means over the predictions, so they describe the profile of a theory's claims and not their total content. Adding a vague prediction to a set of precise ones lowers them, although the theory then forbids at least as much as it did. Comparing the content of two versions of a theory is the work of the amendment appraisal, which reads what an amendment adds and what it gives up.
 
-## What each item checks
+## Items of the checklist
 
 ### The form of the predictions
 

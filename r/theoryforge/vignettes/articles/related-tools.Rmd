@@ -1,5 +1,8 @@
 ---
 title: "Related tools"
+description: >
+  Tools for causal graphs, structural equation models, bibliometrics and
+  preregistration beside theoryforge, with routes between them.
 ---
 
 ```{r setup, include = FALSE}

@@ -1,5 +1,8 @@
 ---
 title: "Developing and testing a theory"
+description: >
+  Amendments, implications of the causal graph, comparison with a rival,
+  preregistration text, severity after the data and the dossier.
 ---
 
 ```{r setup, include = FALSE}
@@ -119,7 +122,7 @@ their form and says nothing about how severely a claim has been tested, which
 depends on the design and the data. Post-data severity, further below, reads
 the data.
 
-### What the causal graph implies
+### Implications of the causal graph
 
 A theory's propositions together form a graph, and the graph implies
 conditional independencies that the theory does not state. `tf_implications()`
@@ -205,7 +208,7 @@ equilibrium ([Bongers et al., 2021](https://doi.org/10.1214/21-AOS2064)), and
 such as a calm state and a panic state that each sustain themselves, violates
 that assumption, and its statements are then not guaranteed.
 
-### What the causal graph entails
+### Claims entailed by the causal graph
 
 A prediction or a phenomenon can state its claim in machine-readable form, as
 the effect of one construct on another or the association between two, with a

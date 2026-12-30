@@ -9,7 +9,7 @@ the browser and runs it there, so its results are those of the package, and noth
 theory is sent to a server. The first visit downloads the language engine, which takes a
 while, and the browser keeps it for later visits.
 
-## What the apps do
+## Work with a theory in the apps
 
 A theory comes from the list of examples, from a YAML or JSON file uploaded from your
 computer or from the editor. A card beside it shows whether full validation finds the file

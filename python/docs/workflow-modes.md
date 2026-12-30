@@ -298,7 +298,7 @@ the declared type and the named rivals, so it ranks claims by their form and say
 about how severely a claim has been tested, which depends on the design and the data.
 [Post-data severity](#post-data-severity) reads the data.
 
-### What the causal graph implies
+### Implications of the causal graph
 
 A theory's propositions together form a graph, and the graph implies conditional
 independencies that the theory does not state. `implications()` derives them. Each directed
@@ -385,7 +385,7 @@ it. A theory that posits alternative stable states, such as a calm state and a p
 that each sustain themselves, violates that assumption, and its statements are then not
 guaranteed.
 
-### What the causal graph entails
+### Claims entailed by the causal graph
 
 A prediction or a phenomenon can state its claim in machine-readable form, as the effect of
 one construct on another or the association between two, with a sign.

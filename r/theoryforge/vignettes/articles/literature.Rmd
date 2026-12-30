@@ -1,5 +1,8 @@
 ---
 title: "Mapping the literature"
+description: >
+  A map of keywords, themes and co-cited works from a corpus of records, and
+  the place of a theory in it.
 ---
 
 ```{r, include = FALSE}
